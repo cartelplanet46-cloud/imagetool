@@ -454,18 +454,21 @@
       <div class="work-main">
         <div class="bar">
           <strong data-count></strong>
+          <span class="file-chip" data-chip></span>
           <span class="bar-actions">
-            <button type="button" class="btn ghost sm" data-pick>${icon('plus')} Add</button>
+            <button type="button" class="btn ghost sm" data-pick>${icon('plus')} <span data-addlbl>Add</span></button>
             <button type="button" class="btn ghost sm" data-clear>${icon('trash-2')} Clear</button>
           </span>
         </div>
         <div class="stage" data-stage hidden></div>
         <ul class="queue" data-queue></ul>
       </div>
-      <aside class="panel">
-        <form data-opts autocomplete="off"></form>
-        <button type="button" class="btn primary block" data-run></button>
-        <div class="results" data-results hidden></div>
+      <aside class="panel" aria-label="Settings">
+        <div class="panel-inner">
+          <form data-opts autocomplete="off"></form>
+          <div class="results" data-results hidden></div>
+          <div class="run-wrap"><button type="button" class="btn primary block" data-run></button></div>
+        </div>
       </aside>
     </div>
     <input type="file" data-file multiple accept="image/*,.heic,.heif,.tif,.tiff,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.raf,.pef,.srw" hidden>
@@ -536,6 +539,10 @@
     const n = state.items.length;
     const total = state.items.reduce((a, i) => a + i.size, 0);
     el.count.textContent = n + ' image' + (n === 1 ? '' : 's') + ' · ' + I.formatBytes(total);
+    const first = state.items[0];
+    $('[data-chip]', root).innerHTML = first ? (first.thumb ? '<img src="' + first.thumb + '" alt="">' : '') + '<span title="' + esc(first.name) + '">' + esc(first.name) + '</span><span class="muted">' + (first.w ? first.w + '×' + first.h : '') + '</span>' : '';
+    root.classList.toggle('single-mode', !!tool.single);
+    $('[data-addlbl]', root).textContent = tool.single ? 'Replace' : 'Add';
     el.queue.innerHTML = state.items.map((it, idx) => {
       const r = it.result;
       let status = '';

@@ -22,7 +22,7 @@ Free, private image tools for **https://image.cartelplanet.in**. Every tool runs
 | Colour palette | Dominant colours + click-to-pick, HEX/RGB/HSL, CSS variables |
 | Base64 | Image to data URI (copy as `<img>` or CSS) and back |
 
-Also: batch processing with ZIP download, paste from clipboard, drag anywhere, live before/after preview, dark mode, installable app (PWA) that works offline, 24 SEO landing pages.
+Also: Contact, Privacy Policy and Terms pages, batch processing with ZIP download, paste from clipboard, drag anywhere, live before/after preview, dark mode, installable app (PWA) that works offline, 24 SEO landing pages. Layout: sidebar tool menu on desktop, scrolling tabs on tablet, 4-column tool grid and a fixed action button on phones (tested 320 px to 1920 px).
 
 ## Folder layout
 

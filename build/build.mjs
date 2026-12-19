@@ -13,7 +13,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /* ---------- icons: inline SVG sprite from lucide-static (ISC licence) ---------- */
 const ICONS = [...new Set([...TOOLS.map((t) => t.icon), 'upload', 'shield-check', 'plus', 'trash-2', 'zap', 'download', 'x', 'arrow-up', 'arrow-down',
   'rotate-ccw', 'rotate-cw', 'flip-horizontal-2', 'flip-vertical-2', 'check', 'arrow-right', 'map-pin', 'moon', 'sun', 'share-2', 'wifi-off',
-  'infinity', 'smartphone', 'lock', 'sparkles', 'layers', 'gauge', 'monitor-down', 'heart'])];
+  'infinity', 'smartphone', 'lock', 'sparkles', 'layers', 'gauge', 'monitor-down', 'heart', 'mail', 'phone', 'message-circle'])];
 const iconDir = join(ROOT, 'node_modules/lucide-static/icons');
 const sprite = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">' + ICONS.map((n) => {
   const f = join(iconDir, n + '.svg');
@@ -35,6 +35,7 @@ const META = Object.fromEntries(TOOLS.map((t) => {
 }));
 
 const tabs = (active) => `<nav class="tool-tabs" aria-label="Image tools">${TOOLS.map((t) =>
+  (t.group ? `<span class="grp" aria-hidden="true">${esc(t.group)}</span>` : '') +
   `<a href="${toolPage[t.id].path}" data-tool="${t.id}"${t.id === active ? ' aria-current="page"' : ''}>${ic(t.icon)}<span>${esc(t.name)}</span></a>`).join('')}</nav>`;
 
 const toolGrid = () => `<div class="tool-grid">${TOOLS.map((t) =>
@@ -104,8 +105,10 @@ const footer = () => `
     </div>
     <nav aria-label="Tools"><h3>Tools</h3>${TOOLS.map((t) => `<a href="${toolPage[t.id].path}">${esc(t.name)}</a>`).join('')}</nav>
     <nav aria-label="Popular"><h3>Popular</h3>${popular.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
+    <nav aria-label="Company"><h3>Company</h3><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/security/">How your privacy is protected</a><a href="${SITE.agencyUrl}" target="_blank" rel="noopener">cartelplanet.in</a>
+      <h3 class="mt">Follow</h3><span class="socials">${SITE.social.filter(Boolean).map((u) => `<a href="${u}" target="_blank" rel="noopener">${/linkedin/.test(u) ? 'LinkedIn' : /instagram/.test(u) ? 'Instagram' : /facebook/.test(u) ? 'Facebook' : 'X'}</a>`).join(' · ')}</span></nav>
   </div>
-  <div class="foot-bottom"><span>© ${SITE.updated.slice(0, 4)} Cartel Planet Technologies</span><span><a href="/security/">Privacy &amp; security</a> · <a href="${SITE.agencyUrl}" target="_blank" rel="noopener">cartelplanet.in</a></span></div>
+  <div class="foot-bottom"><span>© ${SITE.updated.slice(0, 4)} Cartel Planet Technologies · ${esc(SITE.address)}</span><span><a href="mailto:${SITE.email}">${SITE.email}</a> · <a href="tel:${SITE.phone.replace(/\s/g, '')}">${SITE.phone}</a></span></div>
 </footer>`;
 
 const analytics = SITE.gaId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}"></script>
@@ -160,7 +163,9 @@ function jsonLd(p, toolName) {
     },
     {
       '@type': 'Organization', '@id': 'https://cartelplanet.in/#org', name: 'Cartel Planet Technologies', url: SITE.agencyUrl,
-      logo: SITE.origin + '/assets/img/logo.png', foundingDate: '2016', address: { '@type': 'PostalAddress', addressRegion: 'Haryana', addressCountry: 'IN' },
+      logo: SITE.origin + '/assets/img/logo.png', foundingDate: '2016', email: SITE.email, telephone: SITE.phone.replace(/\s/g, ''),
+      address: { '@type': 'PostalAddress', streetAddress: '#41-A, Gobind Nagar', addressLocality: 'Ambala Cantt', postalCode: '133001', addressRegion: 'Haryana', addressCountry: 'IN' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.email, telephone: SITE.phone.replace(/\s/g, ''), areaServed: 'IN', availableLanguage: ['en', 'hi'] },
       ...(SITE.social.filter(Boolean).length ? { sameAs: SITE.social.filter(Boolean) } : {}),
     },
     { '@type': 'WebSite', '@id': SITE.origin + '/#website', url: SITE.origin + '/', name: 'Cartel Planet Image Tools', publisher: { '@id': 'https://cartelplanet.in/#org' }, inLanguage: 'en-IN' },
@@ -247,6 +252,92 @@ ${footer()}
 `;
 }
 
+function prosePage(p, body) {
+  return `${head({ ...p, faq: null }, jsonLd({ ...p, faq: null }, null))}
+<body>
+${sprite}
+${header()}
+<main class="prose">
+  <p class="crumbs"><a href="/">Image Tools</a> / ${esc(p.h1)}</p>
+  <h1>${esc(p.h1)}</h1>
+${body}
+</main>
+${footer()}
+<script src="${asset('assets/js/lib.js')}" defer></script>
+<script src="${asset('assets/js/app.js')}" defer></script>
+</body>
+</html>
+`;
+}
+
+const updatedHuman = new Date(SITE.updated + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const phoneHref = 'tel:' + SITE.phone.replace(/\s/g, '');
+const waHref = (t) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t)}`;
+
+const CONTACT = { path: '/contact/', title: 'Contact Cartel Planet — Image Tools Support & Business Enquiries', desc: 'Questions, feedback or a feature request for Cartel Planet Image Tools? Email, call or WhatsApp us. We usually reply within one working day.', h1: 'Contact us' };
+const contactBody = `
+  <p class="lead">Found a bug, want a new tool, or need help with a website or marketing project? We'd love to hear from you.</p>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:${SITE.email}?subject=${encodeURIComponent('Image Tools: ')}">${ic('mail')}<strong>Email</strong><span>${SITE.email}</span></a>
+    <a class="contact-card" href="${waHref('Hi Cartel Planet, I have a question about the image tools.')}" target="_blank" rel="noopener">${ic('message-circle')}<strong>WhatsApp</strong><span>${SITE.phone}</span></a>
+    <a class="contact-card" href="${phoneHref}">${ic('phone')}<strong>Call</strong><span>${SITE.phone}</span></a>
+    <div class="contact-card">${ic('map-pin')}<strong>Office</strong><span>${esc(SITE.address)}</span></div>
+  </div>
+  <h2>Reporting a problem with a tool</h2>
+  <p>Please tell us which tool you used, your browser and device (for example "Chrome on Android"), and what happened. Don't send the photo itself unless you're comfortable sharing it. Remember that the tools never upload your images, so we can't see them unless you send them to us.</p>
+  <h2>Feature requests</h2>
+  <p>Need a size preset for a specific exam portal, marketplace or social network? Send us the exact size and file limit and we'll add it.</p>
+  <h2>Business enquiries</h2>
+  <p>Cartel Planet Technologies builds websites, web apps and runs SEO and performance marketing for businesses across India. <a href="${SITE.agencyUrl}?utm_source=imagetools&utm_medium=referral&utm_campaign=contact_page" target="_blank" rel="noopener">Visit cartelplanet.in</a> to see our work.</p>`;
+
+const PRIVACY = { path: '/privacy-policy/', title: 'Privacy Policy — Cartel Planet Image Tools', desc: 'How Cartel Planet Image Tools handles your data: images are processed on your device and never uploaded. Read what we collect, why, and your rights.', h1: 'Privacy policy' };
+const privacyBody = `
+  <p class="muted">Last updated: ${updatedHuman}</p>
+  <p>This policy explains how Cartel Planet Technologies ("we", "us") handles information when you use the image tools at ${SITE.origin} (the "Service"). We wrote it in plain language. If anything is unclear, email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+  <h2>1. Your images are never uploaded</h2>
+  <p>All image processing (compressing, resizing, converting, editing, removing metadata, creating PDFs and every other tool) happens inside your web browser on your own device. Your images, their file names and their contents are not sent to our servers or to any third party, and we cannot see them. When you close or refresh the page, they are gone from memory.</p>
+  <h2>2. Information we collect</h2>
+  <p><strong>Usage analytics.</strong> We may use Google Analytics to understand how the Service is used, for example which pages are visited, which tools are opened, how many images were processed and how long it took, and general device, browser and approximate location (city level) information. Analytics never receive your images or file names. Google may use cookies for this; see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+  <p><strong>Server logs.</strong> Like every website, our hosting provider automatically records technical request data such as IP address, browser type, pages requested and time, to keep the site secure and working. These logs do not contain your images.</p>
+  <p><strong>Information you send us.</strong> If you email, call or WhatsApp us, we receive the details you choose to share, such as your name, email address or phone number, and use them only to reply to you.</p>
+  <h2>3. Storage on your device</h2>
+  <p>The site saves your light or dark theme choice in your browser's local storage, and a service worker caches the site's own files so it loads fast and works offline. You can clear both at any time in your browser settings. Neither contains personal information or images.</p>
+  <h2>4. How we use information</h2>
+  <p>To run, secure and improve the Service; to understand which tools are useful; and to reply to messages. We do not sell personal data, and we do not use your data for automated decisions about you.</p>
+  <h2>5. Sharing</h2>
+  <p>We share information only with service providers that help us run the Service (web hosting and, where enabled, Google Analytics), when required by law, or to protect our rights and users' safety.</p>
+  <h2>6. Retention</h2>
+  <p>Analytics data is kept in aggregated form for up to 14 months. Messages you send us are kept as long as needed to help you and then deleted on request.</p>
+  <h2>7. Your rights</h2>
+  <p>Under India's Digital Personal Data Protection Act, 2023 and other applicable laws, you may ask to access, correct or delete personal data we hold about you, or withdraw consent, by emailing <a href="mailto:${SITE.email}">${SITE.email}</a>. You can also block analytics cookies in your browser or with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.</p>
+  <h2>8. Children</h2>
+  <p>The Service is not directed at children under 13, and we do not knowingly collect their personal data.</p>
+  <h2>9. Changes</h2>
+  <p>We may update this policy. The "Last updated" date above shows when it last changed.</p>
+  <h2>10. Contact and grievance officer</h2>
+  <p>Cartel Planet Technologies, ${esc(SITE.address)}. Email <a href="mailto:${SITE.email}">${SITE.email}</a>, phone <a href="${phoneHref}">${SITE.phone}</a>. We aim to respond to privacy requests within 30 days.</p>`;
+
+const TERMS = { path: '/terms/', title: 'Terms of Use — Cartel Planet Image Tools', desc: 'Terms for using the free Cartel Planet Image Tools: free use, your content, acceptable use and limits of liability.', h1: 'Terms of use' };
+const termsBody = `
+  <p class="muted">Last updated: ${updatedHuman}</p>
+  <p>By using the image tools at ${SITE.origin} (the "Service"), provided by Cartel Planet Technologies, you agree to these terms.</p>
+  <h2>1. Free service</h2>
+  <p>The Service is free for personal and commercial use. We may add, change or remove tools at any time.</p>
+  <h2>2. Your content</h2>
+  <p>Your images stay on your device and remain yours. We claim no rights over them. You are responsible for making sure you have the right to edit and use any image you process, and for how you use the results.</p>
+  <h2>3. Acceptable use</h2>
+  <p>Don't use the Service for anything unlawful, including infringing copyright, removing watermarks or credits from other people's work without permission, or creating content that harms others. Don't attempt to disrupt, overload or copy the website itself.</p>
+  <h2>4. No warranty</h2>
+  <p>The Service is provided "as is". We work hard to make the tools accurate, but we don't guarantee that results will meet every requirement (for example, a particular government portal's photo rules). Always check the output before you submit it, and keep your original files.</p>
+  <h2>5. Limitation of liability</h2>
+  <p>To the extent allowed by law, Cartel Planet Technologies is not liable for any indirect or consequential loss, or loss of data, arising from use of the Service.</p>
+  <h2>6. Third-party components</h2>
+  <p>The Service uses open-source software including heic2any, UTIF, pako and Lucide icons, under their own licences.</p>
+  <h2>7. Governing law</h2>
+  <p>These terms are governed by the laws of India. Courts at Ambala, Haryana have jurisdiction.</p>
+  <h2>8. Contact</h2>
+  <p>Questions about these terms? Email <a href="mailto:${SITE.email}">${SITE.email}</a> or visit the <a href="/contact/">contact page</a>.</p>`;
+
 /* ---------- write pages ---------- */
 function write(path, html) {
   // Every URL ends in "/" and is served from folder/index.html, which works on any static host.
@@ -256,9 +347,13 @@ function write(path, html) {
 }
 for (const p of PAGES) write(p.path, page(p));
 write(SECURITY_PAGE.path, securityPage());
+write(CONTACT.path, prosePage(CONTACT, contactBody));
+write(PRIVACY.path, prosePage(PRIVACY, privacyBody));
+write(TERMS.path, prosePage(TERMS, termsBody));
+// Old links without a trailing slash (/contact, /privacy-policy) are redirected by the host to the folder.
 
 /* ---------- sitemap, robots, llms.txt ---------- */
-const all = [...PAGES.map((p) => p.path), SECURITY_PAGE.path];
+const all = [...PAGES.map((p) => p.path), SECURITY_PAGE.path, CONTACT.path, PRIVACY.path, TERMS.path];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${all.map((u) => `  <url><loc>${SITE.origin}${u}</loc><lastmod>${SITE.updated}</lastmod><priority>${u === '/' ? '1.0' : u.split('/').filter(Boolean).length > 1 ? '0.8' : '0.9'}</priority></url>`).join('\n')}

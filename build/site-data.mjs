@@ -9,22 +9,26 @@ export const SITE = {
   // Paste your GA4 Measurement ID (G-XXXXXXX) to turn on analytics. Leave empty to disable.
   gaId: '',
   // Fill in real profile URLs to strengthen brand signals in search. Empty entries are skipped.
-  social: ['', '', ''],
+  social: ['https://www.linkedin.com/company/cartelplanet-technologies', 'https://www.instagram.com/cartelplanettechnologies/', 'https://x.com/cartelplanet46', 'https://www.facebook.com/profile.php?id=61592321501925'],
+  email: 'contact@cartelplanet.in',
+  phone: '+91 90537 91515',
+  whatsapp: '919053791515',
+  address: '#41-A, Gobind Nagar, Ambala Cantt-133001, Haryana, India',
 };
 
 // Tool tabs, in display order. id must match a tool in assets/js/app.js.
 export const TOOLS = [
-  { id: 'compress', name: 'Compress', icon: 'image-down', desc: 'Shrink to any KB size' },
+  { group: 'Optimise', id: 'compress', name: 'Compress', icon: 'image-down', desc: 'Shrink to any KB size' },
   { id: 'resize', name: 'Resize', icon: 'scaling', desc: 'Pixels, %, social sizes' },
   { id: 'convert', name: 'Convert', icon: 'repeat', desc: 'JPG, PNG, WEBP, HEIC…' },
-  { id: 'crop', name: 'Crop', icon: 'crop', desc: 'Free or fixed ratio' },
+  { group: 'Edit', id: 'crop', name: 'Crop', icon: 'crop', desc: 'Free or fixed ratio' },
   { id: 'rotate', name: 'Rotate & flip', icon: 'rotate-cw', desc: 'Turn and straighten' },
   { id: 'edit', name: 'Filters', icon: 'sliders-horizontal', desc: 'Brightness, colour, effects' },
   { id: 'watermark', name: 'Watermark', icon: 'stamp', desc: 'Text or logo' },
-  { id: 'exif', name: 'Remove EXIF', icon: 'shield-off', desc: 'Strip location & data' },
+  { group: 'Documents & privacy', id: 'exif', name: 'Remove EXIF', icon: 'shield-off', desc: 'Strip location & data' },
   { id: 'pdf', name: 'Image to PDF', icon: 'file-text', desc: 'Many images, one PDF' },
   { id: 'combine', name: 'Combine', icon: 'layout-grid', desc: 'Join side by side or grid' },
-  { id: 'favicon', name: 'Favicon', icon: 'app-window', desc: 'Every icon size + ICO' },
+  { group: 'Web & design', id: 'favicon', name: 'Favicon', icon: 'app-window', desc: 'Every icon size + ICO' },
   { id: 'palette', name: 'Colour palette', icon: 'palette', desc: 'Pick and extract colours' },
   { id: 'base64', name: 'Base64', icon: 'code', desc: 'Image to data URI' },
 ];
