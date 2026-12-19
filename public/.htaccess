@@ -1,0 +1,38 @@
+# Cartel Planet Image Tools: caching rules (Hostinger / Apache / LiteSpeed)
+# HTML and the service worker are always re-checked, so visitors see updates without a hard refresh.
+# CSS/JS files have a content hash in their name (app.1a2b3c4d.css), so they can be cached for a long time safely.
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header unset Expires
+  </FilesMatch>
+  <FilesMatch "^(sw\.js|site\.webmanifest|sitemap\.xml|robots\.txt|llms\.txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header unset Expires
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^(sw\.js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header set Service-Worker-Allowed "/"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# LiteSpeed server cache: never keep HTML pages
+<IfModule LiteSpeed>
+  CacheLookup off
+</IfModule>
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Old URLs from the previous version
+Redirect 301 /privacy-policy.html /privacy-policy/
+Redirect 301 /contact.html /contact/

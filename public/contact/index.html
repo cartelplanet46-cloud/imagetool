@@ -27,8 +27,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fb6200">
-<script>(function(){var t=localStorage.getItem('cp-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
-<link rel="stylesheet" href="/assets/css/app.css?v=b5f7d6ff">
+<script>(function(){var t=localStorage.getItem('cp-theme');if(t)document.documentElement.dataset.theme=t;
+if('caches' in window&&'serviceWorker' in navigator){caches.keys().then(function(k){var o=k.filter(function(x){return x.indexOf('cp-image-tools')===0&&x!=='cp-image-tools-v4'});if(o.length){Promise.all(o.map(function(x){return caches.delete(x)})).then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){r.forEach(function(x){x.update().catch(function(){})})})}}).catch(function(){})}})();</script>
+<link rel="stylesheet" href="/assets/css/app.063eb76a.css">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://image.cartelplanet.in/contact/#app","name":"Cartel Planet Image Tools","url":"https://image.cartelplanet.in/contact/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and a modern browser","description":"Questions, feedback or a feature request for Cartel Planet Image Tools? Email, call or WhatsApp us. We usually reply within one working day.","inLanguage":"en-IN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"featureList":["Compress: Shrink to any KB size","Resize: Pixels, %, social sizes","Convert: JPG, PNG, WEBP, HEIC…","Crop: Free or fixed ratio","Rotate & flip: Turn and straighten","Filters: Brightness, colour, effects","Watermark: Text or logo","Remove EXIF: Strip location & data","Image to PDF: Many images, one PDF","Combine: Join side by side or grid","Favicon: Every icon size + ICO","Colour palette: Pick and extract colours","Base64: Image to data URI"],"publisher":{"@id":"https://cartelplanet.in/#org"}},{"@type":"Organization","@id":"https://cartelplanet.in/#org","name":"Cartel Planet Technologies","url":"https://cartelplanet.in/","logo":"https://image.cartelplanet.in/assets/img/logo.png","foundingDate":"2016","email":"contact@cartelplanet.in","telephone":"+919053791515","address":{"@type":"PostalAddress","streetAddress":"#41-A, Gobind Nagar","addressLocality":"Ambala Cantt","postalCode":"133001","addressRegion":"Haryana","addressCountry":"IN"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"contact@cartelplanet.in","telephone":"+919053791515","areaServed":"IN","availableLanguage":["en","hi"]},"sameAs":["https://www.linkedin.com/company/cartelplanet-technologies","https://www.instagram.com/cartelplanettechnologies/","https://x.com/cartelplanet46","https://www.facebook.com/profile.php?id=61592321501925"]},{"@type":"WebSite","@id":"https://image.cartelplanet.in/#website","url":"https://image.cartelplanet.in/","name":"Cartel Planet Image Tools","publisher":{"@id":"https://cartelplanet.in/#org"},"inLanguage":"en-IN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Image Tools","item":"https://image.cartelplanet.in/"},{"@type":"ListItem","position":2,"name":"Contact us","item":"https://image.cartelplanet.in/contact/"}]}]}</script>
 </head>
@@ -79,7 +80,7 @@
   </div>
   <div class="foot-bottom"><span>© 2026 Cartel Planet Technologies · #41-A, Gobind Nagar, Ambala Cantt-133001, Haryana, India</span><span><a href="mailto:contact@cartelplanet.in">contact@cartelplanet.in</a> · <a href="tel:+919053791515">+91 90537 91515</a></span></div>
 </footer>
-<script src="/assets/js/lib.js?v=0daf1c24" defer></script>
-<script src="/assets/js/app.js?v=8a7c7686" defer></script>
+<script src="/assets/js/lib.0daf1c24.js" defer></script>
+<script src="/assets/js/app.b4fc4601.js" defer></script>
 </body>
 </html>

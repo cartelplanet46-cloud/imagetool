@@ -1,6 +1,6 @@
 // Builds every HTML page, the sitemap and llms.txt into /public.
 // Usage: node build/build.mjs   (needs `npm install` once for the icon set)
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -24,8 +24,20 @@ const sprite = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">' +
 const ic = (n, cls) => `<svg class="i ${cls || ''}" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
 
 /* ---------- cache-busting ---------- */
+// Each CSS/JS file is copied to name.<hash>.ext so browsers and old offline caches can never serve a stale copy.
 const hash = (p) => createHash('sha1').update(readFileSync(join(OUT, p))).digest('hex').slice(0, 8);
-const asset = (p) => `/${p}?v=${hash(p)}`;
+const hashed = {};
+const asset = (p) => {
+  if (!hashed[p]) {
+    const dir = dirname(join(OUT, p)), base = p.split('/').pop(), dot = base.lastIndexOf('.');
+    const name = base.slice(0, dot), extn = base.slice(dot);
+    for (const f of readdirSync(dir)) if (new RegExp('^' + name + '\\.[0-9a-f]{8}\\' + extn + '$').test(f)) unlinkSync(join(dir, f));
+    const out = name + '.' + hash(p) + extn;
+    copyFileSync(join(OUT, p), join(dir, out));
+    hashed[p] = '/' + p.slice(0, p.length - base.length) + out;
+  }
+  return hashed[p];
+};
 
 /* ---------- shared fragments ---------- */
 const toolPage = Object.fromEntries(TOOLS.map((t) => [t.id, PAGES.find((p) => p.tool === t.id && !p.preset && !p.hub)]));
@@ -145,7 +157,8 @@ function head(p, ld) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fb6200">
-<script>(function(){var t=localStorage.getItem('cp-theme');if(t)document.documentElement.dataset.theme=t;})();</script>
+<script>(function(){var t=localStorage.getItem('cp-theme');if(t)document.documentElement.dataset.theme=t;
+if('caches' in window&&'serviceWorker' in navigator){caches.keys().then(function(k){var o=k.filter(function(x){return x.indexOf('cp-image-tools')===0&&x!=='cp-image-tools-v4'});if(o.length){Promise.all(o.map(function(x){return caches.delete(x)})).then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){r.forEach(function(x){x.update().catch(function(){})})})}}).catch(function(){})}})();</script>
 <link rel="stylesheet" href="${asset('assets/css/app.css')}">
 ${analytics}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -350,6 +363,8 @@ write(SECURITY_PAGE.path, securityPage());
 write(CONTACT.path, prosePage(CONTACT, contactBody));
 write(PRIVACY.path, prosePage(PRIVACY, privacyBody));
 write(TERMS.path, prosePage(TERMS, termsBody));
+writeFileSync(join(OUT, '404.html'), prosePage({ path: '/404', title: 'Page not found — Cartel Planet Image Tools', desc: 'This page does not exist.', h1: 'Page not found' },
+  `<p class="lead">This page doesn't exist or has moved. All the image tools are on the home page.</p>${toolGrid()}<p><a class="btn primary" href="/">${ic('arrow-right')} Go to all image tools</a></p>`).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">'));
 // Old links without a trailing slash (/contact, /privacy-policy) are redirected by the host to the folder.
 
 /* ---------- sitemap, robots, llms.txt ---------- */
