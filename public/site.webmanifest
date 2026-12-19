@@ -1,0 +1,28 @@
+{
+  "name": "Cartel Planet Image Tools",
+  "short_name": "Image Tools",
+  "description": "Compress, resize, convert and edit images free. Nothing is uploaded.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8f6",
+  "theme_color": "#fb6200",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

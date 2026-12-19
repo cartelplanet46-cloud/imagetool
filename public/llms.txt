@@ -1,0 +1,37 @@
+# Cartel Planet Image Tools
+
+> Free, browser-based image toolkit at https://image.cartelplanet.in. All processing happens locally on the user's device. Images are never uploaded to a server. No sign-up, no limits, no watermark.
+
+## Tools
+- [Compress](https://image.cartelplanet.in/compress/): Shrink to any KB size
+- [Resize](https://image.cartelplanet.in/resize/): Pixels, %, social sizes
+- [Convert](https://image.cartelplanet.in/convert/): JPG, PNG, WEBP, HEIC…
+- [Crop](https://image.cartelplanet.in/crop/): Free or fixed ratio
+- [Rotate & flip](https://image.cartelplanet.in/rotate/): Turn and straighten
+- [Filters](https://image.cartelplanet.in/edit/): Brightness, colour, effects
+- [Watermark](https://image.cartelplanet.in/watermark/): Text or logo
+- [Remove EXIF](https://image.cartelplanet.in/remove-exif/): Strip location & data
+- [Image to PDF](https://image.cartelplanet.in/image-to-pdf/): Many images, one PDF
+- [Combine](https://image.cartelplanet.in/combine-images/): Join side by side or grid
+- [Favicon](https://image.cartelplanet.in/favicon-generator/): Every icon size + ICO
+- [Colour palette](https://image.cartelplanet.in/color-palette/): Pick and extract colours
+- [Base64](https://image.cartelplanet.in/image-to-base64/): Image to data URI
+
+## Popular pages
+- [Compress to 20KB](https://image.cartelplanet.in/compress/image-to-20kb/)
+- [Compress to 50KB](https://image.cartelplanet.in/compress/image-to-50kb/)
+- [Compress to 100KB](https://image.cartelplanet.in/compress/image-to-100kb/)
+- [HEIC to JPG](https://image.cartelplanet.in/convert/heic-to-jpg/)
+- [PNG to JPG](https://image.cartelplanet.in/convert/png-to-jpg/)
+- [JPG to PNG](https://image.cartelplanet.in/convert/jpg-to-png/)
+- [WEBP to JPG](https://image.cartelplanet.in/convert/webp-to-jpg/)
+- [JPG to WEBP](https://image.cartelplanet.in/convert/jpg-to-webp/)
+- [Passport photo maker](https://image.cartelplanet.in/resize/passport-photo/)
+
+## Facts
+- Opens: JPG, PNG, WEBP, AVIF, GIF, SVG, BMP, ICO, TIFF, HEIC/HEIF, camera RAW (embedded preview)
+- Saves: JPG, PNG, WEBP, BMP, ICO, AVIF (where the browser supports it), PDF, ZIP
+- Compress to an exact size in KB (for example 20KB for Indian exam and government forms)
+- Works offline once loaded; installable as an app
+- Publisher: Cartel Planet Technologies, a digital agency in Haryana, India, founded 2016 (https://cartelplanet.in/)
+- Privacy details: https://image.cartelplanet.in/security/

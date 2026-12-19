@@ -1,0 +1,67 @@
+# Marketing kit — Cartel Planet Image Tools
+
+## Positioning (one line)
+**Every image tool you need. Free, no sign-up, and your photos never leave your device.**
+
+Why it wins against TinyPNG, iLoveIMG, Compress2Go and similar sites:
+- **Private**: nothing is uploaded. Strong for ID photos, documents, client work and kids' photos.
+- **No limits, no watermark, no paywall.** Many competitors cap file count or size on free plans.
+- **13 tools in one workspace**: resize → watermark → compress without re-uploading.
+- **Built for India's real tasks**: exam/government form KB limits, passport photo, signature size.
+- **Works offline and installs like an app.**
+
+## Target audiences and the page to send each one to
+| Audience | Pain | Landing page |
+| --- | --- | --- |
+| Students and job seekers (SSC, UPSC, banking, state exams) | Photo/signature must be under 20KB or 50KB | /compress/image-to-20kb/ , /compress/image-to-50kb/ , /resize/passport-photo/ |
+| iPhone users | HEIC photos won't open on Windows or upload to sites | /convert/heic-to-jpg/ |
+| Small online sellers (Shopify, Meesho, Amazon, Instagram shops) | Product photos must be square, light, branded | /resize/ (Product 2000×2000), /watermark/ , /compress/ |
+| Bloggers, web developers, agencies | Slow pages, need WEBP, favicons | /convert/jpg-to-webp/ , /favicon-generator/ , /image-to-base64/ |
+| Privacy-conscious users, parents | Photos reveal home location | /remove-exif/ |
+| Office/admin staff | Combine scans into one PDF | /image-to-pdf/ |
+
+## SEO: keywords each page targets
+- compress image to 20kb, photo size reducer in kb, reduce image size to 50kb, compress jpeg to 100kb
+- heic to jpg, convert iphone photo to jpg, png to jpg, webp to jpg, jpg to webp
+- passport size photo maker online, resize image to 35x45 mm
+- remove exif data online, remove location from photo
+- image to pdf, jpg to pdf without upload
+- favicon generator, image colour picker, image to base64
+
+Next pages worth adding in `build/site-data.mjs` (copy an existing entry and change the preset):
+`/compress/image-to-10kb/`, `/compress/image-to-200kb/`, `/resize/signature/` (preset `signature`), `/resize/instagram/` (preset `ig-post`), `/resize/youtube-thumbnail/` (preset `yt-thumb`).
+
+## Launch checklist
+1. Deploy `public/`, then submit the sitemap in Google Search Console and Bing Webmaster Tools.
+2. Add your GA4 ID in `build/site-data.mjs` → `SITE.gaId`, rebuild. The site already sends these events: `images_added`, `tool_view`, `tool_run`, `download`, `share_click`, `pwa_install`.
+3. Fill in real LinkedIn / Instagram / X profile URLs in `SITE.social` (helps Google connect the brand).
+4. Link to the tools from cartelplanet.in (header menu "Free tools" and footer). Internal links from your main domain are the fastest ranking boost.
+5. List the tool on: Product Hunt, AlternativeTo (as an alternative to TinyPNG, iLoveIMG, Squoosh), SaaSHub, Indie Hackers, and free-tools directories.
+6. Answer questions on Quora and Reddit (r/IndiaJobs, r/Indian_Academia, r/photography, r/webdev) where people ask how to reduce photo size or convert HEIC, and link the exact landing page.
+7. Make 3 short screen recordings (15–30 s) for Reels/Shorts: "Photo to 20KB in 5 seconds", "iPhone HEIC to JPG on Windows", "Remove location from your photos".
+
+## Ready-to-post copy
+
+**LinkedIn / Facebook**
+> We built a free image toolkit that never uploads your photos. Compress to 20KB for exam forms, convert iPhone HEIC to JPG, resize for Instagram, watermark product photos, remove hidden GPS data, and turn images into a PDF. 13 tools, no sign-up, no limits, works offline.
+> Try it: https://image.cartelplanet.in
+
+**Instagram / Reels caption**
+> Form says "photo must be under 20KB"? 😩 Do it in 5 seconds, free, on your phone. Nothing gets uploaded. 🔒
+> Link in bio → image.cartelplanet.in
+> #photoresize #20kb #sscexam #govtjobs #iphonetips #heic #smallbusinessindia
+
+**WhatsApp share**
+> Free tool to reduce photo size to 20KB / 50KB, make passport photos and convert iPhone photos to JPG. Works on phone, no app needed, nothing uploaded: https://image.cartelplanet.in/compress/image-to-20kb/
+
+**X (Twitter)**
+> Free image tools that run 100% in your browser. No uploads, no limits, no watermark. Compress to any KB, HEIC→JPG, resize, crop, watermark, strip EXIF, image→PDF, favicons. https://image.cartelplanet.in
+
+**Product Hunt tagline**
+> 13 free image tools that never upload your photos
+
+## Lead generation for the agency
+Every page ends with a "Talk to Cartel Planet" block linking to cartelplanet.in with UTM tags (`utm_source=imagetools&utm_medium=referral&utm_campaign=footer_cta`), so agency leads from the tools show up in your analytics.
+
+## Things to avoid
+Don't add invented testimonials, star ratings or "happy users" counters. The old page had stock-photo reviews with mismatched names and counters that went up on a timer; Google's spam policies and India's consumer protection rules on fake reviews both penalise this. Once real users leave feedback (with permission), add those instead.
