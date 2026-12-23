@@ -1,0 +1,658 @@
+# Cartel Planet Image Tools — full reference
+
+> Cartel Planet Image Tools is a free website with 13 image tools that run in your browser: compress to any KB size, resize, convert HEIC to JPG, crop, rotate, filters, watermark, remove EXIF, image to PDF, combine, favicon, colour palette and Base64. Images are never uploaded, there is no sign-up and no limit.
+
+Website: https://image.cartelplanet.in/
+Publisher: Cartel Planet Technologies, #41-A, Gobind Nagar, Ambala Cantt-133001, Haryana, India. Email contact@cartelplanet.in. Phone and WhatsApp +91 90537 91515. Agency website https://cartelplanet.in/
+Last updated: 2026-12-23
+
+## Every image tool you need, in one place
+URL: https://image.cartelplanet.in/
+
+Cartel Planet Image Tools is a free website with 13 image tools that run in your browser: compress to any KB size, resize, convert HEIC to JPG, crop, rotate, filters, watermark, remove EXIF, image to PDF, combine, favicon, colour palette and Base64. Images are never uploaded, there is no sign-up and no limit.
+
+### 13 image tools. One page. Zero uploads.
+Most "free" image websites upload your photos to their servers, show you ads while you wait, and then limit how many files you can process. This toolkit works differently. Every tool runs right inside your browser, so your images stay on your own phone or computer. That makes it faster, private by design and free without limits.
+
+### Built for the jobs people actually do
+Shrink a photo to 20KB for a government or exam form. Turn iPhone HEIC photos into JPG. Resize a batch of product photos to 2000×2000 for your store. Crop a perfect Instagram post, add your logo as a watermark, or remove the hidden GPS location before you share a picture. Each tool is one click away, and your images carry over when you switch tools.
+
+Q: Which image formats can I open?
+A: JPG, JPEG, PNG, WEBP, AVIF, GIF, SVG, BMP, ICO, TIFF and HEIC/HEIF from iPhones. For camera RAW files (CR2, NEF, ARW, DNG and others) the tool uses the full-size preview built into the file.
+
+Q: Which formats can I save to?
+A: JPG, PNG, WEBP, BMP and ICO in every browser, plus AVIF where your browser supports it. You can also export to PDF, a favicon package, a Base64 data URI or a CSS colour palette.
+
+Q: Can I use several tools on the same images?
+A: Yes. After a tool finishes, click "Keep editing these results" and then pick another tool, for example resize, then watermark, then compress.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Compress images to any size
+URL: https://image.cartelplanet.in/compress/
+
+To compress an image, add it, set a maximum size in KB (for example 50KB) or a quality level, and press Compress. The tool keeps the best quality that fits under your limit and never makes a file bigger than the original. Everything runs on your device.
+
+### Hit the exact file size a form asks for
+Job portals, exam forms, passport and visa sites often reject photos over a set size. Type the limit in KB, add your images and the compressor searches for the highest quality that still fits. If a photo cannot fit at its current dimensions, it is scaled down just enough to get under the limit.
+
+### Make websites load faster
+Large images are the most common reason a website is slow. Limit the width to 1920 px and save as WEBP to cut file sizes by 60–90% with no visible difference. Faster pages rank better on Google and keep more visitors.
+
+Q: How small can I make a photo?
+A: Almost any size. A typical phone photo can go below 20KB, although very small targets need lower resolution, so faces and text will look softer.
+
+Q: Will compression reduce quality?
+A: Lossy compression removes detail your eyes rarely notice. At quality settings around 75–85% most people cannot see a difference. Use the hold-to-compare button in other tools to check, or compare the downloaded file.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Compress image to 20KB
+URL: https://image.cartelplanet.in/compress/image-to-20kb/
+
+To compress an image to 20KB, add your photo on this page, keep the target at 20KB and press Compress. The tool lowers quality step by step, and if needed the dimensions, until the file is under 20KB. Then press Download. Nothing is uploaded.
+
+### Why 20KB?
+Many government, exam and recruitment portals in India (SSC, UPSC, banking exams and state forms) ask for a photo or signature under 20KB. This tool gets you there in one step, without installing an app.
+
+### How it works
+The compressor tries different quality levels until the file is under 20KB, then keeps the best-looking result. If the photo is very large, it reduces the dimensions slightly as well. You can change the target at any time, for example to 10KB or 200KB.
+
+Q: My photo is still above 20KB. What can I do?
+A: Crop the photo to just your face first (use the Crop tool), then compress again. Fewer pixels means a sharper result at the same file size.
+
+Q: Which format should I choose?
+A: JPG is accepted everywhere and is the safest choice for forms. WEBP gives smaller files for websites.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Compress image to 50KB
+URL: https://image.cartelplanet.in/compress/image-to-50kb/
+
+To compress an image to 50KB, add your photo, keep the target at 50KB and press Compress, then Download. The tool finds the sharpest version that is under 50KB, right on your device.
+
+### Why 50KB?
+50KB is a common limit for application forms, profile pictures and email attachments. The tool finds the best quality that fits under 50KB.
+
+### How it works
+The compressor tries different quality levels until the file is under 50KB, then keeps the best-looking result. If the photo is very large, it reduces the dimensions slightly as well. You can change the target at any time, for example to 10KB or 200KB.
+
+Q: My photo is still above 50KB. What can I do?
+A: Crop the photo to just your face first (use the Crop tool), then compress again. Fewer pixels means a sharper result at the same file size.
+
+Q: Which format should I choose?
+A: JPG is accepted everywhere and is the safest choice for forms. WEBP gives smaller files for websites.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Compress image to 100KB
+URL: https://image.cartelplanet.in/compress/image-to-100kb/
+
+To compress an image to 100KB, add your photo, keep the target at 100KB and press Compress, then Download. Most phone photos fit under 100KB at full width with no visible loss.
+
+### Why 100KB?
+100KB is a common limit for application forms, profile pictures and email attachments. The tool finds the best quality that fits under 100KB.
+
+### How it works
+The compressor tries different quality levels until the file is under 100KB, then keeps the best-looking result. If the photo is very large, it reduces the dimensions slightly as well. You can change the target at any time, for example to 10KB or 200KB.
+
+Q: My photo is still above 100KB. What can I do?
+A: Crop the photo to just your face first (use the Crop tool), then compress again. Fewer pixels means a sharper result at the same file size.
+
+Q: Which format should I choose?
+A: JPG is accepted everywhere and is the safest choice for forms. WEBP gives smaller files for websites.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Resize images in seconds
+URL: https://image.cartelplanet.in/resize/
+
+To resize an image, add it, choose Percent, exact Pixels or a Preset such as Instagram 1080×1080 or passport 35×45 mm, then press Resize. Keep "Keep aspect ratio" on to avoid stretching.
+
+### Ready-made sizes for every platform
+Choose Instagram post, story, YouTube thumbnail, LinkedIn banner, passport photo, product image and more. Pick "Crop to fill" for a clean edge-to-edge result or "Fit inside" to keep the whole picture with borders.
+
+### Sharp results, even when shrinking a lot
+The resizer scales in several high-quality steps, which avoids the jagged edges you get from one big jump. Resize a whole folder of photos at once and download them as a ZIP.
+
+Q: Can I resize without stretching my photo?
+A: Yes. Keep "Keep aspect ratio" ticked in Pixels mode, or use "Crop to fill" or "Fit inside" with presets.
+
+Q: Does resizing make my image bigger in KB?
+A: Making the dimensions smaller almost always makes the file smaller. To hit an exact KB limit, use the Compress tool afterwards.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Passport size photo maker
+URL: https://image.cartelplanet.in/resize/passport-photo/
+
+A passport photo in India and most countries is 35×45 mm, which is 413×531 pixels at 300 DPI. Add your photo, keep the Passport preset and press Resize. For best results, crop to head and shoulders first with the 35:45 ratio.
+
+### The right size, every time
+Indian, UK, EU and most other passports use a 35×45 mm photo. At 300 DPI that is 413×531 pixels, which is what this preset produces. The US visa preset makes a 2×2 inch (600×600 px) photo.
+
+### Tips for an accepted photo
+Use a plain light background, face the camera, and keep your head centred. Crop around your head and shoulders with the Crop tool (choose the 35:45 ratio), then resize here. If a website has a KB limit, finish with the Compress tool.
+
+Q: Can I print this photo?
+A: Yes. Print it at 35×45 mm. Many photo shops can also print several on one sheet using the Combine tool in grid mode.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Convert images to any format
+URL: https://image.cartelplanet.in/convert/
+
+To convert an image, add it, choose JPG, PNG, WEBP, AVIF, BMP or ICO and press Convert. The tool opens iPhone HEIC, TIFF, SVG, GIF and camera RAW files as well.
+
+### Choose the right format
+JPG is best for photos and works everywhere. PNG keeps transparency and sharp text. WEBP and AVIF make much smaller files for websites. ICO is for website icons.
+
+### Convert a whole batch
+Add as many images as you like, pick the output format once, and download everything as a single ZIP file.
+
+Q: Can I convert to GIF or TIFF?
+A: Browsers cannot create GIF or TIFF files, so those are available as inputs only. JPG or PNG are the best replacements for most uses.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Convert HEIC to JPG
+URL: https://image.cartelplanet.in/convert/heic-to-jpg/
+
+To convert HEIC to JPG, add your iPhone photos, keep JPG selected and press Convert, then download them one by one or as a ZIP. Whole albums convert in one go and nothing is uploaded.
+
+### About HEIC to JPG
+iPhones save photos as HEIC to save space. Convert whole albums to JPG in one go, right on your phone or computer, without sending your personal photos to a server.
+
+### Private and fast
+The conversion runs on your own device, so even hundreds of photos convert quickly and nothing is uploaded.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Convert PNG to JPG
+URL: https://image.cartelplanet.in/convert/png-to-jpg/
+
+Add your images, choose the format to convert to, then press Convert. Your images are processed on your own device and are never uploaded.
+
+### About PNG to JPG
+Transparent areas are filled with white (or any colour you choose), because JPG does not support transparency.
+
+### Private and fast
+The conversion runs on your own device, so even hundreds of photos convert quickly and nothing is uploaded.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Convert JPG to PNG
+URL: https://image.cartelplanet.in/convert/jpg-to-png/
+
+Add your images, choose the format to convert to, then press Convert. Your images are processed on your own device and are never uploaded.
+
+### About JPG to PNG
+PNG keeps every pixel exactly as it is, so the file is usually larger than the JPG.
+
+### Private and fast
+The conversion runs on your own device, so even hundreds of photos convert quickly and nothing is uploaded.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Convert WEBP to JPG
+URL: https://image.cartelplanet.in/convert/webp-to-jpg/
+
+Add your images, choose the format to convert to, then press Convert. Your images are processed on your own device and are never uploaded.
+
+### About WEBP to JPG
+WEBP is a modern web format. JPG is accepted by every app, printer and website form.
+
+### Private and fast
+The conversion runs on your own device, so even hundreds of photos convert quickly and nothing is uploaded.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Convert JPG to WEBP
+URL: https://image.cartelplanet.in/convert/jpg-to-webp/
+
+Add your images, choose the format to convert to, then press Convert. Your images are processed on your own device and are never uploaded.
+
+### About JPG to WEBP
+Google recommends WEBP for faster pages. Every modern browser supports it.
+
+### Private and fast
+The conversion runs on your own device, so even hundreds of photos convert quickly and nothing is uploaded.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Crop images precisely
+URL: https://image.cartelplanet.in/crop/
+
+Add your image, drag the crop box or pick a ratio, then press Crop. Your images are processed on your own device and are never uploaded.
+
+### Crop a batch the same way
+Add several photos and the same area is cropped from each one, which is perfect for product shots or screenshots taken at the same size.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Rotate, flip and straighten
+URL: https://image.cartelplanet.in/rotate/
+
+Add your images, rotate or flip them, straighten if needed, then press Rotate. Your images are processed on your own device and are never uploaded.
+
+### Fix a whole album at once
+Rotate or flip every image you add in one click. Use the straighten slider to fix a tilted horizon by up to 45°.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Photo filters and adjustments
+URL: https://image.cartelplanet.in/edit/
+
+Add your images, choose a filter or move the sliders, then press Apply edits. Your images are processed on your own device and are never uploaded.
+
+### Edit once, apply to all
+Set up a look on one photo with the live preview, then apply it to every image in your batch. Great for consistent product photos or social posts.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Watermark your photos
+URL: https://image.cartelplanet.in/watermark/
+
+Add your images, type your text or upload your logo, choose the position, then press Add watermark. Your images are processed on your own device and are never uploaded.
+
+### Protect your work and promote your brand
+Photographers, sellers and creators lose credit when images get shared without a name. A subtle watermark in the corner keeps your brand on every copy. Use "Tile" for strong protection on previews.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Remove hidden data from photos
+URL: https://image.cartelplanet.in/remove-exif/
+
+To remove EXIF data and GPS location from a photo, add it, check the hidden data the tool shows, and press Remove metadata. JPG and PNG files are cleaned without re-compressing, so quality stays the same.
+
+### What your photos say about you
+Phones store the exact GPS location, date, time and device details inside every photo. When you post or send the original file, anyone can read this. This tool shows what is inside and removes it. JPG and PNG files are cleaned without re-compressing, so quality stays identical.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Turn images into a PDF
+URL: https://image.cartelplanet.in/image-to-pdf/
+
+To turn images into a PDF, add them, arrange the order, choose A4, Letter or image size and press Create PDF. Each image becomes one page.
+
+### Perfect for documents and applications
+Combine photos of ID cards, certificates, receipts or notes into a single PDF that any office or website accepts. Each image becomes one page, scaled to fit.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Combine images
+URL: https://image.cartelplanet.in/combine-images/
+
+Add two or more images, choose side by side, stacked or grid, then press Combine images. Your images are processed on your own device and are never uploaded.
+
+### Before and after, comparisons and collages
+Show a before-and-after, compare products, or make a quick collage for social media. Change the order with the arrows and preview the result live.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Favicon generator
+URL: https://image.cartelplanet.in/favicon-generator/
+
+Add your logo, choose the shape and padding, then press Generate favicons. Your images are processed on your own device and are never uploaded.
+
+### Everything in one ZIP
+You get favicon.ico, PNG icons for browsers, the Apple touch icon, Android/PWA icons, a site.webmanifest file and the exact HTML tags to paste into your website head.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Colour picker and palette generator
+URL: https://image.cartelplanet.in/color-palette/
+
+Add an image to see its main colours, or click anywhere on it to pick an exact colour. Your images are processed on your own device and are never uploaded.
+
+### Match your brand colours
+Pull a colour scheme from a logo, a product photo or an inspiration image. Click any swatch to copy its HEX code, or download the palette as CSS variables.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Image to Base64
+URL: https://image.cartelplanet.in/image-to-base64/
+
+Add an image and copy the data URI, HTML tag or CSS from the output box. Your images are processed on your own device and are never uploaded.
+
+### When to use Base64
+Embedding small icons and logos as Base64 saves an extra download. For larger photos, a normal image file is usually faster, so the tool warns you when the output is big.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Compress image to 10KB
+URL: https://image.cartelplanet.in/compress/image-to-10kb/
+
+To compress an image to 10KB, open this page, add your photo, keep the target at 10KB and press Compress. The tool lowers quality step by step, and if needed the size, until the file is under 10KB, then you download it. Nothing is uploaded.
+
+### Where a 10KB limit is common
+Signature uploads on many recruitment and exam portals must be between 10KB and 20KB. Scan or photograph your signature on white paper, crop it tightly, then compress it here.
+
+### Sharper results at small sizes
+Crop to just the face or signature before compressing. Fewer pixels means the tool can keep more detail at the same file size.
+
+Q: Can I compress a signature to 10KB?
+A: Yes. Crop the signature first with the Crop tool so there is little empty space, then compress. JPG works best for forms.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Compress image to 30KB
+URL: https://image.cartelplanet.in/compress/image-to-30kb/
+
+To compress an image to 30KB, open this page, add your photo, keep the target at 30KB and press Compress. The tool lowers quality step by step, and if needed the size, until the file is under 30KB, then you download it. Nothing is uploaded.
+
+### Where a 30KB limit is common
+Many state government and university portals ask for photos between 20KB and 50KB. A 30KB target is a safe middle that keeps faces clear.
+
+### Sharper results at small sizes
+Crop to just the face or signature before compressing. Fewer pixels means the tool can keep more detail at the same file size.
+
+Q: Can I compress a signature to 30KB?
+A: Yes. Crop the signature first with the Crop tool so there is little empty space, then compress. JPG works best for forms.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Compress image to 200KB
+URL: https://image.cartelplanet.in/compress/image-to-200kb/
+
+To compress an image to 200KB, open this page, add your photo, keep the target at 200KB and press Compress. The tool lowers quality step by step, and if needed the size, until the file is under 200KB, then you download it. Nothing is uploaded.
+
+### Where a 200KB limit is common
+200KB is a common limit for job portals, scholarship forms and email attachments, and a good size for photos on most websites.
+
+### Sharper results at small sizes
+Crop to just the face or signature before compressing. Fewer pixels means the tool can keep more detail at the same file size.
+
+Q: Can I compress a signature to 200KB?
+A: Yes. Crop the signature first with the Crop tool so there is little empty space, then compress. JPG works best for forms.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Resize signature for online forms
+URL: https://image.cartelplanet.in/resize/signature/
+
+To resize a signature for an online form, sign on white paper, photograph it, add the photo here, keep the Signature 140×60 preset and press Resize. If the form has a KB limit, open Compress next and set 10KB or 20KB. Always check the exact size your form asks for.
+
+### Two steps to an accepted signature
+First resize to the pixel size the form asks for (140×60 is common), then compress to the KB limit. Use "Keep editing these results" to move from Resize to Compress without adding the file again.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Resize images for Instagram
+URL: https://image.cartelplanet.in/resize/instagram/
+
+Instagram posts look best at 1080×1080 (square) or 1080×1350 (portrait), and stories and reels at 1080×1920. Add your photos, pick the preset, choose "Crop to fill" for edge-to-edge or "Fit inside" to keep the whole photo, then press Resize.
+
+### Stop Instagram cropping your photos
+Upload at the exact size Instagram expects and your photo appears just as you designed it. Use the Watermark tool afterwards to add your handle or logo.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Resize to a YouTube thumbnail
+URL: https://image.cartelplanet.in/resize/youtube-thumbnail/
+
+YouTube recommends thumbnails of 1280×720 pixels (16:9) under 2MB. Add your image, keep the YouTube thumbnail preset and press Resize. If the file is over 2MB, use Compress with a 1MB target.
+
+### Thumbnails decide clicks
+A sharp, correctly sized thumbnail is one of the biggest drivers of views. Combine images side by side for before-and-after thumbnails with the Combine tool.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## Convert JPG to PDF
+URL: https://image.cartelplanet.in/convert/jpg-to-pdf/
+
+To convert JPG to PDF, add your photos, put them in the right order with the arrows, choose A4 or Letter and press Create PDF. Each photo becomes one page, and the PDF downloads straight to your device.
+
+### Ideal for documents
+Photograph certificates, ID cards or receipts with your phone and combine them into one PDF that any office or website accepts.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+Q: Is it really free?
+A: Yes. There is no sign-up, no watermark added to your images, no daily limit and no paid tier.
+
+Q: Does it work on my phone?
+A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac and Linux. On a phone you can also add it to your home screen and use it like an app.
+
+## फोटो का साइज 20KB करें
+URL: https://image.cartelplanet.in/hi/compress-image-to-20kb/ (Hindi)
+
+फोटो का साइज 20KB करने के लिए: इस पेज पर अपनी फोटो जोड़ें, टारगेट 20KB रहने दें और Compress दबाएं। टूल क्वालिटी को धीरे-धीरे कम करता है जब तक फाइल 20KB से छोटी न हो जाए, फिर Download दबाएं। आपकी फोटो कहीं अपलोड नहीं होती।
+
+### सरकारी और परीक्षा फॉर्म के लिए
+SSC, UPSC, बैंक परीक्षा और राज्य सरकार के कई फॉर्म में फोटो या सिग्नेचर 20KB से कम मांगा जाता है। यह टूल बिना कोई ऐप इंस्टॉल किए, एक क्लिक में यह कर देता है।
+
+### बेहतर क्वालिटी के लिए टिप
+पहले Crop टूल से सिर्फ चेहरा या सिग्नेचर रखें, फिर Compress करें। कम पिक्सल होने से उसी साइज में फोटो ज़्यादा साफ़ आती है।
+
+Q: क्या मेरी फोटो सर्वर पर अपलोड होती है?
+A: नहीं। सारा काम आपके ब्राउज़र में, आपके अपने फोन या कंप्यूटर पर होता है। फोटो कहीं नहीं भेजी जाती।
+
+Q: क्या यह मोबाइल पर चलता है?
+A: हाँ। Android और iPhone के किसी भी ब्राउज़र में चलता है, कोई ऐप नहीं चाहिए।
+
+Q: क्या यह फ्री है?
+A: हाँ, पूरी तरह फ्री। न साइन-अप, न वॉटरमार्क, न कोई लिमिट।
+
+## पासपोर्ट साइज फोटो बनाएं
+URL: https://image.cartelplanet.in/hi/passport-size-photo/ (Hindi)
+
+पासपोर्ट साइज फोटो बनाने के लिए: अपनी फोटो जोड़ें, Passport photo 35×45 mm प्रीसेट चुना रहने दें और Resize दबाएं। बेहतर रिज़ल्ट के लिए पहले Crop टूल में 35:45 रेशियो से चेहरा और कंधे चुनें।
+
+### सही साइज, हर बार
+भारतीय पासपोर्ट और ज़्यादातर फॉर्म 35×45 mm फोटो मांगते हैं, जो 300 DPI पर 413×531 पिक्सल होती है। अगर वेबसाइट KB लिमिट मांगे, तो उसके बाद Compress टूल इस्तेमाल करें।
+
+Q: क्या मैं इसे प्रिंट कर सकता हूँ?
+A: हाँ। 35×45 mm पर प्रिंट करें। एक शीट पर कई फोटो के लिए Combine टूल का Grid मोड इस्तेमाल करें।
+
+Q: क्या मेरी फोटो सर्वर पर जाती है?
+A: नहीं। सब कुछ आपके डिवाइस पर ही होता है।
+
+## For business
+Register free for Image Tools Pro early access, or get Cartel Planet to speed up your website, build your online store and run SEO and ads. Talk to us on WhatsApp.
+Planned Pro features: Bulk processing, Background remover, Brand kit, Team workspace, Tools on your website, Priority support.
+Services: Website speed & image optimisation (We find what is slowing your site down and fix it: images, code, caching and hosting.) New website or online store (Fast, mobile-first business websites, landing pages and Shopify or custom stores.) SEO & Google/Meta ads (Get found on Google and Maps, and run ads that pay back.) Custom tools & automation (CRM, billing, stock and workflow tools built around how your business runs.)

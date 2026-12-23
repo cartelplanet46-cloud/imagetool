@@ -11,6 +11,7 @@
   const track = (name, params) => { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) { /* ignore */ } };
 
   const META = JSON.parse(($('#cp-tools') || { textContent: '{}' }).textContent);
+  const WA = (JSON.parse(($('#cp-site') || { textContent: '{}' }).textContent).whatsapp) || '919053791515';
   const root = $('#app');
   if (!root) return;
 
@@ -842,6 +843,14 @@
     else html += '<button type="button" class="btn primary block" data-zip>' + icon('download') + ' Download all (ZIP)</button>';
     if (!combined && TOOLS[state.tool].run) html += '<button type="button" class="btn ghost block sm" data-chain>' + icon('arrow-right') + ' Keep editing these results</button>';
     html += '<p class="share-line">Found this useful? <button type="button" class="link" data-share>Share it with a friend</button></p>';
+    const c = META[state.tool] && META[state.tool].cta;
+    if (c) {
+      const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Cartel Planet, I used your ' + TOOLS[state.tool].name + ' tool. I am interested in: ' + c.interest + '.');
+      html += '<div class="res-cta"><strong>' + icon('rocket') + ' ' + esc(c.title) + '</strong><p>' + esc(c.text) + '</p>' +
+        '<div class="res-cta-btns"><a class="btn primary sm" href="/business/?interest=' + encodeURIComponent(c.interest) + '&src=' + state.tool + '#register" data-cta="result_' + state.tool + '">' + esc(c.button) + '</a>' +
+        '<a class="btn wa sm" href="' + wa + '" target="_blank" rel="noopener" data-cta="result_wa_' + state.tool + '">' + icon('message-circle') + ' WhatsApp</a></div>' +
+        '<span class="res-powered">Free tool powered by <a href="https://www.cartelplanet.in/?utm_source=imagetools&utm_medium=referral&utm_campaign=result_powered" target="_blank" rel="noopener">Cartel Planet</a></span></div>';
+    }
     el.results.innerHTML = html;
     el.results.hidden = false;
     el.results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1067,6 +1076,52 @@
     localStorage.setItem('cp-theme', next);
   });
   document.querySelectorAll('[data-share-site]').forEach((b) => b.addEventListener('click', () => window.cpShare && window.cpShare()));
+
+  const ev = (name, params) => { if (window.gtag) window.gtag('event', name, params || {}); };
+  // Count every marketing call-to-action click (WhatsApp, register, header Pro).
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('[data-cta]');
+    if (a) ev(/wa\.me/.test(a.href || '') ? 'whatsapp_click' : 'cta_click', { cta: a.dataset.cta, page: location.pathname });
+  });
+
+  // Registration / enquiry forms. Posts to /api/lead.php; falls back to WhatsApp if the server can't take it.
+  const qs = new URLSearchParams(location.search);
+  document.querySelectorAll('form[data-lead]').forEach((f) => {
+    const sel = f.querySelector('select[name=interest]');
+    if (sel && qs.get('interest')) { const v = qs.get('interest'); const o = [...sel.options].find((x) => x.value === v); if (o) sel.value = v; }
+    const src = f.querySelector('[name=source]');
+    if (src && qs.get('src')) src.value += ':' + qs.get('src').replace(/[^a-z0-9_-]/gi, '').slice(0, 30);
+    const status = f.querySelector('.lf-status');
+    const say = (t, bad) => { status.textContent = t; status.className = 'lf-status' + (bad ? ' bad' : ' ok'); };
+    let started = false;
+    f.addEventListener('input', () => { if (!started) { started = true; ev('form_start', { form: src ? src.value : '' }); } });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      const phone = (d.phone || '').replace(/[^\d+]/g, '');
+      if (!d.name || d.name.trim().length < 2) return say('Please enter your name.', true), f.name.focus();
+      if (phone.replace(/\D/g, '').length < 10) return say('Please enter a valid WhatsApp or phone number.', true), f.phone.focus();
+      if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return say('Please check your email address.', true), f.email.focus();
+      if (!d.consent) return say('Please tick the box so we can contact you.', true);
+      d.page = location.pathname;
+      const btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('Sending…');
+      const waText = 'Hi Cartel Planet, I want to register.\nName: ' + d.name + '\nPhone: ' + phone + (d.email ? '\nEmail: ' + d.email : '') + (d.website ? '\nWebsite: ' + d.website : '') + '\nInterested in: ' + d.interest + (d.message ? '\n' + d.message : '');
+      const wa = 'https://wa.me/' + (window.CP_WA || '919053791515') + '?text=' + encodeURIComponent(waText);
+      try {
+        const r = await fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || 'failed');
+        ev('generate_lead', { form: d.source, interest: d.interest });
+        f.innerHTML = '<div class="lf-done"><h2>Thank you, ' + d.name.replace(/[<>&"]/g, '') + '!</h2><p>We have your details and will contact you within one working day. Want a faster reply?</p><a class="btn wa" target="_blank" rel="noopener" data-cta="lead_done_wa" href="' + wa + '">Message us on WhatsApp now</a></div>';
+      } catch (err) {
+        btn.disabled = false;
+        if (/Too many/.test(err.message)) return say('You have sent several requests already. Please message us on WhatsApp instead.', true);
+        say('We could not send the form. Opening WhatsApp so you can send it there…', true);
+        ev('generate_lead', { form: d.source, interest: d.interest, via: 'whatsapp_fallback' });
+        window.open(wa, '_blank', 'noopener');
+      }
+    });
+  });
 
   let deferred;
   const inst = document.querySelector('[data-install]');

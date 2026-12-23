@@ -65,3 +65,22 @@ Every page ends with a "Talk to Cartel Planet" block linking to cartelplanet.in 
 
 ## Things to avoid
 Don't add invented testimonials, star ratings or "happy users" counters. The old page had stock-photo reviews with mismatched names and counters that went up on a timer; Google's spam policies and India's consumer protection rules on fake reviews both penalise this. Once real users leave feedback (with permission), add those instead.
+
+## December 2026 marketing update
+
+**Domain decision:** keep `image.cartelplanet.in`. A new domain starts with zero authority and splits the brand. Fix the overlap with `cartelplanet.in/tools/compress-image-to-20kb` and `/tools/passport-photo-resizer`: either 301-redirect those two pages to the matching pages here, or add a canonical tag pointing here, and link the main site's /tools hub to this subdomain.
+
+**Lead capture**
+- `/business/` page: Image Tools Pro early-access list (planned features, edit `BUSINESS.pro` in `build/site-data.mjs`) and done-for-you services.
+- Registration form on `/business/` and `/contact/` posts to `/api/lead.php`, which emails `contact@cartelplanet.in` and keeps a CSV in `private-leads/` one level above `public_html`. If the server fails, the form opens WhatsApp with the details filled in.
+- Every tool shows a matching offer after the result (for example "Is your website slow because of heavy images?") with Register and WhatsApp buttons.
+- Floating WhatsApp button on every page, "Get Pro free" in the header, "Powered by Cartel Planet" under every tool.
+
+**GA4 events** (once `gaId` is set): `cta_click`, `whatsapp_click`, `form_start`, `generate_lead`, plus the tool events. Mark `generate_lead` and `whatsapp_click` as key events (conversions) in GA4 and import them into Google Ads.
+
+**SEO / AEO / GEO**
+- "Quick answer" box on every tool page, HowTo + FAQ + Breadcrumb + Organization schema.
+- New pages: compress to 10KB, 30KB, 200KB; signature resize; Instagram; YouTube thumbnail; JPG to PDF; Hindi 20KB and passport pages with hreflang.
+- `llms.txt`, `llms-full.txt`, AI crawlers allowed in robots.txt, `/.well-known/security.txt`, `humans.txt`, IndexNow key file.
+
+**After upload:** flush the Hostinger CDN cache, submit the sitemap in Google Search Console and Bing Webmaster Tools, and send one test form to check the email arrives (check spam the first time).

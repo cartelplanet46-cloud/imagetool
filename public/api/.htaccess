@@ -1,0 +1,9 @@
+# Only lead.php is reachable in this folder; stored data is never served.
+Options -Indexes
+<FilesMatch "\.(csv|json|txt|log)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-store"
+  Header set X-Robots-Tag "noindex"
+</IfModule>

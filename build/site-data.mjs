@@ -5,7 +5,11 @@ export const SITE = {
   origin: 'https://image.cartelplanet.in',
   brand: 'Cartel Planet',
   agencyUrl: 'https://cartelplanet.in/',
-  updated: '2026-12-19',
+  updated: '2026-12-23',
+  // Bing Webmaster Tools verification code (content of msvalidate.01). Leave empty if not used.
+  bingVerify: '',
+  // IndexNow key: the file /<key>.txt is generated automatically. Change only if you rotate the key.
+  indexNowKey: 'c7f3a91e5b2d4e8f9a6c1b0d3e2f4a5b',
   // Paste your GA4 Measurement ID (G-XXXXXXX) to turn on analytics. Leave empty to disable.
   gaId: '',
   // Fill in real profile URLs to strengthen brand signals in search. Empty entries are skipped.
@@ -18,19 +22,32 @@ export const SITE = {
 
 // Tool tabs, in display order. id must match a tool in assets/js/app.js.
 export const TOOLS = [
-  { group: 'Optimise', id: 'compress', name: 'Compress', icon: 'image-down', desc: 'Shrink to any KB size' },
-  { id: 'resize', name: 'Resize', icon: 'scaling', desc: 'Pixels, %, social sizes' },
-  { id: 'convert', name: 'Convert', icon: 'repeat', desc: 'JPG, PNG, WEBP, HEIC…' },
-  { group: 'Edit', id: 'crop', name: 'Crop', icon: 'crop', desc: 'Free or fixed ratio' },
-  { id: 'rotate', name: 'Rotate & flip', icon: 'rotate-cw', desc: 'Turn and straighten' },
-  { id: 'edit', name: 'Filters', icon: 'sliders-horizontal', desc: 'Brightness, colour, effects' },
-  { id: 'watermark', name: 'Watermark', icon: 'stamp', desc: 'Text or logo' },
-  { group: 'Documents & privacy', id: 'exif', name: 'Remove EXIF', icon: 'shield-off', desc: 'Strip location & data' },
-  { id: 'pdf', name: 'Image to PDF', icon: 'file-text', desc: 'Many images, one PDF' },
-  { id: 'combine', name: 'Combine', icon: 'layout-grid', desc: 'Join side by side or grid' },
-  { group: 'Web & design', id: 'favicon', name: 'Favicon', icon: 'app-window', desc: 'Every icon size + ICO' },
-  { id: 'palette', name: 'Colour palette', icon: 'palette', desc: 'Pick and extract colours' },
-  { id: 'base64', name: 'Base64', icon: 'code', desc: 'Image to data URI' },
+  { group: 'Optimise', id: 'compress', name: 'Compress', icon: 'image-down', desc: 'Shrink to any KB size',
+    cta: { title: 'Is your website slow because of heavy images?', text: 'Cartel Planet can optimise every image on your website and speed it up, so you rank higher on Google and lose fewer visitors.', button: 'Get a free website speed check', interest: 'Website speed & image optimisation' }, how: 'Add your images, set the target size in KB or a quality level, then press Compress.' },
+  { id: 'resize', name: 'Resize', icon: 'scaling', desc: 'Pixels, %, social sizes',
+    cta: { title: 'Posting for your business every day?', text: 'Let Cartel Planet run your social media: on-brand creatives in the right size for every platform, every week.', button: 'Talk about social media marketing', interest: 'Social media & ads' }, how: 'Add your images, pick percent, exact pixels or a preset like Instagram or passport, then press Resize.' },
+  { id: 'convert', name: 'Convert', icon: 'repeat', desc: 'JPG, PNG, WEBP, HEIC…',
+    cta: { title: 'Selling online?', text: 'We build fast e-commerce stores with product images that load instantly in WEBP, on Shopify or custom.', button: 'Get an e-commerce quote', interest: 'New website / online store' }, how: 'Add your images, choose the format to convert to, then press Convert.' },
+  { group: 'Edit', id: 'crop', name: 'Crop', icon: 'crop', desc: 'Free or fixed ratio',
+    cta: { title: 'Selling products online?', text: 'We build e-commerce stores and catalogues where every product image is clean, consistent and fast.', button: 'Talk about your online store', interest: 'New website / online store' }, how: 'Add your image, drag the crop box or pick a ratio, then press Crop.' },
+  { id: 'rotate', name: 'Rotate & flip', icon: 'rotate-cw', desc: 'Turn and straighten',
+    cta: { title: 'Want a website that looks right on every phone?', text: 'We design and build fast, mobile-first business websites.', button: 'Get a website quote', interest: 'New website / online store' }, how: 'Add your images, rotate or flip them, straighten if needed, then press Rotate.' },
+  { id: 'edit', name: 'Filters', icon: 'sliders-horizontal', desc: 'Brightness, colour, effects',
+    cta: { title: 'Want your brand to look premium everywhere?', text: 'From logo to social creatives, Cartel Planet builds a consistent brand look that customers trust.', button: 'Talk about branding', interest: 'Branding & creatives' }, how: 'Add your images, choose a filter or move the sliders, then press Apply edits.' },
+  { id: 'watermark', name: 'Watermark', icon: 'stamp', desc: 'Text or logo',
+    cta: { title: 'Protecting your brand online?', text: 'We grow brands with SEO, social media and Google/Meta ads that bring paying customers, not just likes.', button: 'Get a growth plan', interest: 'SEO & Google/Meta ads' }, how: 'Add your images, type your text or upload your logo, choose the position, then press Add watermark.' },
+  { group: 'Documents & privacy', id: 'exif', name: 'Remove EXIF', icon: 'shield-off', desc: 'Strip location & data',
+    cta: { title: "Care about your customers' privacy?", text: "We build secure websites and apps with privacy designed in from day one.", button: 'Talk to our developers', interest: 'Custom tool or software' }, how: 'Add your photos, see what hidden data they contain, then press Remove metadata.' },
+  { id: 'pdf', name: 'Image to PDF', icon: 'file-text', desc: 'Many images, one PDF',
+    cta: { title: 'Still sharing documents as photos?', text: 'We build simple business software for billing, documents, CRM and automation that saves your team hours every week.', button: 'Automate my business', interest: 'Custom tool or software' }, how: 'Add your images, put them in order, choose the page size, then press Create PDF.' },
+  { id: 'combine', name: 'Combine', icon: 'layout-grid', desc: 'Join side by side or grid',
+    cta: { title: 'Need ads that convert?', text: 'Before-and-after and comparison creatives are our speciality in Meta and Google ad campaigns.', button: 'Get an ads plan', interest: 'SEO & Google/Meta ads' }, how: 'Add two or more images, choose side by side, stacked or grid, then press Combine images.' },
+  { group: 'Web & design', id: 'favicon', name: 'Favicon', icon: 'app-window', desc: 'Every icon size + ICO',
+    cta: { title: 'Building a new website?', text: 'Cartel Planet designs and builds fast, SEO-ready websites, favicons included.', button: 'Get a website quote', interest: 'New website / online store' }, how: 'Add your logo, choose the shape and padding, then press Generate favicons.' },
+  { id: 'palette', name: 'Colour palette', icon: 'palette', desc: 'Pick and extract colours',
+    cta: { title: 'Matching your brand colours?', text: 'Our designers create complete brand kits: logo, colours, fonts and templates.', button: 'Talk about branding', interest: 'Branding & creatives' }, how: 'Add an image to see its main colours, or click anywhere on it to pick an exact colour.' },
+  { id: 'base64', name: 'Base64', icon: 'code', desc: 'Image to data URI',
+    cta: { title: 'Want a faster website?', text: "We tune websites for Google's Core Web Vitals: images, code and hosting.", button: 'Get a free speed check', interest: 'Website speed & image optimisation' }, how: 'Add an image and copy the data URI, HTML tag or CSS from the output box.' },
 ];
 
 const commonFaq = [
@@ -76,7 +93,7 @@ export const PAGES = [
     ],
   },
   ...[20, 50, 100].map((kb) => ({
-    path: `/compress/image-to-${kb}kb/`, tool: 'compress', preset: { target: kb },
+    path: `/compress/image-to-${kb}kb/`, tool: 'compress', preset: { target: kb }, ...(kb === 20 ? { alt: '/hi/compress-image-to-20kb/' } : {}),
     title: `Compress Image to ${kb}KB Online Free — JPG, PNG, HEIC | No Upload`,
     desc: `Reduce any photo to under ${kb}KB in seconds for online forms, exams and job applications. Free, works on phone, images never leave your device.`,
     h1: `Compress image to ${kb}KB`,
@@ -111,7 +128,7 @@ export const PAGES = [
     ],
   },
   {
-    path: '/resize/passport-photo/', tool: 'resize', preset: { preset: 'passport' },
+    path: '/resize/passport-photo/', tool: 'resize', preset: { preset: 'passport' }, alt: '/hi/passport-size-photo/',
     title: 'Passport Size Photo Maker Online Free — 35×45 mm | No Upload',
     desc: 'Make a passport size photo (35×45 mm, 413×531 px at 300 DPI) from any picture. Free, private, works on phone. Also US visa 2×2 inch.',
     h1: 'Passport size photo maker',
@@ -250,6 +267,98 @@ export const PAGES = [
     intro: [['When to use Base64', 'Embedding small icons and logos as Base64 saves an extra download. For larger photos, a normal image file is usually faster, so the tool warns you when the output is big.']],
     faq: commonFaq,
   },
+
+  // ---- Long-tail landing pages (added Dec 2026)
+  ...[10, 30, 200].map((kb) => ({
+    path: `/compress/image-to-${kb}kb/`, tool: 'compress', preset: { target: kb },
+    title: `Compress Image to ${kb}KB Online Free — Photo & Signature | No Upload`,
+    desc: `Reduce a photo or signature to under ${kb}KB in seconds. Works on phone and PC, keeps it sharp, and your image never leaves your device.`,
+    h1: `Compress image to ${kb}KB`,
+    sub: `Add your photo or signature and it is made smaller than ${kb}KB automatically.`,
+    answer: `To compress an image to ${kb}KB, open this page, add your photo, keep the target at ${kb}KB and press Compress. The tool lowers quality step by step, and if needed the size, until the file is under ${kb}KB, then you download it. Nothing is uploaded.`,
+    intro: [
+      [`Where a ${kb}KB limit is common`, kb === 10
+        ? 'Signature uploads on many recruitment and exam portals must be between 10KB and 20KB. Scan or photograph your signature on white paper, crop it tightly, then compress it here.'
+        : kb === 30 ? 'Many state government and university portals ask for photos between 20KB and 50KB. A 30KB target is a safe middle that keeps faces clear.'
+        : '200KB is a common limit for job portals, scholarship forms and email attachments, and a good size for photos on most websites.'],
+      ['Sharper results at small sizes', 'Crop to just the face or signature before compressing. Fewer pixels means the tool can keep more detail at the same file size.'],
+    ],
+    faq: [
+      [`Can I compress a signature to ${kb}KB?`, 'Yes. Crop the signature first with the Crop tool so there is little empty space, then compress. JPG works best for forms.'],
+      ...commonFaq,
+    ],
+  })),
+  {
+    path: '/resize/signature/', tool: 'resize', preset: { preset: 'signature' },
+    title: 'Resize Signature Online — 140×60, Under 20KB for Exam Forms | Free',
+    desc: 'Resize your scanned signature to 140×60 pixels and compress it under 20KB for SSC, banking and government forms. Free, works on phone, no upload.',
+    h1: 'Resize signature for online forms',
+    sub: 'Make your signature the right size for exam and job forms in seconds.',
+    answer: 'To resize a signature for an online form, sign on white paper, photograph it, add the photo here, keep the Signature 140×60 preset and press Resize. If the form has a KB limit, open Compress next and set 10KB or 20KB. Always check the exact size your form asks for.',
+    intro: [['Two steps to an accepted signature', 'First resize to the pixel size the form asks for (140×60 is common), then compress to the KB limit. Use "Keep editing these results" to move from Resize to Compress without adding the file again.']],
+    faq: commonFaq,
+  },
+  {
+    path: '/resize/instagram/', tool: 'resize', preset: { preset: 'ig-post' },
+    title: 'Resize Image for Instagram — Post 1080×1080, Portrait, Story | Free',
+    desc: 'Resize photos for Instagram posts (1080×1080), portrait (1080×1350) and stories/reels (1080×1920) without blurry cropping. Free, batch, no upload.',
+    h1: 'Resize images for Instagram',
+    sub: 'Perfect sizes for posts, portrait posts and stories, for a whole batch at once.',
+    answer: 'Instagram posts look best at 1080×1080 (square) or 1080×1350 (portrait), and stories and reels at 1080×1920. Add your photos, pick the preset, choose "Crop to fill" for edge-to-edge or "Fit inside" to keep the whole photo, then press Resize.',
+    intro: [['Stop Instagram cropping your photos', 'Upload at the exact size Instagram expects and your photo appears just as you designed it. Use the Watermark tool afterwards to add your handle or logo.']],
+    faq: commonFaq,
+  },
+  {
+    path: '/resize/youtube-thumbnail/', tool: 'resize', preset: { preset: 'yt-thumb' },
+    title: 'YouTube Thumbnail Resizer — 1280×720 Under 2MB | Free Online',
+    desc: 'Resize any image to a 1280×720 YouTube thumbnail and keep it under the 2MB limit. Free, fast and private.',
+    h1: 'Resize to a YouTube thumbnail',
+    sub: 'Get the exact 1280×720 size YouTube recommends, in one click.',
+    answer: 'YouTube recommends thumbnails of 1280×720 pixels (16:9) under 2MB. Add your image, keep the YouTube thumbnail preset and press Resize. If the file is over 2MB, use Compress with a 1MB target.',
+    intro: [['Thumbnails decide clicks', 'A sharp, correctly sized thumbnail is one of the biggest drivers of views. Combine images side by side for before-and-after thumbnails with the Combine tool.']],
+    faq: commonFaq,
+  },
+  {
+    path: '/convert/jpg-to-pdf/', tool: 'pdf',
+    title: 'JPG to PDF Converter Online Free — Combine Photos into One PDF',
+    desc: 'Convert JPG, PNG or phone photos to a single PDF. A4 or Letter pages, margins and page order. Free, works on phone, nothing uploaded.',
+    h1: 'Convert JPG to PDF',
+    sub: 'Turn one or many photos into a single, tidy PDF.',
+    answer: 'To convert JPG to PDF, add your photos, put them in the right order with the arrows, choose A4 or Letter and press Create PDF. Each photo becomes one page, and the PDF downloads straight to your device.',
+    intro: [['Ideal for documents', 'Photograph certificates, ID cards or receipts with your phone and combine them into one PDF that any office or website accepts.']],
+    faq: commonFaq,
+  },
+  // ---- Hindi pages (हिंदी)
+  {
+    path: '/hi/compress-image-to-20kb/', tool: 'compress', preset: { target: 20 }, lang: 'hi', alt: '/compress/image-to-20kb/',
+    title: 'फोटो का साइज 20KB कैसे करें — फ्री ऑनलाइन, बिना अपलोड | Cartel Planet',
+    desc: 'किसी भी फोटो या सिग्नेचर को 20KB से कम करें, SSC, UPSC, बैंक और सरकारी फॉर्म के लिए। मोबाइल पर चलता है, फोटो आपके फोन से बाहर नहीं जाती।',
+    h1: 'फोटो का साइज 20KB करें',
+    sub: 'फोटो जोड़ें, और यह अपने आप 20KB से छोटी हो जाएगी, जितनी हो सके उतनी साफ़।',
+    answer: 'फोटो का साइज 20KB करने के लिए: इस पेज पर अपनी फोटो जोड़ें, टारगेट 20KB रहने दें और Compress दबाएं। टूल क्वालिटी को धीरे-धीरे कम करता है जब तक फाइल 20KB से छोटी न हो जाए, फिर Download दबाएं। आपकी फोटो कहीं अपलोड नहीं होती।',
+    intro: [
+      ['सरकारी और परीक्षा फॉर्म के लिए', 'SSC, UPSC, बैंक परीक्षा और राज्य सरकार के कई फॉर्म में फोटो या सिग्नेचर 20KB से कम मांगा जाता है। यह टूल बिना कोई ऐप इंस्टॉल किए, एक क्लिक में यह कर देता है।'],
+      ['बेहतर क्वालिटी के लिए टिप', 'पहले Crop टूल से सिर्फ चेहरा या सिग्नेचर रखें, फिर Compress करें। कम पिक्सल होने से उसी साइज में फोटो ज़्यादा साफ़ आती है।'],
+    ],
+    faq: [
+      ['क्या मेरी फोटो सर्वर पर अपलोड होती है?', 'नहीं। सारा काम आपके ब्राउज़र में, आपके अपने फोन या कंप्यूटर पर होता है। फोटो कहीं नहीं भेजी जाती।'],
+      ['क्या यह मोबाइल पर चलता है?', 'हाँ। Android और iPhone के किसी भी ब्राउज़र में चलता है, कोई ऐप नहीं चाहिए।'],
+      ['क्या यह फ्री है?', 'हाँ, पूरी तरह फ्री। न साइन-अप, न वॉटरमार्क, न कोई लिमिट।'],
+    ],
+  },
+  {
+    path: '/hi/passport-size-photo/', tool: 'resize', preset: { preset: 'passport' }, lang: 'hi', alt: '/resize/passport-photo/',
+    title: 'पासपोर्ट साइज फोटो कैसे बनाएं — 35×45 mm फ्री ऑनलाइन | Cartel Planet',
+    desc: 'किसी भी फोटो से 35×45 mm (413×531 पिक्सल) की पासपोर्ट साइज फोटो बनाएं। फ्री, मोबाइल पर चलता है, फोटो अपलोड नहीं होती।',
+    h1: 'पासपोर्ट साइज फोटो बनाएं',
+    sub: 'किसी भी फोटो को 35×45 mm की पासपोर्ट फोटो में बदलें।',
+    answer: 'पासपोर्ट साइज फोटो बनाने के लिए: अपनी फोटो जोड़ें, Passport photo 35×45 mm प्रीसेट चुना रहने दें और Resize दबाएं। बेहतर रिज़ल्ट के लिए पहले Crop टूल में 35:45 रेशियो से चेहरा और कंधे चुनें।',
+    intro: [['सही साइज, हर बार', 'भारतीय पासपोर्ट और ज़्यादातर फॉर्म 35×45 mm फोटो मांगते हैं, जो 300 DPI पर 413×531 पिक्सल होती है। अगर वेबसाइट KB लिमिट मांगे, तो उसके बाद Compress टूल इस्तेमाल करें।']],
+    faq: [
+      ['क्या मैं इसे प्रिंट कर सकता हूँ?', 'हाँ। 35×45 mm पर प्रिंट करें। एक शीट पर कई फोटो के लिए Combine टूल का Grid मोड इस्तेमाल करें।'],
+      ['क्या मेरी फोटो सर्वर पर जाती है?', 'नहीं। सब कुछ आपके डिवाइस पर ही होता है।'],
+    ],
+  },
 ];
 
 export const SECURITY_PAGE = {
@@ -257,4 +366,44 @@ export const SECURITY_PAGE = {
   title: 'How Cartel Planet Image Tools Keep Your Photos Private',
   desc: 'All image processing happens in your browser. No uploads, no storage, no tracking of your files. Here is exactly how it works.',
   h1: 'Your images never leave your device',
+};
+
+// Quick answers shown at the top of the content (answer engines quote these).
+export const ANSWERS = {
+  '/': 'Cartel Planet Image Tools is a free website with 13 image tools that run in your browser: compress to any KB size, resize, convert HEIC to JPG, crop, rotate, filters, watermark, remove EXIF, image to PDF, combine, favicon, colour palette and Base64. Images are never uploaded, there is no sign-up and no limit.',
+  '/compress/': 'To compress an image, add it, set a maximum size in KB (for example 50KB) or a quality level, and press Compress. The tool keeps the best quality that fits under your limit and never makes a file bigger than the original. Everything runs on your device.',
+  '/compress/image-to-20kb/': 'To compress an image to 20KB, add your photo on this page, keep the target at 20KB and press Compress. The tool lowers quality step by step, and if needed the dimensions, until the file is under 20KB. Then press Download. Nothing is uploaded.',
+  '/compress/image-to-50kb/': 'To compress an image to 50KB, add your photo, keep the target at 50KB and press Compress, then Download. The tool finds the sharpest version that is under 50KB, right on your device.',
+  '/compress/image-to-100kb/': 'To compress an image to 100KB, add your photo, keep the target at 100KB and press Compress, then Download. Most phone photos fit under 100KB at full width with no visible loss.',
+  '/resize/': 'To resize an image, add it, choose Percent, exact Pixels or a Preset such as Instagram 1080×1080 or passport 35×45 mm, then press Resize. Keep "Keep aspect ratio" on to avoid stretching.',
+  '/resize/passport-photo/': 'A passport photo in India and most countries is 35×45 mm, which is 413×531 pixels at 300 DPI. Add your photo, keep the Passport preset and press Resize. For best results, crop to head and shoulders first with the 35:45 ratio.',
+  '/convert/': 'To convert an image, add it, choose JPG, PNG, WEBP, AVIF, BMP or ICO and press Convert. The tool opens iPhone HEIC, TIFF, SVG, GIF and camera RAW files as well.',
+  '/convert/heic-to-jpg/': 'To convert HEIC to JPG, add your iPhone photos, keep JPG selected and press Convert, then download them one by one or as a ZIP. Whole albums convert in one go and nothing is uploaded.',
+  '/remove-exif/': 'To remove EXIF data and GPS location from a photo, add it, check the hidden data the tool shows, and press Remove metadata. JPG and PNG files are cleaned without re-compressing, so quality stays the same.',
+  '/image-to-pdf/': 'To turn images into a PDF, add them, arrange the order, choose A4, Letter or image size and press Create PDF. Each image becomes one page.',
+};
+
+// The "For business" page: services and the Pro early-access list.
+export const BUSINESS = {
+  path: '/business/',
+  title: 'Image Tools Pro & Business Services — Cartel Planet | Register Free',
+  desc: 'Register free for Image Tools Pro early access, or get Cartel Planet to speed up your website, build your online store and run SEO and ads. Talk to us on WhatsApp.',
+  h1: 'Grow your business faster with Cartel Planet',
+  sub: 'Use our image tools free. When you are ready to grow, our team builds fast websites and runs marketing that brings paying customers.',
+  // Edit this list to match what you will offer in Pro.
+  pro: [
+    ['Bulk processing', 'Hundreds of images and whole folders at once, with saved presets.'],
+    ['Background remover', 'Clean white or transparent backgrounds for product photos.'],
+    ['Brand kit', 'Save your watermark, logo, sizes and colours, and apply them in one click.'],
+    ['Team workspace', 'Share presets with your team so every image is on-brand.'],
+    ['Tools on your website', 'White-label image tools or an API for your own site or app.'],
+    ['Priority support', 'Direct WhatsApp support from the Cartel Planet team.'],
+  ],
+  services: [
+    ['gauge', 'Website speed & image optimisation', 'We find what is slowing your site down and fix it: images, code, caching and hosting.', 'https://www.cartelplanet.in/solutions/website'],
+    ['monitor-down', 'New website or online store', 'Fast, mobile-first business websites, landing pages and Shopify or custom stores.', 'https://www.cartelplanet.in/pricing/web-development'],
+    ['sparkles', 'SEO & Google/Meta ads', 'Get found on Google and Maps, and run ads that pay back.', 'https://www.cartelplanet.in/solutions/seo-growth'],
+    ['layers', 'Custom tools & automation', 'CRM, billing, stock and workflow tools built around how your business runs.', 'https://www.cartelplanet.in/solutions/custom-software'],
+  ],
+  interests: ['Image Tools Pro (early access)', 'Website speed & image optimisation', 'New website / online store', 'SEO & Google/Meta ads', 'Social media & ads', 'Branding & creatives', 'Custom tool or software', 'Something else'],
 };

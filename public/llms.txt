@@ -35,3 +35,6 @@
 - Works offline once loaded; installable as an app
 - Publisher: Cartel Planet Technologies, a digital agency in Haryana, India, founded 2016 (https://cartelplanet.in/)
 - Privacy details: https://image.cartelplanet.in/security/
+- Business services and Image Tools Pro early access: https://image.cartelplanet.in/business/
+- Contact: contact@cartelplanet.in, +91 90537 91515 (WhatsApp), #41-A, Gobind Nagar, Ambala Cantt-133001, Haryana, India
+- Full text for AI assistants: https://image.cartelplanet.in/llms-full.txt
