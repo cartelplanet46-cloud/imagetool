@@ -478,3 +478,10 @@ a.contact-card:hover { border-color: var(--brand); }
 .pop-col a:hover .i { color: var(--brand); }
 @media (max-width: 900px) { .pop-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .pop-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .pop-col ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .pop-col li, .pop-col li:first-child { border-top: 1px solid var(--line); }
+  .pop-col li:nth-child(-n+2) { border-top: 0; }
+  .pop-col a { font-size: .9rem; padding: 8px 0; }
+  .pop-col a .i { display: none; }
+}

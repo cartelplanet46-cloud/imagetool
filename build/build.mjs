@@ -85,7 +85,7 @@ const header = () => `
     <span class="brand-tag">Image Tools</span>
   </a>
   <nav class="head-nav" aria-label="Main">
-    <a href="/#all-h">All tools</a>
+    <a href="/#app">All tools</a>
     <a href="/business/">For business</a>
     <a href="/contact/">Contact</a>
   </nav>
@@ -271,6 +271,18 @@ function answerFor(p) {
   const tool = TOOLS.find((t) => t.id === p.tool);
   return p.answer || ANSWERS[p.path] || (tool ? tool.how + ' Your images are processed on your own device and are never uploaded.' : p.desc);
 }
+function contentSec(p, related) {
+  const hi = p.lang === 'hi';
+  return `  <section class="content">
+    ${byline(p)}
+    <div class="answer" id="quick-answer"><strong>${hi ? 'छोटा जवाब' : 'Quick answer'}</strong><p>${esc(answerFor(p))}</p></div>
+    ${p.alt ? `<p class="lang-switch">${ic('languages')} <a href="${p.alt}" hreflang="${hi ? 'en' : 'hi'}">${hi ? 'Read this page in English' : 'यह पेज हिंदी में पढ़ें'}</a></p>` : ''}
+    ${p.intro.map(([h, t]) => `<article><h2>${esc(h)}</h2><p>${esc(t)}</p></article>`).join('\n    ')}
+    ${sourcesBlock(p)}
+    ${related.length ? `<p class="related">Related: ${related.map((r) => `<a href="${r.path}">${esc(r.h1)}</a>`).join(' · ')}</p>` : ''}
+  </section>
+`;
+}
 function page(p) {
   const tool = TOOLS.find((t) => t.id === p.tool);
   const hi = p.lang === 'hi';
@@ -294,23 +306,12 @@ ${header()}
     </div>
   </section>
   <p class="powered">${ic('badge-check')} ${hi ? 'Cartel Planet द्वारा' : 'Powered by'} <a href="${SITE.agencyUrl}?utm_source=imagetools&utm_medium=referral&utm_campaign=powered_by" target="_blank" rel="noopener">Cartel Planet Technologies</a> · ${hi ? 'वेबसाइट, SEO और मार्केटिंग' : 'websites, SEO and growth marketing'} · <a href="/business/">${hi ? 'बिज़नेस के लिए' : 'For business'} ${ic('arrow-right')}</a></p>
-  <section class="content">
-    ${byline(p)}
-    <div class="answer" id="quick-answer"><strong>${hi ? 'छोटा जवाब' : 'Quick answer'}</strong><p>${esc(answerFor(p))}</p></div>
-    ${p.alt ? `<p class="lang-switch">${ic('languages')} <a href="${p.alt}" hreflang="${hi ? 'en' : 'hi'}">${hi ? 'Read this page in English' : 'यह पेज हिंदी में पढ़ें'}</a></p>` : ''}
-    ${p.intro.map(([h, t]) => `<article><h2>${esc(h)}</h2><p>${esc(t)}</p></article>`).join('\n    ')}
-    ${sourcesBlock(p)}
-    ${related.length ? `<p class="related">Related: ${related.map((r) => `<a href="${r.path}">${esc(r.h1)}</a>`).join(' · ')}</p>` : ''}
-  </section>
-  ${p.hub ? popularSection() : ''}
-  <section class="all-tools" aria-labelledby="all-h"><h2 id="all-h">${p.hub ? 'All image tools' : 'More free image tools'}</h2>${toolGrid()}</section>
-  ${steps}
-  ${why}
+  ${p.hub ? popularSection() + steps + why + contentSec(p, []) : contentSec(p, related) + `<section class="all-tools" aria-labelledby="all-h"><h2 id="all-h">More free image tools</h2>${toolGrid()}</section>` + steps}
+  ${cta}
   <section class="faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">Frequently asked questions</h2>
+    <h2 id="faq-h">${hi ? 'अक्सर पूछे जाने वाले सवाल' : 'Frequently asked questions'}</h2>
     ${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n    ')}
   </section>
-  ${cta}
 </main>
 ${footer()}
 <script type="application/json" id="cp-tools">${JSON.stringify(META)}</script>
