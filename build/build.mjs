@@ -13,7 +13,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /* ---------- icons: inline SVG sprite from lucide-static (ISC licence) ---------- */
 const ICONS = [...new Set([...TOOLS.map((t) => t.icon), 'upload', 'shield-check', 'plus', 'trash-2', 'zap', 'download', 'x', 'arrow-up', 'arrow-down',
   'rotate-ccw', 'rotate-cw', 'flip-horizontal-2', 'flip-vertical-2', 'check', 'arrow-right', 'map-pin', 'moon', 'sun', 'share-2', 'wifi-off',
-  'infinity', 'smartphone', 'lock', 'sparkles', 'layers', 'gauge', 'monitor-down', 'heart', 'mail', 'phone', 'message-circle', 'rocket', 'crown', 'badge-check', 'clock', 'trending-up', 'languages'])];
+  'infinity', 'smartphone', 'lock', 'sparkles', 'layers', 'gauge', 'monitor-down', 'heart', 'mail', 'phone', 'message-circle', 'file-text', 'repeat', 'rocket', 'crown', 'badge-check', 'clock', 'trending-up', 'languages'])];
 const iconDir = join(ROOT, 'node_modules/lucide-static/icons');
 const sprite = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">' + ICONS.map((n) => {
   const f = join(iconDir, n + '.svg');
@@ -49,6 +49,25 @@ const META = Object.fromEntries(TOOLS.map((t) => {
 const tabs = (active) => `<nav class="tool-tabs" aria-label="Image tools">${TOOLS.map((t) =>
   (t.group ? `<span class="grp" aria-hidden="true">${esc(t.group)}</span>` : '') +
   `<a href="${toolPage[t.id].path}" data-tool="${t.id}"${t.id === active ? ' aria-current="page"' : ''}>${ic(t.icon)}<span>${esc(t.name)}</span></a>`).join('')}</nav>`;
+
+const POPULAR_GROUPS = [
+  ['Exam, job & government forms', 'file-text', [
+    ['/compress/image-to-10kb/', 'Signature under 10KB'], ['/compress/image-to-20kb/', 'Photo under 20KB'], ['/compress/image-to-30kb/', 'Photo under 30KB'],
+    ['/compress/image-to-50kb/', 'Photo under 50KB'], ['/compress/image-to-100kb/', 'Image under 100KB'], ['/compress/image-to-200kb/', 'Image under 200KB'],
+    ['/resize/signature/', 'Signature 140×60'], ['/resize/passport-photo/', 'Passport size photo'], ['/hi/compress-image-to-20kb/', 'फोटो 20KB करें (हिंदी)'], ['/hi/passport-size-photo/', 'पासपोर्ट फोटो (हिंदी)']]],
+  ['Social media & YouTube', 'share-2', [
+    ['/resize/instagram/', 'Instagram post & story sizes'], ['/resize/youtube-thumbnail/', 'YouTube thumbnail HD & 4K'], ['/watermark/', 'Add your logo or handle'],
+    ['/combine-images/', 'Before & after collage'], ['/remove-exif/', 'Remove location before posting']]],
+  ['Convert & documents', 'repeat', [
+    ['/convert/heic-to-jpg/', 'iPhone HEIC to JPG'], ['/convert/png-to-jpg/', 'PNG to JPG'], ['/convert/jpg-to-png/', 'JPG to PNG'],
+    ['/convert/webp-to-jpg/', 'WEBP to JPG'], ['/convert/jpg-to-webp/', 'JPG to WEBP for websites'], ['/convert/jpg-to-pdf/', 'JPG to PDF']]],
+];
+const popularSection = () => `
+<section class="popular" aria-labelledby="pop-h">
+  <h2 id="pop-h">Popular tasks</h2>
+  <p class="muted">One click to the exact size or format you need. Your settings are filled in for you.</p>
+  <div class="pop-grid">${POPULAR_GROUPS.map(([h, icn, links]) => `<div class="pop-col"><h3>${ic(icn)} ${esc(h)}</h3><ul>${links.map(([u, l]) => `<li><a href="${u}">${esc(l)} ${ic('arrow-right')}</a></li>`).join('')}</ul></div>`).join('')}</div>
+</section>`;
 
 const toolGrid = () => `<div class="tool-grid">${TOOLS.map((t) =>
   `<a class="tool-card" href="${toolPage[t.id].path}" data-tool="${t.id}">${ic(t.icon)}<strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a>`).join('')}</div>`;
@@ -283,6 +302,7 @@ ${header()}
     ${sourcesBlock(p)}
     ${related.length ? `<p class="related">Related: ${related.map((r) => `<a href="${r.path}">${esc(r.h1)}</a>`).join(' · ')}</p>` : ''}
   </section>
+  ${p.hub ? popularSection() : ''}
   <section class="all-tools" aria-labelledby="all-h"><h2 id="all-h">${p.hub ? 'All image tools' : 'More free image tools'}</h2>${toolGrid()}</section>
   ${steps}
   ${why}
