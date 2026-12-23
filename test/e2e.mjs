@@ -168,6 +168,7 @@ try {
   await runTool(); o = await outputs();
   check('crop 1:1', o[0] && Math.abs(o[0].w - o[0].h) <= 1, o[0] && o[0].w + 'x' + o[0].h);
   // drag a corner
+  await page.locator('.crop-box').scrollIntoViewIfNeeded();
   const box = await page.locator('.crop-box .h.se').boundingBox();
   await page.mouse.move(box.x + 9, box.y + 9); await page.mouse.down(); await page.mouse.move(box.x - 100, box.y - 100, { steps: 5 }); await page.mouse.up();
   await runTool(); o = await outputs();
