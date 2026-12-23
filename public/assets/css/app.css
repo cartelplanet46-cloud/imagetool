@@ -452,3 +452,13 @@ a.contact-card:hover { border-color: var(--brand); }
   .agency-actions { width: 100%; }
 }
 @media (max-width: 380px) { .site-head .btn.primary { display: none; } }
+/* E-E-A-T: breadcrumbs, byline, sources */
+.hero .crumbs { font-size: .85rem; color: var(--ink-3); margin: 0 0 6px; }
+.hero .crumbs a { color: var(--ink-2); }
+.byline { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: .88rem; color: var(--ink-3); margin: 0 0 10px; }
+.byline .i { width: 16px; height: 16px; color: var(--ok); }
+.sources { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 12px; }
+.sources h2 { font-size: 1rem; margin: 0 0 6px; }
+.sources ul { margin: 0; padding-left: 18px; }
+.sources li { margin: 4px 0; word-break: break-word; }
+.sources .muted { font-size: .85rem; margin: 6px 0 0; }

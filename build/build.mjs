@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlink
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SITE, TOOLS, PAGES, SECURITY_PAGE, ANSWERS, BUSINESS } from './site-data.mjs';
+import { SITE, TOOLS, PAGES, SECURITY_PAGE, ANSWERS, BUSINESS, SOURCES } from './site-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public');
@@ -130,7 +130,7 @@ const footer = () => `
     </div>
     <nav aria-label="Tools"><h3>Tools</h3>${TOOLS.map((t) => `<a href="${toolPage[t.id].path}">${esc(t.name)}</a>`).join('')}</nav>
     <nav aria-label="Popular"><h3>Popular</h3>${popular.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
-    <nav aria-label="Company"><h3>Company</h3><a href="/business/">For business &amp; Pro</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/security/">How your privacy is protected</a><a href="${SITE.agencyUrl}" target="_blank" rel="noopener">cartelplanet.in</a>
+    <nav aria-label="Company"><h3>Company</h3><a href="/business/">For business &amp; Pro</a><a href="/about/">About us</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/security/">How your privacy is protected</a><a href="${SITE.agencyUrl}" target="_blank" rel="noopener">cartelplanet.in</a>
       <h3 class="mt">Follow</h3><span class="socials">${SITE.social.filter(Boolean).map((u) => `<a href="${u}" target="_blank" rel="noopener">${/linkedin/.test(u) ? 'LinkedIn' : /instagram/.test(u) ? 'Instagram' : /facebook/.test(u) ? 'Facebook' : 'X'}</a>`).join(' · ')}</span></nav>
   </div>
   <div class="foot-bottom"><span>© ${SITE.updated.slice(0, 4)} Cartel Planet Technologies · ${esc(SITE.address)}</span><span><a href="mailto:${SITE.email}">${SITE.email}</a> · <a href="tel:${SITE.phone.replace(/\s/g, '')}">${SITE.phone}</a></span></div>
@@ -204,10 +204,18 @@ function jsonLd(p, toolName) {
     },
     {
       '@type': 'Organization', '@id': 'https://cartelplanet.in/#org', name: 'Cartel Planet Technologies', url: SITE.agencyUrl,
-      logo: SITE.origin + '/assets/img/logo.png', foundingDate: '2016', email: SITE.email, telephone: SITE.phone.replace(/\s/g, ''),
+      logo: SITE.origin + '/assets/img/logo.png', foundingDate: '2016', description: 'Digital agency in Ambala Cantt, Haryana, India, building websites and web apps and running SEO and performance marketing since 2016.',
+      knowsAbout: ['Image optimisation', 'Website performance', 'Search engine optimisation', 'Performance marketing', 'Web development'], email: SITE.email, telephone: SITE.phone.replace(/\s/g, ''),
       address: { '@type': 'PostalAddress', streetAddress: '#41-A, Gobind Nagar', addressLocality: 'Ambala Cantt', postalCode: '133001', addressRegion: 'Haryana', addressCountry: 'IN' },
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.email, telephone: SITE.phone.replace(/\s/g, ''), areaServed: 'IN', availableLanguage: ['en', 'hi'] },
       ...(SITE.social.filter(Boolean).length ? { sameAs: SITE.social.filter(Boolean) } : {}),
+    },
+    {
+      '@type': p.path === '/about/' ? 'AboutPage' : 'WebPage', '@id': SITE.origin + p.path + '#webpage', url: SITE.origin + p.path, name: p.title, description: p.desc,
+      inLanguage: p.lang === 'hi' ? 'hi-IN' : 'en-IN', isPartOf: { '@id': SITE.origin + '/#website' }, datePublished: '2026-12-19', dateModified: SITE.updated,
+      author: { '@id': 'https://cartelplanet.in/#org' }, publisher: { '@id': 'https://cartelplanet.in/#org' }, reviewedBy: { '@id': 'https://cartelplanet.in/#org' }, lastReviewed: SITE.updated,
+      ...(SOURCES[p.path] ? { citation: SOURCES[p.path].map(([n, u]) => ({ '@type': 'CreativeWork', name: n, url: u })) } : {}),
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.answer p'] },
     },
     { '@type': 'WebSite', '@id': SITE.origin + '/#website', url: SITE.origin + '/', name: 'Cartel Planet Image Tools', publisher: { '@id': 'https://cartelplanet.in/#org' }, inLanguage: 'en-IN' },
   ];
@@ -231,6 +239,15 @@ function jsonLd(p, toolName) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
+const updatedHumanShort = () => new Date(SITE.updated + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const byline = (p) => `<p class="byline">${ic('badge-check')} ${p.lang === 'hi' ? 'Cartel Planet टीम द्वारा लिखा और टेस्ट किया गया' : 'Written and tested by the <a href="/about/">Cartel Planet team</a>'} · ${p.lang === 'hi' ? 'अपडेट' : 'Last reviewed'} <time datetime="${SITE.updated}">${updatedHumanShort()}</time></p>`;
+const sourcesBlock = (p) => SOURCES[p.path] ? `<div class="sources"><h2>${p.lang === 'hi' ? 'स्रोत' : 'Sources'}</h2><ul>${SOURCES[p.path].map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ul><p class="muted">${p.lang === 'hi' ? 'नियम बदल सकते हैं। जमा करने से पहले हमेशा आधिकारिक साइट पर जांच करें।' : 'Rules change. Always check the official requirement before you submit.'}</p></div>` : '';
+const crumbsNav = (p) => {
+  if (p.path === '/') return '';
+  const parts = p.path.split('/').filter(Boolean);
+  const parent = parts.length > 1 ? PAGES.find((x) => x.path === '/' + parts[0] + '/') : null;
+  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Image Tools</a>${parent ? ` / <a href="${parent.path}">${esc(parent.h1)}</a>` : ''} / <span aria-current="page">${esc(p.h1)}</span></nav>`;
+};
 function answerFor(p) {
   const tool = TOOLS.find((t) => t.id === p.tool);
   return p.answer || ANSWERS[p.path] || (tool ? tool.how + ' Your images are processed on your own device and are never uploaded.' : p.desc);
@@ -246,6 +263,7 @@ ${sprite}
 ${header()}
 <main>
   <section class="hero">
+    ${crumbsNav(p)}
     <h1 data-hero-h1>${esc(p.h1)}</h1>
     <p class="lead" data-hero-sub>${esc(p.sub)}</p>
     ${trustRow}
@@ -258,9 +276,11 @@ ${header()}
   </section>
   <p class="powered">${ic('badge-check')} ${hi ? 'Cartel Planet द्वारा' : 'Powered by'} <a href="${SITE.agencyUrl}?utm_source=imagetools&utm_medium=referral&utm_campaign=powered_by" target="_blank" rel="noopener">Cartel Planet Technologies</a> · ${hi ? 'वेबसाइट, SEO और मार्केटिंग' : 'websites, SEO and growth marketing'} · <a href="/business/">${hi ? 'बिज़नेस के लिए' : 'For business'} ${ic('arrow-right')}</a></p>
   <section class="content">
+    ${byline(p)}
     <div class="answer" id="quick-answer"><strong>${hi ? 'छोटा जवाब' : 'Quick answer'}</strong><p>${esc(answerFor(p))}</p></div>
     ${p.alt ? `<p class="lang-switch">${ic('languages')} <a href="${p.alt}" hreflang="${hi ? 'en' : 'hi'}">${hi ? 'Read this page in English' : 'यह पेज हिंदी में पढ़ें'}</a></p>` : ''}
     ${p.intro.map(([h, t]) => `<article><h2>${esc(h)}</h2><p>${esc(t)}</p></article>`).join('\n    ')}
+    ${sourcesBlock(p)}
     ${related.length ? `<p class="related">Related: ${related.map((r) => `<a href="${r.path}">${esc(r.h1)}</a>`).join(' · ')}</p>` : ''}
   </section>
   <section class="all-tools" aria-labelledby="all-h"><h2 id="all-h">${p.hub ? 'All image tools' : 'More free image tools'}</h2>${toolGrid()}</section>
@@ -350,6 +370,27 @@ function leadForm(source, heading) {
   <p class="lf-status" role="status" aria-live="polite"></p>
 </form>`
 }
+
+const ABOUT = { path: '/about/', title: 'About Cartel Planet Image Tools — Who Builds and Tests These Tools', desc: 'Cartel Planet Image Tools is built and tested by Cartel Planet Technologies, a web and marketing agency in Ambala Cantt, Haryana, since 2016. How we build, test and source our guidance.', h1: 'About Cartel Planet Image Tools' };
+const aboutBody = () => `
+  <p class="lead">Free image tools that respect your privacy, built and maintained by the team at Cartel Planet Technologies.</p>
+  <h2>Who we are</h2>
+  <p>Cartel Planet Technologies is a digital agency based at ${esc(SITE.address)}. Since 2016 we have built websites, online stores and web apps and run SEO and performance marketing for businesses across India. Slow, heavy images are one of the most common problems we fix on client websites, so we built the tools we wanted to use ourselves and made them free for everyone.</p>
+  <h2>How the tools work</h2>
+  <p>Every tool runs inside your browser. Your images are processed on your own device and are never uploaded. <a href="/security/">Read the privacy details</a>.</p>
+  <h2>How we test</h2>
+  <ul>
+    <li>Each release runs an automated test suite of ${'47'} checks across all ${TOOLS.length} tools, using real JPG, PNG, WEBP, HEIC and TIFF files, including exact-KB targets such as 20KB and 50KB.</li>
+    <li>Every page is checked on 12 screen sizes, from 320 pixel phones to 1920 pixel desktops.</li>
+    <li>We re-test the tools on the live site in Chrome after each update.</li>
+  </ul>
+  <h2>Where our guidance comes from</h2>
+  <p>Sizes and limits for passports, forms and social platforms come from the official source wherever one exists (for example Indian mission passport photo guidelines and YouTube Help), and each guide page lists its sources. Requirements change, so pages show the date they were last reviewed, and we recommend checking the official site before you submit an application.</p>
+  <h2>Corrections and feedback</h2>
+  <p>If a size, limit or instruction is out of date, please tell us at <a href="mailto:${SITE.email}">${SITE.email}</a> or on WhatsApp at ${SITE.phone}. We review reports within one working day.</p>
+  <h2>Find us elsewhere</h2>
+  <p>${SITE.social.filter(Boolean).map((u) => `<a href="${u}" target="_blank" rel="noopener me">${/linkedin/.test(u) ? 'LinkedIn' : /instagram/.test(u) ? 'Instagram' : /facebook/.test(u) ? 'Facebook' : 'X'}</a>`).join(' · ')} · <a href="${SITE.agencyUrl}" target="_blank" rel="noopener">cartelplanet.in</a></p>
+  <p class="muted">Last reviewed <time datetime="${SITE.updated}">${updatedHumanShort()}</time>.</p>`;
 
 const CONTACT = { path: '/contact/', title: 'Contact Cartel Planet — Image Tools Support & Business Enquiries', desc: 'Questions, feedback or a feature request for Cartel Planet Image Tools? Email, call or WhatsApp us. We usually reply within one working day.', h1: 'Contact us' };
 const contactBody = `
@@ -443,7 +484,7 @@ ${header()}
     <a class="btn wa lg" href="${waHref('Hi Cartel Planet, I want to know more about Image Tools Pro and your services.')}" target="_blank" rel="noopener" data-cta="biz_hero_whatsapp">${ic('message-circle')} WhatsApp ${SITE.phone}</a></div>
   </section>
   <section class="stat-band" aria-label="Why speed matters">
-    <div><strong>53%</strong><span>of mobile visits are abandoned when a page takes longer than 3 seconds to load (Google research, 2016).</span></div>
+    <div><strong>53%</strong><span>of mobile visits are likely to be abandoned when a page takes longer than 3 seconds to load (<a href="https://blog.google/products/admanager/the-need-for-mobile-speed/" target="_blank" rel="noopener">Google, 2016</a>).</span></div>
     <div><strong>Images</strong><span>are usually the heaviest part of a web page, so optimising them is the quickest speed win.</span></div>
     <div><strong>Since 2016</strong><span>Cartel Planet has built websites and run marketing for businesses across India.</span></div>
   </section>
@@ -492,12 +533,13 @@ write(CONTACT.path, prosePage(CONTACT, contactBody));
 write(PRIVACY.path, prosePage(PRIVACY, privacyBody));
 write(TERMS.path, prosePage(TERMS, termsBody));
 write(BUSINESS.path, businessPage());
+write(ABOUT.path, prosePage(ABOUT, aboutBody()));
 writeFileSync(join(OUT, '404.html'), prosePage({ path: '/404', title: 'Page not found — Cartel Planet Image Tools', desc: 'This page does not exist.', h1: 'Page not found' },
   `<p class="lead">This page doesn't exist or has moved. All the image tools are on the home page.</p>${toolGrid()}<p><a class="btn primary" href="/">${ic('arrow-right')} Go to all image tools</a></p>`).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">'));
 // Old links without a trailing slash (/contact, /privacy-policy) are redirected by the host to the folder.
 
 /* ---------- sitemap, robots, llms.txt ---------- */
-const all = [...PAGES.map((p) => p.path), BUSINESS.path, SECURITY_PAGE.path, CONTACT.path, PRIVACY.path, TERMS.path];
+const all = [...PAGES.map((p) => p.path), BUSINESS.path, ABOUT.path, SECURITY_PAGE.path, CONTACT.path, PRIVACY.path, TERMS.path];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${all.map((u) => { const pg = PAGES.find((x) => x.path === u); const alt = pg && pg.alt ? [[pg.lang === 'hi' ? 'hi-IN' : 'en-IN', u], [pg.lang === 'hi' ? 'en-IN' : 'hi-IN', pg.alt]].map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE.origin}${h}"/>`).join('') : '';

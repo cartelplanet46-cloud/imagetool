@@ -84,3 +84,37 @@ Don't add invented testimonials, star ratings or "happy users" counters. The old
 - `llms.txt`, `llms-full.txt`, AI crawlers allowed in robots.txt, `/.well-known/security.txt`, `humans.txt`, IndexNow key file.
 
 **After upload:** flush the Hostinger CDN cache, submit the sitemap in Google Search Console and Bing Webmaster Tools, and send one test form to check the email arrives (check spam the first time).
+
+## One search system: SEO + AEO + GEO + XEO (added 23 Dec 2026)
+
+These are not separate tricks. One set of pages has to be trusted, well structured, readable by AI crawlers and worth citing.
+
+| Layer | What it means | What the site now does |
+|---|---|---|
+| SEO | Rank in Google/Bing | Unique title, description and H1 per page; clean trailing-slash URLs; sitemap with hreflang; visible breadcrumbs plus BreadcrumbList; fast static pages |
+| AEO | Be the quoted answer (featured snippets, voice, AI Overviews) | "Quick answer" box at the top of each page; FAQPage and HowTo schema; `speakable` markup on the H1 and answer |
+| GEO | Get cited by ChatGPT, Perplexity, Gemini, Claude | AI crawlers allowed in robots.txt; `llms.txt` and `llms-full.txt`; factual, dated answers with official sources |
+| E-E-A-T (trust, under all of them) | Show who made it and why it's reliable | `/about/` page (who, how we test, where the rules come from, corrections); "Written and tested by the Cartel Planet team · Last reviewed" byline; `Sources` section with official links (Indian mission ICAO guideline, YouTube Help, Google); WebPage schema with author, reviewedBy, dateModified and citation; Organization with address, phone, socials |
+| XEO (cross-platform search) | Be found inside YouTube, Instagram, Pinterest and similar apps, not only Google | On-site: social presets kept current (YouTube 4K, Instagram 3:4). Off-site: the content kit below |
+
+**Facts corrected after checking official sources:**
+- YouTube now recommends 3840×2160 thumbnails, up to 50 MB. A 4K preset was added and the page was updated.
+- Indian missions ask for ICAO-compliant passport photos at 630×810 px on a white background. This is now the default passport preset; the print size 413×531 is kept.
+
+**Check in Hostinger:** if hPanel has any bot-protection or "block AI crawlers" setting switched on for this domain, turn it off for this site, or AI engines cannot read it.
+
+### XEO content kit (post weekly)
+Short screen-recordings (15–30 s) of a tool doing one job. Use the keyword at the start of the title, say it out loud in the video, and put it in the caption and on-screen text.
+
+1. **"Photo ko 20KB kaise kare | SSC / UPSC form photo in 10 seconds"**. Caption: "Exam form photo 20KB se kam karna hai? Free tool, no app, no upload 👉 image.cartelplanet.in/compress/image-to-20kb/". Hashtags: #20kbphoto #sscform #govtjobs #photoresize
+2. **"Passport size photo online free (630×810, white background)"**, linking to /resize/passport-photo/.
+3. **"iPhone HEIC to JPG on Windows, free"**, linking to /convert/heic-to-jpg/.
+4. **"Remove location from photos before posting"**, linking to /remove-exif/. Privacy angle, good for Reels.
+5. **"Website slow? Your images are the problem"**: a before/after of a client's page weight, ending with "Free check: image.cartelplanet.in/business/". This one sells the agency.
+
+Rules: write titles like search queries; set alt text on every Instagram post; pin a comment with the link; reply to every comment, since engagement helps in-app search; reuse the same video on YouTube Shorts, Instagram Reels and Facebook, plus a Pinterest pin of the thumbnail. When videos exist, embed each one on its tool page and add VideoObject schema.
+
+### Off-site trust (helps every layer)
+- Fill in the Google Business Profile for Cartel Planet and link it to image.cartelplanet.in.
+- Get listed in "free image tools" roundups, Product Hunt and AlternativeTo, and on Indian job/exam blogs that explain photo size rules. Being mentioned is what AI answers cite.
+- Main site: 301 or canonical its duplicate /tools image pages to this subdomain, and link to it from the /tools hub and the footer.

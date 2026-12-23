@@ -53,14 +53,14 @@
 
   const SIZE_PRESETS = [
     ['Social media', [
-      ['ig-post', 'Instagram post 1080×1080', 1080, 1080], ['ig-portrait', 'Instagram portrait 1080×1350', 1080, 1350],
-      ['ig-story', 'Instagram / WhatsApp story 1080×1920', 1080, 1920], ['yt-thumb', 'YouTube thumbnail 1280×720', 1280, 720],
+      ['ig-post', 'Instagram post 1080×1080', 1080, 1080], ['ig-portrait', 'Instagram portrait 1080×1350', 1080, 1350], ['ig-34', 'Instagram 3:4 1080×1440', 1080, 1440],
+      ['ig-story', 'Instagram / WhatsApp story 1080×1920', 1080, 1920], ['yt-thumb', 'YouTube thumbnail HD 1280×720', 1280, 720], ['yt-thumb-4k', 'YouTube thumbnail 4K 3840×2160', 3840, 2160],
       ['fb-cover', 'Facebook cover 851×315', 851, 315], ['fb-post', 'Facebook post 1200×630', 1200, 630],
       ['li-banner', 'LinkedIn banner 1584×396', 1584, 396], ['x-header', 'X (Twitter) header 1500×500', 1500, 500],
       ['dp', 'Profile picture 500×500', 500, 500],
     ]],
     ['Documents & forms', [
-      ['passport', 'Passport photo 35×45 mm (413×531)', 413, 531], ['visa-us', 'US visa photo 2×2 in (600×600)', 600, 600],
+      ['passport-in', 'India passport online, ICAO 630×810', 630, 810], ['passport', 'Passport photo print 35×45 mm (413×531)', 413, 531], ['visa-us', 'US visa photo 2×2 in (600×600)', 600, 600],
       ['form-photo', 'Exam form photo 200×230', 200, 230], ['signature', 'Signature 140×60', 140, 60],
     ]],
     ['Web & e-commerce', [

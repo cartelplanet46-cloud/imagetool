@@ -168,10 +168,10 @@ A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac an
 ## Passport size photo maker
 URL: https://image.cartelplanet.in/resize/passport-photo/
 
-A passport photo in India and most countries is 35×45 mm, which is 413×531 pixels at 300 DPI. Add your photo, keep the Passport preset and press Resize. For best results, crop to head and shoulders first with the 35:45 ratio.
+Indian missions now ask for ICAO-compliant passport photos of 630×810 pixels in colour on a plain white background (35:45 ratio). Add your photo, keep the "India passport online, ICAO 630×810" preset and press Resize. For a printed 35×45 mm photo, pick the 413×531 print preset instead. For best results, crop to head and shoulders first with the 35:45 ratio.
 
 ### The right size, every time
-Indian, UK, EU and most other passports use a 35×45 mm photo. At 300 DPI that is 413×531 pixels, which is what this preset produces. The US visa preset makes a 2×2 inch (600×600 px) photo.
+Indian, UK, EU and most other passports use a 35×45 mm photo. For online Indian passport applications, Indian missions ask for an ICAO-compliant 630×810 pixel colour photo on a white background, which the default preset makes. For printing, the 413×531 preset gives 35×45 mm at 300 DPI. The US visa preset makes a 2×2 inch (600×600 px) photo.
 
 ### Tips for an accepted photo
 Use a plain light background, face the camera, and keep your head centred. Crop around your head and shoulders with the Crop tool (choose the 35:45 ratio), then resize here. If a website has a KB limit, finish with the Compress tool.
@@ -570,7 +570,7 @@ A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac an
 ## Resize images for Instagram
 URL: https://image.cartelplanet.in/resize/instagram/
 
-Instagram posts look best at 1080×1080 (square) or 1080×1350 (portrait), and stories and reels at 1080×1920. Add your photos, pick the preset, choose "Crop to fill" for edge-to-edge or "Fit inside" to keep the whole photo, then press Resize.
+Instagram posts look best at 1080×1080 (square) or 1080×1350 (portrait), and stories and reels at 1080×1920. Instagram's profile grid now previews posts at 3:4, so keep the main subject centred (a 1080×1440 preset is included). Add your photos, pick the preset, choose "Crop to fill" for edge-to-edge or "Fit inside" to keep the whole photo, then press Resize.
 
 ### Stop Instagram cropping your photos
 Upload at the exact size Instagram expects and your photo appears just as you designed it. Use the Watermark tool afterwards to add your handle or logo.
@@ -587,10 +587,10 @@ A: Yes. It works in any modern browser on Android, iPhone, iPad, Windows, Mac an
 ## Resize to a YouTube thumbnail
 URL: https://image.cartelplanet.in/resize/youtube-thumbnail/
 
-YouTube recommends thumbnails of 1280×720 pixels (16:9) under 2MB. Add your image, keep the YouTube thumbnail preset and press Resize. If the file is over 2MB, use Compress with a 1MB target.
+YouTube recommends a 16:9 thumbnail, ideally 3840×2160 pixels, at least 640 pixels wide, as JPG or PNG. Add your image, choose the HD 1280×720 or 4K 3840×2160 preset, pick "Crop to fill" and press Resize. Only use 4K if your original image is that large, or it will look soft.
 
 ### Thumbnails decide clicks
-A sharp, correctly sized thumbnail is one of the biggest drivers of views. Combine images side by side for before-and-after thumbnails with the Combine tool.
+A sharp, correctly sized thumbnail is one of the biggest drivers of views. YouTube updated its guidance to recommend 4K (3840×2160) thumbnails; 1280×720 still works well for most channels. Combine images side by side for before-and-after thumbnails with the Combine tool.
 
 Q: Are my images uploaded to a server?
 A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
@@ -641,7 +641,7 @@ A: हाँ, पूरी तरह फ्री। न साइन-अप, �
 ## पासपोर्ट साइज फोटो बनाएं
 URL: https://image.cartelplanet.in/hi/passport-size-photo/ (Hindi)
 
-पासपोर्ट साइज फोटो बनाने के लिए: अपनी फोटो जोड़ें, Passport photo 35×45 mm प्रीसेट चुना रहने दें और Resize दबाएं। बेहतर रिज़ल्ट के लिए पहले Crop टूल में 35:45 रेशियो से चेहरा और कंधे चुनें।
+पासपोर्ट साइज फोटो बनाने के लिए: अपनी फोटो जोड़ें, "India passport online, ICAO 630×810" प्रीसेट चुना रहने दें और Resize दबाएं। भारतीय दूतावास ICAO नियमों के अनुसार सफेद बैकग्राउंड वाली 630×810 पिक्सल की रंगीन फोटो मांगते हैं। प्रिंट के लिए 413×531 (35×45 mm) प्रीसेट चुनें। बेहतर रिज़ल्ट के लिए पहले Crop टूल में 35:45 रेशियो से चेहरा और कंधे चुनें।
 
 ### सही साइज, हर बार
 भारतीय पासपोर्ट और ज़्यादातर फॉर्म 35×45 mm फोटो मांगते हैं, जो 300 DPI पर 413×531 पिक्सल होती है। अगर वेबसाइट KB लिमिट मांगे, तो उसके बाद Compress टूल इस्तेमाल करें।

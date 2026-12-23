@@ -128,13 +128,13 @@ export const PAGES = [
     ],
   },
   {
-    path: '/resize/passport-photo/', tool: 'resize', preset: { preset: 'passport' }, alt: '/hi/passport-size-photo/',
+    path: '/resize/passport-photo/', tool: 'resize', preset: { preset: 'passport-in' }, alt: '/hi/passport-size-photo/',
     title: 'Passport Size Photo Maker Online Free — 35×45 mm | No Upload',
-    desc: 'Make a passport size photo (35×45 mm, 413×531 px at 300 DPI) from any picture. Free, private, works on phone. Also US visa 2×2 inch.',
+    desc: 'Make a passport size photo: 630×810 px ICAO photo for Indian online applications, or 35×45 mm (413×531 px) for print. Free, private, works on phone. Also US visa 2×2 inch.',
     h1: 'Passport size photo maker',
     sub: 'Turn any photo into a 35×45 mm passport picture. Crop to your face first for the best result.',
     intro: [
-      ['The right size, every time', 'Indian, UK, EU and most other passports use a 35×45 mm photo. At 300 DPI that is 413×531 pixels, which is what this preset produces. The US visa preset makes a 2×2 inch (600×600 px) photo.'],
+      ['The right size, every time', 'Indian, UK, EU and most other passports use a 35×45 mm photo. For online Indian passport applications, Indian missions ask for an ICAO-compliant 630×810 pixel colour photo on a white background, which the default preset makes. For printing, the 413×531 preset gives 35×45 mm at 300 DPI. The US visa preset makes a 2×2 inch (600×600 px) photo.'],
       ['Tips for an accepted photo', 'Use a plain light background, face the camera, and keep your head centred. Crop around your head and shoulders with the Crop tool (choose the 35:45 ratio), then resize here. If a website has a KB limit, finish with the Compress tool.'],
     ],
     faq: [
@@ -304,18 +304,18 @@ export const PAGES = [
     desc: 'Resize photos for Instagram posts (1080×1080), portrait (1080×1350) and stories/reels (1080×1920) without blurry cropping. Free, batch, no upload.',
     h1: 'Resize images for Instagram',
     sub: 'Perfect sizes for posts, portrait posts and stories, for a whole batch at once.',
-    answer: 'Instagram posts look best at 1080×1080 (square) or 1080×1350 (portrait), and stories and reels at 1080×1920. Add your photos, pick the preset, choose "Crop to fill" for edge-to-edge or "Fit inside" to keep the whole photo, then press Resize.',
+    answer: 'Instagram posts look best at 1080×1080 (square) or 1080×1350 (portrait), and stories and reels at 1080×1920. Instagram\'s profile grid now previews posts at 3:4, so keep the main subject centred (a 1080×1440 preset is included). Add your photos, pick the preset, choose "Crop to fill" for edge-to-edge or "Fit inside" to keep the whole photo, then press Resize.',
     intro: [['Stop Instagram cropping your photos', 'Upload at the exact size Instagram expects and your photo appears just as you designed it. Use the Watermark tool afterwards to add your handle or logo.']],
     faq: commonFaq,
   },
   {
     path: '/resize/youtube-thumbnail/', tool: 'resize', preset: { preset: 'yt-thumb' },
-    title: 'YouTube Thumbnail Resizer — 1280×720 Under 2MB | Free Online',
-    desc: 'Resize any image to a 1280×720 YouTube thumbnail and keep it under the 2MB limit. Free, fast and private.',
+    title: 'YouTube Thumbnail Resizer — 1280×720 or 4K 3840×2160, 16:9 | Free',
+    desc: 'Resize any image to a 16:9 YouTube thumbnail: HD 1280×720 or 4K 3840×2160 as YouTube now recommends. JPG or PNG, free and private.',
     h1: 'Resize to a YouTube thumbnail',
-    sub: 'Get the exact 1280×720 size YouTube recommends, in one click.',
-    answer: 'YouTube recommends thumbnails of 1280×720 pixels (16:9) under 2MB. Add your image, keep the YouTube thumbnail preset and press Resize. If the file is over 2MB, use Compress with a 1MB target.',
-    intro: [['Thumbnails decide clicks', 'A sharp, correctly sized thumbnail is one of the biggest drivers of views. Combine images side by side for before-and-after thumbnails with the Combine tool.']],
+    sub: 'Get a sharp 16:9 thumbnail in HD or 4K, in one click.',
+    answer: 'YouTube recommends a 16:9 thumbnail, ideally 3840×2160 pixels, at least 640 pixels wide, as JPG or PNG. Add your image, choose the HD 1280×720 or 4K 3840×2160 preset, pick "Crop to fill" and press Resize. Only use 4K if your original image is that large, or it will look soft.',
+    intro: [['Thumbnails decide clicks', 'A sharp, correctly sized thumbnail is one of the biggest drivers of views. YouTube updated its guidance to recommend 4K (3840×2160) thumbnails; 1280×720 still works well for most channels. Combine images side by side for before-and-after thumbnails with the Combine tool.']],
     faq: commonFaq,
   },
   {
@@ -347,12 +347,12 @@ export const PAGES = [
     ],
   },
   {
-    path: '/hi/passport-size-photo/', tool: 'resize', preset: { preset: 'passport' }, lang: 'hi', alt: '/resize/passport-photo/',
+    path: '/hi/passport-size-photo/', tool: 'resize', preset: { preset: 'passport-in' }, lang: 'hi', alt: '/resize/passport-photo/',
     title: 'पासपोर्ट साइज फोटो कैसे बनाएं — 35×45 mm फ्री ऑनलाइन | Cartel Planet',
-    desc: 'किसी भी फोटो से 35×45 mm (413×531 पिक्सल) की पासपोर्ट साइज फोटो बनाएं। फ्री, मोबाइल पर चलता है, फोटो अपलोड नहीं होती।',
+    desc: 'किसी भी फोटो से पासपोर्ट साइज फोटो बनाएं: ऑनलाइन आवेदन के लिए 630×810 पिक्सल (ICAO), प्रिंट के लिए 35×45 mm। फ्री, मोबाइल पर चलता है, फोटो अपलोड नहीं होती।',
     h1: 'पासपोर्ट साइज फोटो बनाएं',
     sub: 'किसी भी फोटो को 35×45 mm की पासपोर्ट फोटो में बदलें।',
-    answer: 'पासपोर्ट साइज फोटो बनाने के लिए: अपनी फोटो जोड़ें, Passport photo 35×45 mm प्रीसेट चुना रहने दें और Resize दबाएं। बेहतर रिज़ल्ट के लिए पहले Crop टूल में 35:45 रेशियो से चेहरा और कंधे चुनें।',
+    answer: 'पासपोर्ट साइज फोटो बनाने के लिए: अपनी फोटो जोड़ें, "India passport online, ICAO 630×810" प्रीसेट चुना रहने दें और Resize दबाएं। भारतीय दूतावास ICAO नियमों के अनुसार सफेद बैकग्राउंड वाली 630×810 पिक्सल की रंगीन फोटो मांगते हैं। प्रिंट के लिए 413×531 (35×45 mm) प्रीसेट चुनें। बेहतर रिज़ल्ट के लिए पहले Crop टूल में 35:45 रेशियो से चेहरा और कंधे चुनें।',
     intro: [['सही साइज, हर बार', 'भारतीय पासपोर्ट और ज़्यादातर फॉर्म 35×45 mm फोटो मांगते हैं, जो 300 DPI पर 413×531 पिक्सल होती है। अगर वेबसाइट KB लिमिट मांगे, तो उसके बाद Compress टूल इस्तेमाल करें।']],
     faq: [
       ['क्या मैं इसे प्रिंट कर सकता हूँ?', 'हाँ। 35×45 mm पर प्रिंट करें। एक शीट पर कई फोटो के लिए Combine टूल का Grid मोड इस्तेमाल करें।'],
@@ -376,7 +376,7 @@ export const ANSWERS = {
   '/compress/image-to-50kb/': 'To compress an image to 50KB, add your photo, keep the target at 50KB and press Compress, then Download. The tool finds the sharpest version that is under 50KB, right on your device.',
   '/compress/image-to-100kb/': 'To compress an image to 100KB, add your photo, keep the target at 100KB and press Compress, then Download. Most phone photos fit under 100KB at full width with no visible loss.',
   '/resize/': 'To resize an image, add it, choose Percent, exact Pixels or a Preset such as Instagram 1080×1080 or passport 35×45 mm, then press Resize. Keep "Keep aspect ratio" on to avoid stretching.',
-  '/resize/passport-photo/': 'A passport photo in India and most countries is 35×45 mm, which is 413×531 pixels at 300 DPI. Add your photo, keep the Passport preset and press Resize. For best results, crop to head and shoulders first with the 35:45 ratio.',
+  '/resize/passport-photo/': 'Indian missions now ask for ICAO-compliant passport photos of 630×810 pixels in colour on a plain white background (35:45 ratio). Add your photo, keep the "India passport online, ICAO 630×810" preset and press Resize. For a printed 35×45 mm photo, pick the 413×531 print preset instead. For best results, crop to head and shoulders first with the 35:45 ratio.',
   '/convert/': 'To convert an image, add it, choose JPG, PNG, WEBP, AVIF, BMP or ICO and press Convert. The tool opens iPhone HEIC, TIFF, SVG, GIF and camera RAW files as well.',
   '/convert/heic-to-jpg/': 'To convert HEIC to JPG, add your iPhone photos, keep JPG selected and press Convert, then download them one by one or as a ZIP. Whole albums convert in one go and nothing is uploaded.',
   '/remove-exif/': 'To remove EXIF data and GPS location from a photo, add it, check the hidden data the tool shows, and press Remove metadata. JPG and PNG files are cleaned without re-compressing, so quality stays the same.',
@@ -406,4 +406,13 @@ export const BUSINESS = {
     ['layers', 'Custom tools & automation', 'CRM, billing, stock and workflow tools built around how your business runs.', 'https://www.cartelplanet.in/solutions/custom-software'],
   ],
   interests: ['Image Tools Pro (early access)', 'Website speed & image optimisation', 'New website / online store', 'SEO & Google/Meta ads', 'Social media & ads', 'Branding & creatives', 'Custom tool or software', 'Something else'],
+};
+
+// Citations shown on pages and in schema (E-E-A-T). Only official or first-hand sources, checked on SITE.updated.
+export const SOURCES = {
+  '/resize/passport-photo/': [['Guidelines for ICAO compliant photographs for passport applications (Embassy of India, Manila)', 'https://eoimanila.gov.in//docs/Guidelines_for_ICAO_Compliant_Photographs_for_Passport_Applications.pdf']],
+  '/hi/passport-size-photo/': [['Guidelines for ICAO compliant photographs for passport applications (Embassy of India, Manila)', 'https://eoimanila.gov.in//docs/Guidelines_for_ICAO_Compliant_Photographs_for_Passport_Applications.pdf']],
+  '/resize/youtube-thumbnail/': [['Add custom thumbnails on YouTube (YouTube Help)', 'https://support.google.com/youtube/answer/72431?hl=en']],
+  '/resize/instagram/': [['Instagram image size guide (Buffer, March 2026)', 'https://buffer.com/resources/instagram-image-size/']],
+  '/business/': [['The need for mobile speed (Google, September 2016)', 'https://blog.google/products/admanager/the-need-for-mobile-speed/']],
 };
