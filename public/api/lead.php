@@ -4,7 +4,10 @@
 declare(strict_types=1);
 
 const LEAD_TO   = 'contact@cartelplanet.in';          // where leads are emailed
-const LEAD_FROM = 'noreply@image.cartelplanet.in';     // create this mailbox (or change to an existing one) in Hostinger
+const LEAD_FROM = 'contact@cartelplanet.in';          // must be a real mailbox on cartelplanet.in (Hostinger rejects unknown senders)
+// Optional, most reliable: authenticated SMTP. Create the file private-leads/smtp.php ONE LEVEL ABOVE public_html with:
+//   <?php return ['user' => 'contact@cartelplanet.in', 'pass' => 'MAILBOX PASSWORD'];
+// It is never uploaded to GitHub and is not reachable from the web.
 const MAX_PER_HOUR = 5;                                // per IP
 
 header('Content-Type: application/json; charset=utf-8');
@@ -79,12 +82,42 @@ foreach ($lead as $k => $v) if ($v !== '') $body .= str_pad(ucfirst($k) . ':', 1
 $wa = preg_replace('/\D/', '', $lead['phone']);
 if (strlen($wa) === 10) $wa = '91' . $wa;
 $body .= "\nReply on WhatsApp: https://wa.me/" . $wa . "\n";
-$headers = [
-  'From: Cartel Planet Image Tools <' . LEAD_FROM . '>',
-  'Content-Type: text/plain; charset=UTF-8',
-];
-if ($lead['email'] !== '') $headers[] = 'Reply-To: ' . str_replace(["\r", "\n"], '', $lead['email']);
-$sent = @mail(LEAD_TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . LEAD_FROM);
+$cfgFile = dirname($_SERVER['DOCUMENT_ROOT'] ?? __DIR__) . '/private-leads/smtp.php';
+$cfg = is_file($cfgFile) ? (include $cfgFile) : null;
+if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) {
+  $sent = smtp_send($cfg, LEAD_TO, $subject, $body, $lead['email']);
+  $via = 'smtp';
+} else {
+  $headers = [
+    'From: Cartel Planet Image Tools <' . LEAD_FROM . '>',
+    'Content-Type: text/plain; charset=UTF-8',
+  ];
+  if ($lead['email'] !== '') $headers[] = 'Reply-To: ' . str_replace(["\r", "\n"], '', $lead['email']);
+  $sent = @mail(LEAD_TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . LEAD_FROM);
+  $via = 'mail';
+}
+if ($fh === false && !$sent) out(500, ['ok' => false, 'error' => 'Could not save']);
+out(200, ['ok' => true, 'mailed' => (bool)$sent, 'via' => $via]);
 
-if (!$sent && !$fh) out(500, ['ok' => false, 'error' => 'Could not save']);
-out(200, ['ok' => true]);
+// Minimal authenticated SMTP over SSL (Hostinger: smtp.hostinger.com:465).
+function smtp_send(array $c, string $to, string $subject, string $body, string $replyTo): bool {
+  $host = $c['host'] ?? 'ssl://smtp.hostinger.com'; $port = (int)($c['port'] ?? 465);
+  $fp = @stream_socket_client($host . ':' . $port, $en, $es, 15);
+  if (!$fp) return false;
+  stream_set_timeout($fp, 15);
+  $read = function () use ($fp) { $d = ''; while (($l = fgets($fp, 515)) !== false) { $d .= $l; if (isset($l[3]) && $l[3] === ' ') break; } return $d; };
+  $cmd = function (string $line, string $expect) use ($fp, $read) { fwrite($fp, $line . "\r\n"); return strpos($read(), $expect) === 0; };
+  $ok = strpos($read(), '220') === 0
+    && $cmd('EHLO image.cartelplanet.in', '250')
+    && $cmd('AUTH LOGIN', '334') && $cmd(base64_encode($c['user']), '334') && $cmd(base64_encode($c['pass']), '235')
+    && $cmd('MAIL FROM:<' . $c['user'] . '>', '250') && $cmd('RCPT TO:<' . $to . '>', '25') && $cmd('DATA', '354');
+  if ($ok) {
+    $h = 'From: Cartel Planet Image Tools <' . $c['user'] . ">\r\nTo: <" . $to . ">\r\nSubject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\n"
+      . 'Date: ' . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . "@cartelplanet.in>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n"
+      . ($replyTo !== '' ? 'Reply-To: ' . str_replace(["\r", "\n"], '', $replyTo) . "\r\n" : '');
+    $data = preg_replace('/^\./m', '..', str_replace(["\r\n", "\r"], "\n", $body));
+    $ok = $cmd($h . "\r\n" . str_replace("\n", "\r\n", $data) . "\r\n.", '250');
+  }
+  @fwrite($fp, "QUIT\r\n"); fclose($fp);
+  return $ok;
+}
