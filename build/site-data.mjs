@@ -1,11 +1,15 @@
 // Content for every page of image.cartelplanet.in.
 // Edit copy here, then run `node build/build.mjs` to regenerate /public.
 
+import { NEW_TOOLS, NEW_PAGES, NEW_ANSWERS, NEW_SOURCES } from './new-tools.mjs';
+
 export const SITE = {
   origin: 'https://image.cartelplanet.in',
   brand: 'Cartel Planet',
   agencyUrl: 'https://cartelplanet.in/',
-  updated: '2026-12-23',
+  updated: '2026-12-26',
+  // Number of checks in the test suite (npm test prints it). Shown on the About page.
+  checks: 251,
   // Bing Webmaster Tools verification code (content of msvalidate.01). Leave empty if not used.
   bingVerify: '',
   // IndexNow key: the file /<key>.txt is generated automatically. Change only if you rotate the key.
@@ -20,35 +24,53 @@ export const SITE = {
   address: '#41-A, Gobind Nagar, Ambala Cantt-133001, Haryana, India',
 };
 
-// Tool tabs, in display order. id must match a tool in assets/js/app.js.
-export const TOOLS = [
-  { group: 'Optimise', id: 'compress', name: 'Compress', icon: 'image-down', desc: 'Shrink to any KB size',
+// Menu categories, in display order. The id is also the anchor of the section on the home page.
+export const CATS = [
+  { id: 'optimize', name: 'Optimize', icon: 'zap', desc: 'Make images smaller, the right size and the right format.' },
+  { id: 'edit', name: 'Edit', icon: 'crop', desc: 'Crop, rotate, colour, watermark, split and combine.' },
+  { id: 'analyze', name: 'Analyze', icon: 'scan-search', desc: 'See the size, resolution, ratio, DPI, metadata and quality of any image.' },
+  { id: 'print', name: 'DPI & Print', icon: 'printer', desc: 'Change DPI and work out print sizes, pixels and screen density.' },
+  { id: 'privacy', name: 'Privacy & Documents', icon: 'shield-check', desc: 'Remove hidden data, make PDFs, and create codes, colours and icons.' },
+];
+
+// Tools, in display order. id must match a tool in assets/js/app.js or tools.js, cat a category above.
+// find: extra words for the tool search. Tools without a cta show no business card after results.
+const BASE_TOOLS = [
+  { cat: 'optimize', id: 'compress', name: 'Compress', icon: 'image-down', desc: 'Shrink to any KB size',
     cta: { title: 'Is your website slow because of heavy images?', text: 'Cartel Planet can optimise every image on your website and speed it up, so you rank higher on Google and lose fewer visitors.', button: 'Get a free website speed check', interest: 'Website speed & image optimisation' }, how: 'Add your images, set the target size in KB or a quality level, then press Compress.' },
-  { id: 'resize', name: 'Resize', icon: 'scaling', desc: 'Pixels, %, social sizes',
+  { cat: 'optimize', id: 'resize', name: 'Resize', icon: 'scaling', desc: 'Pixels, %, social sizes',
     cta: { title: 'Posting for your business every day?', text: 'Let Cartel Planet run your social media: on-brand creatives in the right size for every platform, every week.', button: 'Talk about social media marketing', interest: 'Social media & ads' }, how: 'Add your images, pick percent, exact pixels or a preset like Instagram or passport, then press Resize.' },
-  { id: 'convert', name: 'Convert', icon: 'repeat', desc: 'JPG, PNG, WEBP, HEIC…',
+  { cat: 'optimize', id: 'convert', name: 'Convert', icon: 'repeat', desc: 'JPG, PNG, WEBP, HEIC…',
     cta: { title: 'Selling online?', text: 'We build fast e-commerce stores with product images that load instantly in WEBP, on Shopify or custom.', button: 'Get an e-commerce quote', interest: 'New website / online store' }, how: 'Add your images, choose the format to convert to, then press Convert.' },
-  { group: 'Edit', id: 'crop', name: 'Crop', icon: 'crop', desc: 'Free or fixed ratio',
+  { cat: 'edit', id: 'crop', name: 'Crop', icon: 'crop', desc: 'Free or fixed ratio',
     cta: { title: 'Selling products online?', text: 'We build e-commerce stores and catalogues where every product image is clean, consistent and fast.', button: 'Talk about your online store', interest: 'New website / online store' }, how: 'Add your image, drag the crop box or pick a ratio, then press Crop.' },
-  { id: 'rotate', name: 'Rotate & flip', icon: 'rotate-cw', desc: 'Turn and straighten',
+  { cat: 'edit', id: 'rotate', name: 'Rotate & flip', icon: 'rotate-cw', desc: 'Turn and straighten',
     cta: { title: 'Want a website that looks right on every phone?', text: 'We design and build fast, mobile-first business websites.', button: 'Get a website quote', interest: 'New website / online store' }, how: 'Add your images, rotate or flip them, straighten if needed, then press Rotate.' },
-  { id: 'edit', name: 'Filters', icon: 'sliders-horizontal', desc: 'Brightness, colour, effects',
+  { cat: 'edit', id: 'edit', name: 'Filters', icon: 'sliders-horizontal', desc: 'Brightness, colour, effects',
     cta: { title: 'Want your brand to look premium everywhere?', text: 'From logo to social creatives, Cartel Planet builds a consistent brand look that customers trust.', button: 'Talk about branding', interest: 'Branding & creatives' }, how: 'Add your images, choose a filter or move the sliders, then press Apply edits.' },
-  { id: 'watermark', name: 'Watermark', icon: 'stamp', desc: 'Text or logo',
+  { cat: 'edit', id: 'watermark', name: 'Watermark', icon: 'stamp', desc: 'Text or logo',
     cta: { title: 'Protecting your brand online?', text: 'We grow brands with SEO, social media and Google/Meta ads that bring paying customers, not just likes.', button: 'Get a growth plan', interest: 'SEO & Google/Meta ads' }, how: 'Add your images, type your text or upload your logo, choose the position, then press Add watermark.' },
-  { group: 'Documents & privacy', id: 'exif', name: 'Remove EXIF', icon: 'shield-off', desc: 'Strip location & data',
+  { cat: 'privacy', id: 'exif', name: 'Remove EXIF', icon: 'shield-off', desc: 'Strip location & data',
     cta: { title: "Care about your customers' privacy?", text: "We build secure websites and apps with privacy designed in from day one.", button: 'Talk to our developers', interest: 'Custom tool or software' }, how: 'Add your photos, see what hidden data they contain, then press Remove metadata.' },
-  { id: 'pdf', name: 'Image to PDF', icon: 'file-text', desc: 'Many images, one PDF',
+  { cat: 'privacy', id: 'pdf', name: 'Image to PDF', icon: 'file-text', desc: 'Many images, one PDF',
     cta: { title: 'Still sharing documents as photos?', text: 'We build simple business software for billing, documents, CRM and automation that saves your team hours every week.', button: 'Automate my business', interest: 'Custom tool or software' }, how: 'Add your images, put them in order, choose the page size, then press Create PDF.' },
-  { id: 'combine', name: 'Combine', icon: 'layout-grid', desc: 'Join side by side or grid',
+  { cat: 'edit', id: 'combine', name: 'Combine', icon: 'layout-grid', desc: 'Join side by side or grid',
     cta: { title: 'Need ads that convert?', text: 'Before-and-after and comparison creatives are our speciality in Meta and Google ad campaigns.', button: 'Get an ads plan', interest: 'SEO & Google/Meta ads' }, how: 'Add two or more images, choose side by side, stacked or grid, then press Combine images.' },
-  { group: 'Web & design', id: 'favicon', name: 'Favicon', icon: 'app-window', desc: 'Every icon size + ICO',
+  { cat: 'privacy', id: 'favicon', name: 'Favicon', icon: 'app-window', desc: 'Every icon size + ICO',
     cta: { title: 'Building a new website?', text: 'Cartel Planet designs and builds fast, SEO-ready websites, favicons included.', button: 'Get a website quote', interest: 'New website / online store' }, how: 'Add your logo, choose the shape and padding, then press Generate favicons.' },
-  { id: 'palette', name: 'Colour palette', icon: 'palette', desc: 'Pick and extract colours',
+  { cat: 'privacy', id: 'palette', name: 'Colour palette', icon: 'palette', desc: 'Pick and extract colours',
     cta: { title: 'Matching your brand colours?', text: 'Our designers create complete brand kits: logo, colours, fonts and templates.', button: 'Talk about branding', interest: 'Branding & creatives' }, how: 'Add an image to see its main colours, or click anywhere on it to pick an exact colour.' },
-  { id: 'base64', name: 'Base64', icon: 'code', desc: 'Image to data URI',
+  { cat: 'privacy', id: 'base64', name: 'Base64', icon: 'code', desc: 'Image to data URI',
     cta: { title: 'Want a faster website?', text: "We tune websites for Google's Core Web Vitals: images, code and hosting.", button: 'Get a free speed check', interest: 'Website speed & image optimisation' }, how: 'Add an image and copy the data URI, HTML tag or CSS from the output box.' },
 ];
+
+const byId = Object.fromEntries([...BASE_TOOLS, ...NEW_TOOLS].map((t) => [t.id, t]));
+const ORDER = ['compress', 'resize', 'convert', 'svg', 'social',
+  'crop', 'rotate', 'edit', 'watermark', 'split', 'grid', 'pfp', 'combine',
+  'imagesize', 'resolution', 'ratio', 'ratiocalc', 'dpicheck', 'metadata', 'quality', 'audit',
+  'dpiconvert', 'dpicalc', 'ppi', 'px2in', 'print',
+  'exif', 'pdf', 'base64', 'palette', 'favicon'];
+export const TOOLS = ORDER.map((id) => byId[id]);
 
 const commonFaq = [
   ['Are my images uploaded to a server?', 'No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.'],
@@ -60,18 +82,20 @@ const commonFaq = [
 export const PAGES = [
   {
     path: '/', tool: 'compress', hub: true,
-    title: 'Free Image Tools Online — Compress, Resize, Convert, Crop | No Upload',
-    desc: 'All-in-one free image toolkit: compress to 20KB, resize, convert HEIC to JPG, crop, watermark, remove EXIF, image to PDF and more. Runs in your browser. Nothing is uploaded.',
-    h1: 'Every image tool you need, in one place',
-    sub: 'Compress, resize, convert, crop, watermark and more. Free, no sign-up, and your photos never leave your device.',
+    title: 'Free Online Image Tools: Optimize, Edit, Analyze & Convert Images',
+    desc: `${ORDER.length} free image tools in one workspace: compress, resize, convert, crop, check size and DPI, remove EXIF, make PDFs. No upload, sign-up or watermark.`,
+    h1: 'Free Online Image Tools: Optimize, Edit, Analyze & Convert Images',
+    sub: 'Everything you need to optimize, edit, analyze and prepare images for web, social media and print. Fast, private and free.',
     intro: [
-      ['13 image tools. One page. Zero uploads.', 'Most "free" image websites upload your photos to their servers, show you ads while you wait, and then limit how many files you can process. This toolkit works differently. Every tool runs right inside your browser, so your images stay on your own phone or computer. That makes it faster, private by design and free without limits.'],
-      ['Built for the jobs people actually do', 'Shrink a photo to 20KB for a government or exam form. Turn iPhone HEIC photos into JPG. Resize a batch of product photos to 2000×2000 for your store. Crop a perfect Instagram post, add your logo as a watermark, or remove the hidden GPS location before you share a picture. Each tool is one click away, and your images carry over when you switch tools.'],
+      ['Add your images once, use every tool', 'Most image sites do one job per page, so you upload the same photo again and again. Here your images sit in one workspace. Resize them, check the DPI, add a watermark and compress them, without choosing the files a second time. Every step is kept, so you can undo it or go back to the original.'],
+      ['Your images stay on your device', 'Every tool runs inside your browser. Your photos are never sent to a server, which keeps them private and saves you the upload wait. Once the page has loaded, the tools keep working without internet.'],
     ],
     faq: [
-      ['Which image formats can I open?', 'JPG, JPEG, PNG, WEBP, AVIF, GIF, SVG, BMP, ICO, TIFF and HEIC/HEIF from iPhones. For camera RAW files (CR2, NEF, ARW, DNG and others) the tool uses the full-size preview built into the file.'],
-      ['Which formats can I save to?', 'JPG, PNG, WEBP, BMP and ICO in every browser, plus AVIF where your browser supports it. You can also export to PDF, a favicon package, a Base64 data URI or a CSS colour palette.'],
-      ['Can I use several tools on the same images?', 'Yes. After a tool finishes, click "Keep editing these results" and then pick another tool, for example resize, then watermark, then compress.'],
+      ['Which image formats can I open?', 'JPG, JPEG, PNG, WEBP, GIF, SVG, BMP, ICO, TIFF and HEIC/HEIF from iPhones, plus AVIF in browsers that support it. For camera RAW files (CR2, NEF, ARW, DNG and others) the tools use the preview photo stored inside the file.'],
+      ['Which formats can I save to?', 'JPG, PNG, BMP and ICO in every browser, and WEBP and AVIF where your browser can create them. You can also save a PDF, an optimised SVG, a favicon package, a Base64 data URI or a CSS colour palette.'],
+      ['Can I use several tools on the same images?', 'Yes. After a tool finishes, choose "Keep editing these results" and pick the next tool. Undo steps back one tool, and Originals brings back the files you started with.'],
+      ['Does it change my original files?', 'No. The files on your device are never modified. Every tool makes a new copy for you to download.'],
+      ['Is there a limit on file size or number of images?', 'There is no daily limit. Very large files are limited by your own device: files over 300 MB or about 268 megapixels are refused, because browsers cannot open them reliably.'],
       ...commonFaq,
     ],
   },
@@ -359,6 +383,7 @@ export const PAGES = [
       ['क्या मेरी फोटो सर्वर पर जाती है?', 'नहीं। सब कुछ आपके डिवाइस पर ही होता है।'],
     ],
   },
+  ...NEW_PAGES.map((p) => ({ ...p, faq: [...p.faq, commonFaq[0]] })),
 ];
 
 export const SECURITY_PAGE = {
@@ -370,7 +395,8 @@ export const SECURITY_PAGE = {
 
 // Quick answers shown at the top of the content (answer engines quote these).
 export const ANSWERS = {
-  '/': 'Cartel Planet Image Tools is a free website with 13 image tools that run in your browser: compress to any KB size, resize, convert HEIC to JPG, crop, rotate, filters, watermark, remove EXIF, image to PDF, combine, favicon, colour palette and Base64. Images are never uploaded, there is no sign-up and no limit.',
+  ...NEW_ANSWERS,
+  '/': `Cartel Planet Image Tools is a free website with ${ORDER.length} image tools that run in your browser. You can compress to an exact KB size, resize, convert HEIC to JPG, crop, split and watermark images, check their size, DPI, aspect ratio and metadata, work out print sizes, and create PDFs. Images are never uploaded, and there is no sign-up or daily limit.`,
   '/compress/': 'To compress an image, add it, set a maximum size in KB (for example 50KB) or a quality level, and press Compress. The tool keeps the best quality that fits under your limit and never makes a file bigger than the original. Everything runs on your device.',
   '/compress/image-to-20kb/': 'To compress an image to 20KB, add your photo on this page, keep the target at 20KB and press Compress. The tool lowers quality step by step, and if needed the dimensions, until the file is under 20KB. Then press Download. Nothing is uploaded.',
   '/compress/image-to-50kb/': 'To compress an image to 50KB, add your photo, keep the target at 50KB and press Compress, then Download. The tool finds the sharpest version that is under 50KB, right on your device.',
@@ -410,6 +436,7 @@ export const BUSINESS = {
 
 // Citations shown on pages and in schema (E-E-A-T). Only official or first-hand sources, checked on SITE.updated.
 export const SOURCES = {
+  ...NEW_SOURCES,
   '/resize/passport-photo/': [['Guidelines for ICAO compliant photographs for passport applications (Embassy of India, Manila)', 'https://eoimanila.gov.in//docs/Guidelines_for_ICAO_Compliant_Photographs_for_Passport_Applications.pdf']],
   '/hi/passport-size-photo/': [['Guidelines for ICAO compliant photographs for passport applications (Embassy of India, Manila)', 'https://eoimanila.gov.in//docs/Guidelines_for_ICAO_Compliant_Photographs_for_Passport_Applications.pdf']],
   '/resize/youtube-thumbnail/': [['Add custom thumbnails on YouTube (YouTube Help)', 'https://support.google.com/youtube/answer/72431?hl=en']],

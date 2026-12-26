@@ -1,13 +1,13 @@
 {
   "name": "cartelplanet-image-tools",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Free in-browser image tools for image.cartelplanet.in",
   "type": "module",
   "scripts": {
     "build": "node build/build.mjs",
     "serve": "http-server public -p 8080 -c-1",
-    "test": "node test/e2e.mjs"
+    "test": "node test/unit.mjs && node test/e2e.mjs && node test/tools.mjs && node test/pages.mjs"
   },
   "devDependencies": {
     "lucide-static": "^1.94.0"

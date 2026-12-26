@@ -11,7 +11,9 @@
   const track = (name, params) => { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) { /* ignore */ } };
 
   const META = JSON.parse(($('#cp-tools') || { textContent: '{}' }).textContent);
-  const WA = (JSON.parse(($('#cp-site') || { textContent: '{}' }).textContent).whatsapp) || '919053791515';
+  const SITE = JSON.parse(($('#cp-site') || { textContent: '{}' }).textContent);
+  const WA = SITE.whatsapp || '919053791515';
+  if (SITE.worker) window.CP_WORKER = SITE.worker;
   const root = $('#app');
   if (!root) return;
 
@@ -26,49 +28,60 @@
     rot: { deg: 0, flipH: false, flipV: false },
     logo: null,
     crop: null, // relative crop rect {x,y,w,h} in 0..1
+    pending: null, // results of the last tool, offered to the next one
+    op: 0,
   };
-  const canvasCache = new Map(); // id -> canvas (small LRU)
+  /* Every image keeps its full history. versions[0] is the untouched original; tools only ever add
+     new versions, so undo and "back to original" always work. */
+  const canvasCache = new Map(); // "itemId:version" -> canvas (small LRU, limited by pixels)
+  const cacheKey = (item) => item.id + ':' + item.pos;
+  const CACHE_PIXELS = 100e6;
 
   async function getCanvas(item) {
-    if (canvasCache.has(item.id)) {
-      const c = canvasCache.get(item.id); canvasCache.delete(item.id); canvasCache.set(item.id, c); return c;
+    const key = cacheKey(item);
+    if (canvasCache.has(key)) {
+      const c = canvasCache.get(key); canvasCache.delete(key); canvasCache.set(key, c); return c;
     }
     const c = await I.decode(item.file);
-    canvasCache.set(item.id, c);
-    while (canvasCache.size > 4) canvasCache.delete(canvasCache.keys().next().value);
+    canvasCache.set(key, c);
+    const total = () => [...canvasCache.values()].reduce((a, x) => a + x.width * x.height, 0);
+    while (canvasCache.size > 1 && (canvasCache.size > 6 || total() > CACHE_PIXELS)) canvasCache.delete(canvasCache.keys().next().value);
     return c;
   }
+  const forget = (item) => { for (const k of [...canvasCache.keys()]) if (k.startsWith(item.id + ':')) canvasCache.delete(k); };
+
+  // Header and metadata report for the current version, read once.
+  async function getInfo(item) {
+    const v = item.versions[item.pos];
+    if (!v.info) {
+      const info = window.CPMeta.inspect(new Uint8Array(await v.file.arrayBuffer()), v.name);
+      if (I.RAW_EXT.includes(I.ext(v.name))) Object.assign(info, { formatLabel: 'Camera RAW (' + I.ext(v.name).toUpperCase() + ')', width: item.w, height: item.h, displayWidth: item.w, displayHeight: item.h, bitDepth: null, raw: true, notes: ['Sizes are for the preview photo stored inside the RAW file.'] });
+      if (!info.width || !info.height) Object.assign(info, { width: item.w, height: item.h, displayWidth: item.w, displayHeight: item.h });
+      v.info = info;
+    }
+    return v.info;
+  }
+
+  const newItem = (file) => { const it = { id: ++uid, versions: [{ file, name: file.name, size: file.size, label: 'Original', op: 0 }], pos: 0, status: 'loading' }; sync(it); return it; };
+  // Mirrors the current version onto the item, which is what the tools read.
+  function sync(it) { const v = it.versions[it.pos]; Object.assign(it, { file: v.file, name: v.name, size: v.size, w: v.w, h: v.h, thumb: v.thumb }); }
 
   /* ---------------- tool definitions ---------------- */
   const fmtOptions = (list, sel) => list.map((f) => '<option value="' + f + '"' + (f === sel ? ' selected' : '') + '>' + (f === 'keep' ? 'Same as original' : I.FORMATS[f].label) + '</option>').join('');
+  let webpOk = true; I.canEncode('image/webp').then((ok) => { webpOk = ok; });
   const outFormat = (item, chosen) => {
     if (chosen && chosen !== 'keep') return chosen;
     const e = I.ext(item.name);
     if (e === 'jpeg' || e === 'jpg') return 'jpg';
+    if (e === 'webp' && !webpOk) { const i = item.versions[item.pos].info; return i && i.alpha === false ? 'jpg' : 'png'; } // Safari cannot write WEBP
     if (e === 'png' || e === 'webp' || e === 'bmp') return e;
     return 'jpg'; // HEIC, TIFF, RAW, GIF, SVG -> JPG by default
   };
   const quality = (o) => (o.quality == null ? 0.9 : o.quality / 100);
   const outName = (item, fmt, suffix) => I.baseName(item.name) + (suffix || '') + '.' + I.FORMATS[fmt].ext;
 
-  const SIZE_PRESETS = [
-    ['Social media', [
-      ['ig-post', 'Instagram post 1080×1080', 1080, 1080], ['ig-portrait', 'Instagram portrait 1080×1350', 1080, 1350], ['ig-34', 'Instagram 3:4 1080×1440', 1080, 1440],
-      ['ig-story', 'Instagram / WhatsApp story 1080×1920', 1080, 1920], ['yt-thumb', 'YouTube thumbnail HD 1280×720', 1280, 720], ['yt-thumb-4k', 'YouTube thumbnail 4K 3840×2160', 3840, 2160],
-      ['fb-cover', 'Facebook cover 851×315', 851, 315], ['fb-post', 'Facebook post 1200×630', 1200, 630],
-      ['li-banner', 'LinkedIn banner 1584×396', 1584, 396], ['x-header', 'X (Twitter) header 1500×500', 1500, 500],
-      ['dp', 'Profile picture 500×500', 500, 500],
-    ]],
-    ['Documents & forms', [
-      ['passport-in', 'India passport online, ICAO 630×810', 630, 810], ['passport', 'Passport photo print 35×45 mm (413×531)', 413, 531], ['visa-us', 'US visa photo 2×2 in (600×600)', 600, 600],
-      ['form-photo', 'Exam form photo 200×230', 200, 230], ['signature', 'Signature 140×60', 140, 60],
-    ]],
-    ['Web & e-commerce', [
-      ['product', 'Product image 2000×2000', 2000, 2000], ['og', 'Website share image 1200×630', 1200, 630],
-      ['hd', 'Full HD 1920×1080', 1920, 1080], ['blog', 'Blog image 1200×800', 1200, 800],
-    ]],
-  ];
-  const presetById = (id) => { for (const g of SIZE_PRESETS) for (const p of g[1]) if (p[0] === id) return p; return null; };
+  const P = window.CPPresets;
+  const SIZE_PRESETS = [...P.SOCIAL.map((g) => [g[0], g[1].map((p) => [p[0], p[1] + ' ' + p[2] + '×' + p[3]])]), ...P.OTHER];
 
   const TOOLS = {
     convert: {
@@ -149,7 +162,7 @@
         <label class="f">Output format<select name="format">${fmtOptions(['keep', 'jpg', 'png', 'webp'], 'keep')}</select></label>`,
       run: async (item, o) => {
         const c = await getCanvas(item);
-        let out;
+        let out, dpi;
         if (o.mode === 'percent') out = I.resize(c, c.width * o.percent / 100, c.height * o.percent / 100);
         else if (o.mode === 'pixels') {
           let w = o.width, h = o.height;
@@ -160,12 +173,13 @@
           }
           out = I.resize(c, w, h);
         } else {
-          const p = presetById(o.preset);
-          out = I.fitInto(c, p[2], p[3], o.fit, o.bg);
+          const p = P.byId(o.preset);
+          out = I.fitInto(c, p.w, p.h, o.fit, o.bg);
+          dpi = p.dpi;
         }
         const fmt = outFormat(item, o.format);
         const blob = await I.encode(out, fmt, 0.92, { bg: o.bg });
-        return { blob, name: outName(item, fmt, '-' + out.width + 'x' + out.height), w: out.width, h: out.height };
+        return { blob, name: outName(item, fmt, '-' + out.width + 'x' + out.height), w: out.width, h: out.height, dpi };
       },
       button: 'Resize',
     },
@@ -201,6 +215,7 @@
         <div class="btn-grid">
           <button type="button" class="btn ghost" data-rot="-90">${icon('rotate-ccw')} Left</button>
           <button type="button" class="btn ghost" data-rot="90">${icon('rotate-cw')} Right</button>
+          <button type="button" class="btn ghost" data-rot="180">${icon('refresh-cw')} 180°</button>
           <button type="button" class="btn ghost" data-flip="h">${icon('flip-horizontal-2')} Flip H</button>
           <button type="button" class="btn ghost" data-flip="v">${icon('flip-vertical-2')} Flip V</button>
         </div>
@@ -211,7 +226,7 @@
       run: async (item, o) => {
         const out = TOOLS.rotate.apply(await getCanvas(item), o);
         const fmt = outFormat(item, o.format);
-        return { blob: await I.encode(out, fmt, 0.92, { bg: o.bg }), name: outName(item, fmt, '-rotated'), w: out.width, h: out.height };
+        return { blob: await I.encode(out, fmt, 0.95, { bg: o.bg }), name: outName(item, fmt, '-rotated'), w: out.width, h: out.height };
       },
       button: 'Rotate',
     },
@@ -226,7 +241,7 @@
         <label class="f">Output format<select name="format">${fmtOptions(['keep', 'jpg', 'png', 'webp'], 'keep')}</select></label>`,
       apply: (c, o) => I.adjust(c, o),
       run: async (item, o) => {
-        const out = I.adjust(await getCanvas(item), o);
+        const out = await I.adjust(await getCanvas(item), o);
         const fmt = outFormat(item, o.format);
         return { blob: await I.encode(out, fmt, 0.92), name: outName(item, fmt, '-edited'), w: out.width, h: out.height };
       },
@@ -265,7 +280,7 @@
       options: () => `
         <p class="hint">Photos can carry your GPS location, the date and time, and your phone or camera's serial number. Select an image to see what it contains.</p>
         <div class="meta-view" data-meta></div>
-        <p class="hint">JPG and PNG files are cleaned without re-compressing, so quality stays exactly the same.</p>`,
+        <p class="hint">JPG, PNG and WEBP files are cleaned without re-compressing, so quality stays exactly the same.</p>`,
       run: async (item) => {
         const buf = await item.file.arrayBuffer();
         const info = I.readExif(buf);
@@ -278,7 +293,7 @@
           note = 'Metadata removed (image re-saved at 95% quality).';
         }
         const e = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg';
-        return { blob, name: I.baseName(item.name) + '-clean.' + e, w: item.w, h: item.h, note };
+        return { blob, name: I.baseName(item.name) + '-clean.' + e, w: item.w, h: item.h, note, dpi: 0 };
       },
       button: 'Remove metadata',
     },
@@ -436,6 +451,8 @@
 <link rel="manifest" href="/site.webmanifest">
 `;
 
+  Object.assign(TOOLS, window.CPExtraTools({ I, $, $$, esc, icon, state, getCanvas, getInfo, fmtOptions, outFormat, outName, readOpts: () => readOpts(), toast: (...a) => toast(...a), copy: (...a) => copy(...a), addFiles: (...a) => addFiles(...a), save: (...a) => triggerDownload(...a), setTool: (...a) => setTool(...a), refresh: () => updateStage(), track }));
+
   function blobToDataURL(blob) {
     return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
   }
@@ -451,18 +468,24 @@
         <p class="drop-trust">${icon('shield-check')} Your images stay on this device. Nothing is uploaded.</p>
       </div>
     </div>
+    <div class="calc" data-calc hidden></div>
     <div class="work" hidden>
       <div class="work-main">
         <div class="bar">
           <strong data-count></strong>
-          <span class="file-chip" data-chip></span>
           <span class="bar-actions">
-            <button type="button" class="btn ghost sm" data-pick>${icon('plus')} <span data-addlbl>Add</span></button>
+            <button type="button" class="btn ghost sm" data-pick>${icon('plus')} Add</button>
+            <button type="button" class="btn ghost sm" data-undo hidden>${icon('undo-2')} Undo</button>
+            <button type="button" class="btn ghost sm" data-redo hidden>${icon('redo-2')} Redo</button>
+            <button type="button" class="btn ghost sm" data-original hidden>${icon('history')} Originals</button>
+            <button type="button" class="btn ghost sm" data-saveall hidden>${icon('download')} Save all</button>
             <button type="button" class="btn ghost sm" data-clear>${icon('trash-2')} Clear</button>
           </span>
         </div>
+        <div class="pending" data-pending hidden></div>
+        <progress class="prog" data-prog hidden max="1" value="0" aria-label="Progress"></progress>
         <div class="stage" data-stage hidden></div>
-        <ul class="queue" data-queue></ul>
+        <ul class="queue" data-queue aria-label="Images in your workspace"></ul>
       </div>
       <aside class="panel" aria-label="Settings">
         <div class="panel-inner">
@@ -472,6 +495,7 @@
         </div>
       </aside>
     </div>
+    <div class="below" data-below hidden></div>
     <input type="file" data-file multiple accept="image/*,.heic,.heif,.tif,.tiff,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.raf,.pef,.srw" hidden>
     <div class="toast" data-toast role="status" aria-live="polite"></div>`;
 
@@ -480,7 +504,10 @@
     drop: $('[data-drop]', root), work: $('.work', root), queue: $('[data-queue]', root), stage: $('[data-stage]', root),
     opts: $('[data-opts]', root), run: $('[data-run]', root), results: $('[data-results]', root), file: $('[data-file]', root),
     count: $('[data-count]', root), toast: $('[data-toast]', root),
+    calc: $('[data-calc]', root), pending: $('[data-pending]', root), prog: $('[data-prog]', root), below: $('[data-below]', root),
   };
+
+  const progress = (n, total) => { el.prog.hidden = !(total > 1 && n < total); el.prog.max = total || 1; el.prog.value = n; };
 
   let toastTimer;
   function toast(msg, bad) {
@@ -491,47 +518,100 @@
   }
 
   /* ---------------- files ---------------- */
-  async function addFiles(list) {
-    const files = Array.from(list).filter(I.isSupportedFile);
-    const skipped = list.length - files.length;
-    if (!files.length) { toast('Those files are not images.', true); return; }
-    const tool = TOOLS[state.tool];
-    if (tool.single && state.items.length) { state.items = []; canvasCache.clear(); }
-    const toAdd = tool.single ? files.slice(0, 1) : files;
-    for (const f of toAdd) state.items.push({ id: ++uid, file: f, name: f.name, size: f.size, status: 'loading' });
-    render();
-    for (const item of state.items.filter((i) => i.status === 'loading')) {
-      try {
-        const c = await getCanvas(item);
-        item.w = c.width; item.h = c.height;
-        const t = I.fitInto(c, 160, 160 * c.height / c.width, 'stretch');
-        item.thumb = t.toDataURL(/png|webp|gif|svg|ico|avif/.test(item.file.type) ? 'image/png' : 'image/jpeg', 0.75);
-        item.status = 'ready';
-      } catch (e) {
-        item.status = 'error'; item.error = e.message || 'Could not read this file.';
-      }
+  async function measure(item) {
+    const v = item.versions[item.pos];
+    try {
+      const c = await getCanvas(item);
+      v.w = c.width; v.h = c.height;
+      const s = Math.min(1, 160 / Math.max(c.width, c.height)), t = I.resize(c, c.width * s, c.height * s);
+      v.thumb = t.toDataURL(/png|webp|gif|svg|ico|avif/.test(v.file.type) ? 'image/png' : 'image/jpeg', 0.75);
+      item.status = 'ready'; item.error = null;
+    } catch (e) {
+      item.status = 'error'; item.error = e.message || 'Could not read this file.';
+    }
+    sync(item);
+  }
+  async function measureAll() {
+    const todo = state.items.filter((i) => i.status === 'loading');
+    for (let n = 0; n < todo.length; n++) {
+      progress(n, todo.length);
+      await measure(todo[n]);
       renderQueue();
     }
-    if (skipped) toast(skipped + ' file(s) skipped: not an image.', true);
-    track('images_added', { tool: state.tool, count: toAdd.length });
-    onItemsChanged();
+    progress(1, 1);
+  }
+  let adding = Promise.resolve();
+  function addFiles(list) {
+    const all = Array.from(list), files = all.filter(I.isSupportedFile), skipped = all.length - files.length;
+    if (!files.length) { toast('Those files are not images.', true); return adding; }
+    const first = state.items.length;
+    for (const f of files) state.items.push(newItem(f));
+    if (TOOLS[state.tool].single || TOOLS[state.tool].stage) state.selected = first; // show what was just added
+    clearResults();
+    render();
+    adding = adding.then(measureAll).then(() => {
+      if (skipped) toast(skipped + ' file(s) skipped: not an image.', true);
+      track('images_added', { tool: state.tool, count: files.length });
+      render(); onItemsChanged();
+    });
+    return adding;
   }
 
   function clearAll() {
-    state.items.forEach((i) => i.result && URL.revokeObjectURL(i.result.url));
-    state.items = []; state.crop = null; canvasCache.clear();
-    clearResults();
-    render();
+    clearResults(); dropPending();
+    state.items = []; state.crop = null; state.selected = 0; canvasCache.clear();
+    render(); onItemsChanged();
+  }
+
+  /* ---------------- history: undo, redo, back to original ---------------- */
+  function addVersion(it, result, label, op) {
+    const f = new File([result.blob], result.name, { type: result.blob.type });
+    it.versions = it.versions.slice(0, it.pos + 1);
+    it.versions.push({ file: f, name: f.name, size: f.size, label, op });
+    it.pos++; it.status = 'loading'; sync(it);
+  }
+  async function moveTo(pick) { // pick(item) returns the version to show, or undefined to leave it
+    if (state.busy) return;
+    clearResults(); dropPending();
+    for (const it of state.items) { const p = pick(it); if (p == null || p === it.pos) continue; it.pos = p; sync(it); if (!it.w) it.status = 'loading'; }
+    state.crop = null;
+    render(); await measureAll(); render(); onItemsChanged();
+  }
+  function undo() {
+    const last = Math.max(0, ...state.items.map((i) => i.versions[i.pos].op));
+    return last && moveTo((i) => (i.versions[i.pos].op === last ? i.pos - 1 : null));
+  }
+  function redo() {
+    const next = Math.min(...state.items.filter((i) => i.versions[i.pos + 1]).map((i) => i.versions[i.pos + 1].op));
+    return Number.isFinite(next) && moveTo((i) => (i.versions[i.pos + 1] && i.versions[i.pos + 1].op === next ? i.pos + 1 : null));
+  }
+
+  /* Results that were made but not applied stay on offer after switching tools. */
+  function dropPending() { state.pending = null; el.pending.hidden = true; el.pending.innerHTML = ''; }
+  function stashResults() {
+    const list = state.items.filter((i) => i.result && !i.result.parts).map((i) => ({ id: i.id, pos: i.pos, result: { blob: i.result.blob, name: i.result.name } }));
+    if (!list.length) return;
+    state.pending = { list, label: TOOLS[state.tool].label || META[state.tool].name };
+    el.pending.innerHTML = '<span>Continue from your <strong>' + esc(state.pending.label) + '</strong> result' + (list.length > 1 ? 's' : '') + ' instead of the earlier version?</span><span class="pend-btns"><button type="button" class="btn primary sm" data-usepending>Use result' + (list.length > 1 ? 's' : '') + '</button><button type="button" class="btn ghost sm" data-nopending>No thanks</button></span>';
+    el.pending.hidden = false;
+  }
+  async function applyResults(list, label) {
+    const op = ++state.op;
+    for (const r of list) { const it = state.items.find((i) => i.id === r.id && i.pos === r.pos); if (it) addVersion(it, r.result, label, op); }
+    clearResults(); dropPending(); state.crop = null;
+    render(); await measureAll(); render(); onItemsChanged();
   }
 
   /* ---------------- render ---------------- */
   function render() {
-    const has = state.items.length > 0;
-    el.drop.hidden = has;
-    el.work.hidden = !has;
-    root.classList.toggle('has-files', has);
-    const tool = TOOLS[state.tool];
-    el.run.innerHTML = icon('zap') + ' ' + tool.button;
+    const tool = TOOLS[state.tool], has = state.items.length > 0;
+    el.calc.hidden = !tool.calc;
+    el.drop.hidden = has || !!tool.calc;
+    el.work.hidden = !has || !!tool.calc;
+    root.classList.toggle('has-files', has && !tool.calc);
+    root.classList.toggle('no-run', !!tool.report);
+    el.run.innerHTML = icon('zap') + ' ' + (tool.button || '');
+    el.run.parentElement.hidden = !!tool.report;
     renderQueue();
   }
 
@@ -540,10 +620,11 @@
     const n = state.items.length;
     const total = state.items.reduce((a, i) => a + i.size, 0);
     el.count.textContent = n + ' image' + (n === 1 ? '' : 's') + ' · ' + I.formatBytes(total);
-    const first = state.items[0];
-    $('[data-chip]', root).innerHTML = first ? (first.thumb ? '<img src="' + first.thumb + '" alt="">' : '') + '<span title="' + esc(first.name) + '">' + esc(first.name) + '</span><span class="muted">' + (first.w ? first.w + '×' + first.h : '') + '</span>' : '';
-    root.classList.toggle('single-mode', !!tool.single);
-    $('[data-addlbl]', root).textContent = tool.single ? 'Replace' : 'Add';
+    const changed = state.items.some((i) => i.pos > 0);
+    $('[data-undo]', root).hidden = !changed;
+    $('[data-original]', root).hidden = !changed;
+    $('[data-redo]', root).hidden = !state.items.some((i) => i.versions[i.pos + 1]);
+    $('[data-saveall]', root).hidden = !changed;
     el.queue.innerHTML = state.items.map((it, idx) => {
       const r = it.result;
       let status = '';
@@ -558,7 +639,7 @@
       return '<li class="item' + (idx === state.selected ? ' sel' : '') + '" data-idx="' + idx + '">' +
         '<button type="button" class="thumb" data-select aria-label="Select ' + esc(it.name) + '">' + (it.thumb ? '<img src="' + it.thumb + '" alt="">' : '') + '</button>' +
         '<div class="info"><span class="name" title="' + esc(it.name) + '">' + esc(it.name) + '</span>' +
-        '<span class="meta">' + (it.w ? it.w + '×' + it.h + ' · ' : '') + I.formatBytes(it.size) + '</span>' + status + '</div>' +
+        '<span class="meta">' + (it.w ? it.w + '×' + it.h + ' · ' : '') + I.formatBytes(it.size) + '</span>' + (it.pos ? '<span class="note steps-done">' + it.versions.slice(1, it.pos + 1).map((v) => esc(v.label)).join(' → ') + '</span>' : '') + status + '</div>' +
         '<div class="acts">' +
         (tool.reorder ? '<button type="button" class="ic" data-up aria-label="Move up"' + (idx === 0 ? ' disabled' : '') + '>' + icon('arrow-up') + '</button><button type="button" class="ic" data-down aria-label="Move down"' + (idx === n - 1 ? ' disabled' : '') + '>' + icon('arrow-down') + '</button>' : '') +
         (r && !tool.combined ? '<a class="ic dl" href="' + r.url + '" download="' + esc(r.name) + '" aria-label="Download ' + esc(r.name) + '">' + icon('download') + '</a>' : '') +
@@ -569,19 +650,24 @@
   /* ---------------- options panel ---------------- */
   function renderOptions() {
     const tool = TOOLS[state.tool];
-    el.opts.innerHTML = tool.options(state.preset);
+    el.below.hidden = !tool.below; el.below.innerHTML = '';
+    if (tool.below) tool.below(el.below);
+    el.calc.innerHTML = '';
+    el.opts.innerHTML = tool.options ? tool.options(state.preset) : '';
     $$('input[type=range]', el.opts).forEach(syncOutput);
     updateShows();
-    if (state.tool === 'convert') {
-      I.canEncode('image/avif').then((ok) => { const o = $('option[value=avif]', el.opts); if (o && !ok) { o.disabled = true; o.textContent += ' (not supported in this browser)'; } });
-      I.canEncode('image/webp').then((ok) => { const o = $('option[value=webp]', el.opts); if (o && !ok) { o.disabled = true; o.textContent += ' (not supported in this browser)'; } });
-    }
+    // Safari cannot write WEBP, and few browsers write AVIF. Never leave such a format selected.
+    for (const f of ['avif', 'webp']) I.canEncode('image/' + f).then((ok) => {
+      const o = !ok && $('option[value=' + f + ']', el.opts); if (!o || o.disabled) return;
+      const list = o.closest('select'), chosen = o.selected; o.disabled = true; o.textContent += ' (not supported in this browser)';
+      if (chosen) { list.value = [...list.options].find((x) => !x.disabled).value; list.dispatchEvent(new Event('input', { bubbles: true })); list.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
     clearResults();
   }
 
   function readOpts() {
     const o = {};
-    $$('input, select, textarea', el.opts).forEach((f) => {
+    $$('input, select, textarea', TOOLS[state.tool].calc ? el.calc : el.opts).forEach((f) => {
       if (!f.name || f.type === 'file') return;
       if (f.type === 'radio') { if (f.checked) o[f.name] = f.value; return; }
       if (f.type === 'checkbox') { o[f.name] = f.checked; return; }
@@ -596,7 +682,7 @@
   function syncOutput(r) {
     const out = r.parentElement.querySelector('output');
     if (!out) return;
-    const unit = /quality|percent|opacity|size|pad/.test(r.name) ? '%' : r.name === 'angle' || r.name === 'hue' ? '°' : '';
+    const unit = r.dataset.unit != null ? r.dataset.unit : /quality|percent|opacity|size|pad/.test(r.name) ? '%' : r.name === 'angle' || r.name === 'hue' ? '°' : '';
     out.textContent = r.value + unit;
   }
 
@@ -613,12 +699,19 @@
   async function updateStage() {
     const tool = TOOLS[state.tool];
     const item = state.items[state.selected];
-    const showStage = (tool.preview || tool.stage) && item && item.status !== 'error';
+    if (tool.calc) return tool.calc(el.calc, item && item.status === 'ready' ? item : null);
+    const showStage = (tool.preview || tool.stage || tool.view) && item && item.status !== 'error';
     el.stage.hidden = !showStage;
     root.classList.toggle('stage-mode', !!(tool.stage || tool.single));
     if (!showStage || item.status === 'loading') return;
     const token = ++previewToken;
-    const src = await getCanvas(item);
+    if (tool.view) {
+      try { await tool.view({ stage: el.stage, item, o: readOpts(), alive: () => token === previewToken }); }
+      catch (e) { if (token === previewToken) el.stage.innerHTML = '<p class="warn">' + esc(e.message || 'Could not show this image.') + '</p>'; }
+      return;
+    }
+    let src;
+    try { src = await getCanvas(item); } catch (e) { return; }
     if (token !== previewToken) return;
     const o = readOpts();
     const small = Math.max(src.width, src.height) > 1000 ? I.resize(src, src.width * 1000 / Math.max(src.width, src.height), src.height * 1000 / Math.max(src.width, src.height)) : src;
@@ -635,9 +728,9 @@
     try {
       if (state.tool === 'watermark' || state.tool === 'edit') {
         // scale numeric sizes so preview matches full-size output
-        const prev = TOOLS[state.tool].apply(small, Object.assign({}, o, { blur: o.blur ? o.blur * small.width / src.width : 0 }));
+        const prev = await TOOLS[state.tool].apply(small, Object.assign({}, o, { blur: o.blur ? o.blur * small.width / src.width : 0 }));
         out = prev;
-      } else if (TOOLS[state.tool].apply) out = TOOLS[state.tool].apply(small, o);
+      } else if (TOOLS[state.tool].apply) out = await TOOLS[state.tool].apply(small, o, small.width / src.width);
     } catch (e) { /* keep original preview */ }
     if (token !== previewToken) return;
     showPreview(out, 'Live preview', small);
@@ -781,24 +874,38 @@
   }
 
   /* ---------------- run ---------------- */
+  function freeResult(r) { URL.revokeObjectURL(r.url); (r.parts || []).forEach((p) => p.url && URL.revokeObjectURL(p.url)); }
   function clearResults() {
     el.results.hidden = true; el.results.innerHTML = '';
-    state.items.forEach((i) => { if (i.result) { URL.revokeObjectURL(i.result.url); i.result = null; } if (i.status === 'done') i.status = 'ready'; });
+    state.items.forEach((i) => { if (i.result) { freeResult(i.result); i.result = null; } if (i.status === 'done' || (i.status === 'error' && i.w)) { i.status = 'ready'; i.error = null; } });
     if (state.combinedUrl) { URL.revokeObjectURL(state.combinedUrl); state.combinedUrl = null; }
+  }
+
+  // Drawing to a canvas drops the DPI setting. Put it back so print sizes survive resizing, cropping and so on.
+  async function carryDpi(it, r, o) {
+    if (r.dpi === 0 || r.blob === it.file || !/^image\/(jpeg|png|bmp)$/.test(r.blob.type)) return;
+    let dpi = r.dpi ? { x: r.dpi, y: r.dpi } : null;
+    if (!dpi) dpi = (await getInfo(it)).dpi;
+    if (!dpi) return;
+    const out = window.CPMeta.setDpi(await r.blob.arrayBuffer(), dpi.x, dpi.y);
+    if (!out || (o.target && o.mode !== 'quality' && out.length > o.target * 1024)) return;
+    r.blob = new Blob([out], { type: r.blob.type });
   }
 
   async function run() {
     if (state.busy) return;
     const tool = TOOLS[state.tool];
-    const items = state.items.filter((i) => i.status !== 'error' && i.status !== 'loading');
+    clearResults();
+    let items = state.items.filter((i) => i.status !== 'error' && i.status !== 'loading');
+    if (tool.single) items = items.filter((i) => i === state.items[state.selected]);
     if (!items.length) { toast('Add an image first.', true); return; }
     state.busy = true;
     el.run.disabled = true;
-    clearResults();
+    dropPending();
     const o = readOpts();
     const t0 = performance.now();
     let done = 0;
-    const setProgress = () => { el.run.innerHTML = '<span class="spin"></span> Working… ' + (items.length > 1 ? done + '/' + items.length : ''); };
+    const setProgress = () => { el.run.innerHTML = '<span class="spin"></span> Working… ' + (items.length > 1 ? done + '/' + items.length : ''); progress(done, items.length); };
     setProgress();
     try {
       if (tool.runAll) {
@@ -812,7 +919,10 @@
           it.status = 'working'; renderQueue();
           await new Promise((r) => setTimeout(r, 0));
           try {
+            if (!webpOk) await getInfo(it);
             const r = await tool.run(it, o);
+            if (r.parts) { r.parts.forEach((p) => { p.url = URL.createObjectURL(p.blob); }); r.blob = await I.zip(r.parts); r.name = r.zipName; }
+            else await carryDpi(it, r, o);
             r.url = URL.createObjectURL(r.blob);
             it.result = r; it.status = 'done'; out.push(r);
           } catch (e) {
@@ -821,12 +931,14 @@
           done++; setProgress(); renderQueue();
         }
         showResults(out, false);
+        if (tool.view && !tool.report) updateStage();
       }
       track('tool_run', { tool: state.tool, count: items.length, ms: Math.round(performance.now() - t0) });
     } catch (e) {
       toast(e.message || 'Something went wrong.', true);
     } finally {
       state.busy = false;
+      progress(1, 1);
       el.run.disabled = false;
       el.run.innerHTML = icon('zap') + ' ' + tool.button;
     }
@@ -836,12 +948,14 @@
     if (!results.length) { toast('Nothing could be processed.', true); return; }
     const before = state.items.reduce((a, i) => a + (i.status === 'done' || combined ? i.size : 0), 0);
     const after = results.reduce((a, r) => a + r.blob.size, 0);
-    const saved = before && !combined ? Math.round((1 - after / before) * 100) : 0;
-    let html = '<div class="res-head">' + icon('check', 'ok') + '<div><strong>' + (combined ? esc(results[0].name) : results.length + ' file' + (results.length > 1 ? 's' : '') + ' ready') + '</strong>' +
+    const saved = before && !combined && !results.some((r) => r.parts) ? Math.round((1 - after / before) * 100) : 0;
+    const parts = !combined && results.length ? results.flatMap((r) => r.parts || []) : [];
+    let html = '<div class="res-head">' + icon('check', 'ok') + '<div><strong>' + (combined ? esc(results[0].name) : (parts.length || results.length) + ' file' + ((parts.length || results.length) > 1 ? 's' : '') + ' ready') + '</strong>' +
       '<span class="muted">' + I.formatBytes(after) + (saved > 0 ? ' · saved ' + saved + '% (' + I.formatBytes(before - after) + ')' : '') + (results[0].note && combined ? ' · ' + esc(results[0].note) : '') + '</span></div></div>';
-    if (combined || results.length === 1) html += '<a class="btn primary block" href="' + results[0].url + '" download="' + esc(results[0].name) + '" data-dl>' + icon('download') + ' Download</a>';
+    if (combined || results.length === 1) html += '<a class="btn primary block" href="' + results[0].url + '" download="' + esc(results[0].name) + '" data-dl>' + icon('download') + ' ' + (parts.length ? 'Download all (ZIP)' : 'Download') + '</a>';
     else html += '<button type="button" class="btn primary block" data-zip>' + icon('download') + ' Download all (ZIP)</button>';
-    if (!combined && TOOLS[state.tool].run) html += '<button type="button" class="btn ghost block sm" data-chain>' + icon('arrow-right') + ' Keep editing these results</button>';
+    if (parts.length) html += '<details class="parts"' + (parts.length <= 12 ? ' open' : '') + '><summary>Download one by one</summary><ul>' + parts.slice(0, 200).map((p) => '<li><a href="' + p.url + '" download="' + esc(p.name.split('/').pop()) + '" data-dl><span>' + esc(p.name.split('/').pop()) + '</span><span class="muted">' + p.w + '×' + p.h + ' · ' + I.formatBytes(p.blob.size) + '</span></a></li>').join('') + '</ul></details>';
+    if (!combined && TOOLS[state.tool].run) html += '<button type="button" class="btn ghost block sm" data-chain>' + icon('arrow-right') + (parts.length ? ' Add these pieces to the workspace' : ' Keep editing these results') + '</button>';
     html += '<p class="share-line">Found this useful? <button type="button" class="link" data-share>Share it with a friend</button></p>';
     const c = META[state.tool] && META[state.tool].cta;
     if (c) {
@@ -858,7 +972,7 @@
   }
 
   async function downloadZip() {
-    const entries = state.items.filter((i) => i.result).map((i) => ({ name: i.result.name, blob: i.result.blob }));
+    const entries = state.items.filter((i) => i.result).flatMap((i) => i.result.parts ? i.result.parts.map((p) => ({ name: I.baseName(i.name) + '/' + p.name.split('/').pop(), blob: p.blob })) : [{ name: i.result.name, blob: i.result.blob }]);
     const z = await I.zip(entries);
     triggerDownload(z, 'cartelplanet-' + state.tool + '-' + entries.length + '-images.zip');
     track('download', { tool: state.tool, kind: 'zip', count: entries.length });
@@ -870,38 +984,72 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   }
 
-  // Replace inputs with outputs so the user can run another tool on them.
-  function chain() {
-    state.items = state.items.map((i) => {
-      if (!i.result) return i;
-      const f = new File([i.result.blob], i.result.name, { type: i.result.blob.type });
-      return { id: ++uid, file: f, name: f.name, size: f.size, status: 'loading' };
-    });
-    canvasCache.clear(); state.crop = null;
-    clearResults();
-    const pending = state.items.filter((i) => i.status === 'loading').map((i) => i.file);
-    state.items = state.items.filter((i) => i.status !== 'loading');
-    addFiles(pending);
+  // Carry on from the results. The earlier versions stay in each image's history.
+  async function chain() {
+    const parts = state.items.flatMap((i) => (i.result && i.result.parts) || []);
+    if (parts.length) {
+      const files = parts.map((p) => new File([p.blob], p.name.split('/').pop(), { type: p.blob.type }));
+      await addFiles(files);
+      return toast(files.length + ' images added. Pick the next tool.');
+    }
+    const list = state.items.filter((i) => i.result).map((i) => ({ id: i.id, pos: i.pos, result: i.result }));
+    await applyResults(list, TOOLS[state.tool].label || META[state.tool].name);
     $('.tool-tabs').scrollIntoView({ behavior: 'smooth' });
-    toast('Results loaded. Pick the next tool above.');
+    toast('Results loaded. Pick the next tool.');
+  }
+  async function saveAll() {
+    const items = state.items.filter((i) => i.status !== 'error');
+    if (items.length === 1) return triggerDownload(items[0].file, items[0].name);
+    triggerDownload(await I.zip(items.map((i) => ({ name: i.name, blob: i.file }))), 'cartelplanet-workspace-' + items.length + '-images.zip');
+    track('download', { tool: 'workspace', kind: 'zip', count: items.length });
   }
 
   /* ---------------- tool switching ---------------- */
-  function setTool(id, push) {
+  // Shows the category of the open tool in the menu, or another one the visitor taps.
+  function openCategory(cat) {
+    $$('.tool-tabs [data-cat]').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.cat === cat)));
+    $$('.tool-tabs [data-list]').forEach((l) => { l.hidden = l.dataset.list !== cat; });
+  }
+  function markTool(id) {
+    $$('.tool-tabs a').forEach((a) => { if (a.dataset.tool === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const a = $('.tool-tabs a[data-tool="' + id + '"]');
+    if (a) openCategory(a.closest('[data-list]').dataset.list);
+  }
+  function setHead(m) {
+    document.title = m.title;
+    const h1 = $('[data-hero-h1]'), sub = $('[data-hero-sub]');
+    if (h1) h1.textContent = m.h1;
+    if (sub) sub.textContent = m.sub;
+  }
+  // Swaps the guide, FAQ and breadcrumbs below the tool to match, without leaving the page or losing images.
+  let bodyToken = 0;
+  async function loadBody(path) {
+    const token = ++bodyToken;
+    try {
+      const r = await fetch(path);
+      if (!r.ok) return null;
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      if (token !== bodyToken) return null;
+      for (const sel of ['[data-page-body]', '[data-crumbs]']) { const a = $(sel), b = $(sel, doc); if (a && b) a.replaceWith(document.adoptNode(b)); }
+      for (const sel of ['link[rel=canonical]', 'meta[name=description]']) { const a = $(sel), b = $(sel, doc); if (a && b) a.replaceWith(document.adoptNode(b)); }
+      return doc;
+    } catch (e) { return null; } // offline: the tool itself still works
+  }
+
+  function setTool(id, push, preset) {
     if (!TOOLS[id] || state.busy) return;
+    if (id !== state.tool) { if (state.items.some((i) => i.result)) stashResults(); }
+    previewToken++;
     state.tool = id;
-    if (push !== false) state.preset = {};
-    $$('.tool-tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.tool === id ? 'page' : 'false'));
+    if (push !== false) state.preset = preset || {};
+    state.rot = { deg: 0, flipH: false, flipV: false };
+    markTool(id);
     const m = META[id];
     if (m && push) {
       history.pushState({ tool: id }, '', m.path);
-      document.title = m.title;
-      const h1 = $('[data-hero-h1]'), sub = $('[data-hero-sub]');
-      if (h1) h1.textContent = m.h1;
-      if (sub) sub.textContent = m.sub;
+      setHead(m); loadBody(m.path);
     }
-    if (TOOLS[id].single && state.items.length > 1) state.items = state.items.slice(state.selected, state.selected + 1);
-    state.selected = 0;
+    if (state.selected >= state.items.length) state.selected = 0;
     renderOptions(); render(); onItemsChanged();
     track('tool_view', { tool: id });
   }
@@ -918,9 +1066,10 @@
     if (!box) return;
     if (!it) { box.innerHTML = ''; return; }
     const info = I.readExif(await it.file.arrayBuffer());
+    if (state.items[state.selected] !== it || state.tool !== 'exif') return;
     const rows = Object.entries(info.fields).filter(([, v]) => v !== null && v !== '' && v !== undefined);
     box.innerHTML = '<p class="meta-title">' + esc(it.name) + '</p>' +
-      (info.gps ? '<p class="warn">' + icon('map-pin') + ' This photo contains its GPS location: ' + info.gps.lat + ', ' + info.gps.lon + '. Anyone you send it to can see where it was taken.</p>' : '') +
+      (info.gps ? '<p class="warn">' + icon('map-pin') + ' <span>This photo contains the GPS location where it was taken. Anyone you send it to can see it. <button type="button" class="link" data-gps="' + info.gps.lat + ', ' + info.gps.lon + '">Show location</button></span></p>' : '') +
       (rows.length ? '<dl>' + rows.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(Array.isArray(v) ? v.join(', ') : v) + '</dd>').join('') + '</dl>' :
         (info.hasMeta ? '<p class="muted">Hidden metadata found (XMP, IPTC or text blocks).</p>' : '<p class="muted">No metadata found in this file.</p>'));
   }
@@ -931,6 +1080,14 @@
     if (!t || !root.contains(t)) return;
     if (t.matches('[data-pick]')) el.file.click();
     else if (t.matches('[data-clear]')) clearAll();
+    else if (t.matches('[data-undo]')) undo();
+    else if (t.matches('[data-redo]')) redo();
+    else if (t.matches('[data-original]')) moveTo(() => 0);
+    else if (t.matches('[data-saveall]')) saveAll();
+    else if (t.matches('[data-usepending]')) applyResults(state.pending.list, state.pending.label);
+    else if (t.matches('[data-nopending]')) dropPending();
+    else if (t.matches('[data-gps]')) t.replaceWith(Object.assign(document.createElement('strong'), { textContent: t.dataset.gps }));
+    else if (t.matches('[data-go]')) setTool(t.dataset.go, true);
     else if (t.matches('[data-run]')) run();
     else if (t.matches('[data-zip]')) downloadZip();
     else if (t.matches('[data-chain]')) chain();
@@ -956,7 +1113,7 @@
       if ((t.dataset.flip === 'h') !== (state.rot.deg % 180 !== 0)) state.rot.flipH = !state.rot.flipH; else state.rot.flipV = !state.rot.flipV;
       updateStage();
     } else if (t.closest('[data-set]') && t.dataset.v) {
-      const f = $('[name=' + t.closest('[data-set]').dataset.set + ']', el.opts); f.value = t.dataset.v; f.dispatchEvent(new Event('input', { bubbles: true }));
+      const f = $('[name=' + t.closest('[data-set]').dataset.set + ']', t.closest('form, .calc')); f.value = t.dataset.v; f.dispatchEvent(new Event('input', { bubbles: true }));
     } else if (t.closest('[data-filter]') && t.dataset.v) {
       const p = I.FILTER_PRESETS[t.dataset.v];
       $$('input[type=range]', el.opts).forEach((r) => { if (r.name in { brightness: 1, contrast: 1, saturation: 1, temperature: 1, hue: 1, vignette: 1, sharpen: 1, blur: 1, sepia: 1, invert: 1 }) { r.value = p[r.name] || 0; syncOutput(r); } });
@@ -971,8 +1128,8 @@
     } else if (t.matches('[data-remove]')) {
       const idx = Number(t.closest('.item').dataset.idx);
       const [it] = state.items.splice(idx, 1);
-      if (it.result) URL.revokeObjectURL(it.result.url);
-      canvasCache.delete(it.id);
+      if (it.result) freeResult(it.result);
+      forget(it);
       if (state.selected >= idx && state.selected > 0) state.selected--;
       render(); onItemsChanged();
     } else if (t.matches('[data-up], [data-down]')) {
@@ -986,7 +1143,7 @@
   el.opts.addEventListener('input', (e) => {
     if (e.target.type === 'range') syncOutput(e.target);
     updateShows();
-    if (e.target.name === 'decode' || /^c[xywh]$/.test(e.target.name)) return;
+    if (e.target.name === 'decode' || (state.tool === 'crop' && /^c[xywh]$/.test(e.target.name))) return;
     if (e.target.closest('[data-filter]') == null && state.tool === 'edit') $$('[data-filter] button', el.opts).forEach((b) => b.classList.remove('on'));
     clearTimeout(stageTimer);
     stageTimer = setTimeout(updateStage, state.tool === 'edit' ? 120 : 60);
@@ -996,7 +1153,7 @@
     if (e.target.name === 'logofile' && e.target.files[0]) {
       try { state.logo = await I.decode(e.target.files[0]); updateStage(); } catch (err) { toast('That logo could not be read.', true); }
     }
-    if (e.target.name === 'format' || e.target.type === 'radio') updateStage();
+    if (e.target.name === 'format' || /radio|checkbox/.test(e.target.type) || e.target.tagName === 'SELECT') updateStage();
   });
 
   el.file.addEventListener('change', () => { addFiles(el.file.files); el.file.value = ''; });
@@ -1025,20 +1182,49 @@
     if (files.length) { e.preventDefault(); addFiles(files); }
   });
 
+  // categories in the tool menu, and the search box that filters every tool
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.tool-tabs [data-cat]');
+    if (b) openCategory(b.dataset.cat);
+  });
+
   // tool tabs (server-rendered links) switch in place so files are kept
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-tool]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     if (!TOOLS[a.dataset.tool]) return;
     e.preventDefault();
+    const menu = a.closest('details.mega'); if (menu) menu.open = false;
     setTool(a.dataset.tool, true);
     if (!a.closest('.tool-tabs')) $('.tool-tabs').scrollIntoView({ behavior: 'smooth' });
   });
-  window.addEventListener('popstate', (e) => {
-    const id = (e.state && e.state.tool) || root.dataset.tool;
+  // Links to a preset page ("Compress to 20KB") open in place when there are images to keep.
+  async function openPage(path) {
+    const doc = await loadBody(path), app = doc && $('#app', doc);
+    if (!app || !TOOLS[app.dataset.tool]) return false;
+    setTool(app.dataset.tool, false);
+    state.preset = JSON.parse(app.dataset.preset || '{}');
+    renderOptions(); render(); onItemsChanged();
+    setHead({ title: doc.title, h1: $('h1', doc).textContent, sub: ($('[data-hero-sub]', doc) || {}).textContent || '' });
+    return true;
+  }
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('a[href^="/"]');
+    if (!a || a.dataset.tool || a.target || a.hasAttribute('download') || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button || !state.items.length || state.busy) return;
+    const [path, hash] = a.getAttribute('href').split('#');
+    if (!(SITE.presets || []).includes(path) || (hash && path === location.pathname)) return;
+    e.preventDefault();
+    if (!(await openPage(path))) { location.href = a.href; return; }
+    history.pushState({ path }, '', path);
+    const target = hash && document.getElementById(hash);
+    (target || $('.tool-tabs')).scrollIntoView({ behavior: 'smooth' });
+  });
+  window.addEventListener('popstate', async (e) => {
+    const s = e.state || {};
+    if (s.path) { if (!(await openPage(s.path))) location.reload(); return; }
+    const id = s.tool || root.dataset.tool;
     setTool(id, false);
-    const m = META[id];
-    if (m) { document.title = m.title; const h1 = $('[data-hero-h1]'), sub = $('[data-hero-sub]'); if (h1) h1.textContent = m.h1; if (sub) sub.textContent = m.sub; }
+    if (META[id]) { setHead(META[id]); loadBody(location.pathname); }
   });
 
   async function copy(text) {
@@ -1054,13 +1240,18 @@
   }
   window.cpShare = share;
 
-  history.replaceState({ tool: state.tool }, '', location.href);
+  // Offline, the saved home page can stand in for any tool address: open the tool that was asked for.
+  const byPath = Object.keys(META).find((id) => META[id].path === location.pathname);
+  if (byPath && byPath !== state.tool) { state.tool = byPath; state.preset = {}; setHead(META[byPath]); }
+  const special = (SITE.presets || []).includes(location.pathname) || location.pathname === '/';
+  history.replaceState(special ? { path: location.pathname } : { tool: state.tool }, '', location.href);
   renderOptions();
   render();
-  $$('.tool-tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.tool === state.tool ? 'page' : 'false'));
+  markTool(state.tool);
+  onItemsChanged();
 
   // expose for testing
-  window.CPApp = { state, TOOLS, addFiles, run, setTool, readOpts };
+  window.CPApp = { state, TOOLS, addFiles, run, setTool, readOpts, undo, redo, getInfo };
 })();
 
 /* Site chrome: theme toggle, install prompt, share button, service worker. */
@@ -1075,6 +1266,22 @@
     document.documentElement.dataset.theme = next;
     localStorage.setItem('cp-theme', next);
   });
+  // Tool search: filters the directory and the menu as you type.
+  document.querySelectorAll('[data-tool-search]').forEach((inp) => {
+    const scope = document.querySelector(inp.dataset.toolSearch);
+    if (!scope) return;
+    const empty = scope.querySelector('[data-none]');
+    inp.addEventListener('input', () => {
+      const words = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      scope.querySelectorAll('[data-find]').forEach((n) => { const ok = words.every((w) => n.dataset.find.includes(w)); n.hidden = !ok; if (ok) shown++; });
+      scope.querySelectorAll('[data-find-group]').forEach((g) => { g.hidden = !g.querySelector('[data-find]:not([hidden])'); });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
+  document.addEventListener('click', (e) => { document.querySelectorAll('details.mega[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('details.mega[open]').forEach((d) => { d.open = false; d.querySelector('summary').focus(); }); });
+
   document.querySelectorAll('[data-share-site]').forEach((b) => b.addEventListener('click', () => window.cpShare && window.cpShare()));
 
   const ev = (name, params) => { if (window.gtag) window.gtag('event', name, params || {}); };
@@ -1134,6 +1341,6 @@
     deferred = null; inst.hidden = true;
   });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=4', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {}));
   }
 })();

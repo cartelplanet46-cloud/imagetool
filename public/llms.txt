@@ -6,16 +6,34 @@
 - [Compress](https://image.cartelplanet.in/compress/): Shrink to any KB size
 - [Resize](https://image.cartelplanet.in/resize/): Pixels, %, social sizes
 - [Convert](https://image.cartelplanet.in/convert/): JPG, PNG, WEBP, HEIC…
+- [SVG compressor](https://image.cartelplanet.in/svg-compressor/): Smaller SVG, same look
+- [Social media sizes](https://image.cartelplanet.in/social-media-image-sizes/): Every platform, one click
 - [Crop](https://image.cartelplanet.in/crop/): Free or fixed ratio
 - [Rotate & flip](https://image.cartelplanet.in/rotate/): Turn and straighten
 - [Filters](https://image.cartelplanet.in/edit/): Brightness, colour, effects
 - [Watermark](https://image.cartelplanet.in/watermark/): Text or logo
+- [Image splitter](https://image.cartelplanet.in/image-splitter/): Cut into rows and columns
+- [Add grid to photo](https://image.cartelplanet.in/add-grid-to-photo/): Drawing grid overlay
+- [Profile picture cropper](https://image.cartelplanet.in/profile-picture-cropper/): Circle, square or custom
+- [Combine](https://image.cartelplanet.in/combine-images/): Join side by side or grid
+- [Image size checker](https://image.cartelplanet.in/image-size-checker/): Pixels, KB and format
+- [Resolution checker](https://image.cartelplanet.in/image-resolution-checker/): Pixels vs HD, 4K and more
+- [Aspect ratio finder](https://image.cartelplanet.in/aspect-ratio-finder/): Find 16:9, 4:3, 1:1…
+- [Aspect ratio calculator](https://image.cartelplanet.in/aspect-ratio-calculator/): Work out a missing side
+- [DPI checker](https://image.cartelplanet.in/dpi-checker/): Read DPI and print size
+- [Metadata viewer](https://image.cartelplanet.in/image-metadata-viewer/): EXIF, camera, date, GPS
+- [Image quality analyzer](https://image.cartelplanet.in/image-quality-analyzer/): Good for web, social, print?
+- [Website image audit](https://image.cartelplanet.in/website-image-audit/): Find heavy images
+- [DPI converter](https://image.cartelplanet.in/dpi-converter/): Set 72, 300 or 600 DPI
+- [DPI calculator](https://image.cartelplanet.in/dpi-calculator/): From pixels and print size
+- [PPI calculator](https://image.cartelplanet.in/ppi-calculator/): Screen pixel density
+- [Pixels to inches](https://image.cartelplanet.in/pixels-to-inches/): Convert at any DPI
+- [Print size calculator](https://image.cartelplanet.in/print-size-calculator/): 4×6, A4, A3 and custom
 - [Remove EXIF](https://image.cartelplanet.in/remove-exif/): Strip location & data
 - [Image to PDF](https://image.cartelplanet.in/image-to-pdf/): Many images, one PDF
-- [Combine](https://image.cartelplanet.in/combine-images/): Join side by side or grid
-- [Favicon](https://image.cartelplanet.in/favicon-generator/): Every icon size + ICO
-- [Colour palette](https://image.cartelplanet.in/color-palette/): Pick and extract colours
 - [Base64](https://image.cartelplanet.in/image-to-base64/): Image to data URI
+- [Colour palette](https://image.cartelplanet.in/color-palette/): Pick and extract colours
+- [Favicon](https://image.cartelplanet.in/favicon-generator/): Every icon size + ICO
 
 ## Popular pages
 - [Compress to 20KB](https://image.cartelplanet.in/compress/image-to-20kb/)
