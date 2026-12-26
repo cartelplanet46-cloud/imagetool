@@ -4,14 +4,17 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlink
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SITE, TOOLS, PAGES, SECURITY_PAGE, ANSWERS, BUSINESS, SOURCES } from './site-data.mjs';
+import '../public/assets/js/calc.js';
+import '../public/assets/js/presets.js';
+import { SITE, CATS, TOOLS, PAGES, SECURITY_PAGE, ANSWERS, BUSINESS, SOURCES } from './site-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- icons: inline SVG sprite from lucide-static (ISC licence) ---------- */
-const ICONS = [...new Set([...TOOLS.map((t) => t.icon), 'upload', 'shield-check', 'plus', 'trash-2', 'zap', 'download', 'x', 'arrow-up', 'arrow-down',
+const { CPCalc, CPPresets } = globalThis;
+const ICONS = [...new Set([...TOOLS.map((t) => t.icon), ...CATS.map((c) => c.icon), 'undo-2', 'redo-2', 'history', 'refresh-cw', 'copy', 'info', 'globe', 'printer', 'ruler', 'calculator', 'folder-open', 'link', 'scan-search', 'search', 'chevron-down', 'menu', 'crop', 'shield-off', 'upload', 'shield-check', 'plus', 'trash-2', 'zap', 'download', 'x', 'arrow-up', 'arrow-down',
   'rotate-ccw', 'rotate-cw', 'flip-horizontal-2', 'flip-vertical-2', 'check', 'arrow-right', 'map-pin', 'moon', 'sun', 'share-2', 'wifi-off',
   'infinity', 'smartphone', 'lock', 'sparkles', 'layers', 'gauge', 'monitor-down', 'heart', 'mail', 'phone', 'message-circle', 'file-text', 'repeat', 'rocket', 'crown', 'badge-check', 'clock', 'trending-up', 'languages'])];
 const iconDir = join(ROOT, 'node_modules/lucide-static/icons');
@@ -39,16 +42,29 @@ const asset = (p) => {
   return hashed[p];
 };
 
+/* ---------- scripts, and the offline cache that matches them ---------- */
+const SCRIPTS = ['lib', 'meta', 'calc', 'svg', 'pixels', 'presets', 'tools', 'app'].map((n) => asset(`assets/js/${n}.js`));
+const scriptTags = SCRIPTS.map((u) => `<script src="${u}" defer></script>`).join('\n');
+const CORE = ['/', asset('assets/css/app.css'), ...SCRIPTS, '/assets/img/logo.webp', '/favicon.ico', '/site.webmanifest', '/icon-192.png'];
+const CACHE = 'cp-image-tools-' + createHash('sha1').update(CORE.join() + SITE.updated + readFileSync(join(ROOT, 'build/sw.js'))).digest('hex').slice(0, 8);
+writeFileSync(join(OUT, 'sw.js'), readFileSync(join(ROOT, 'build/sw.js'), 'utf8').replace('build/sw.js, not public/sw.js', 'build/sw.js, not this file').replace("'__CACHE__'", `'${CACHE}'`).replace('__CORE__', JSON.stringify(CORE)));
+
 /* ---------- shared fragments ---------- */
 const toolPage = Object.fromEntries(TOOLS.map((t) => [t.id, PAGES.find((p) => p.tool === t.id && !p.preset && !p.hub)]));
 const META = Object.fromEntries(TOOLS.map((t) => {
   const p = toolPage[t.id];
-  return [t.id, { path: p.path, title: p.title, h1: p.h1, sub: p.sub, cta: t.cta }];
+  return [t.id, { name: t.name, path: p.path, title: p.title, h1: p.h1, sub: p.sub, cta: t.cta }];
 }));
 
-const tabs = (active) => `<nav class="tool-tabs" aria-label="Image tools">${TOOLS.map((t) =>
-  (t.group ? `<span class="grp" aria-hidden="true">${esc(t.group)}</span>` : '') +
-  `<a href="${toolPage[t.id].path}" data-tool="${t.id}"${t.id === active ? ' aria-current="page"' : ''}>${ic(t.icon)}<span>${esc(t.name)}</span></a>`).join('')}</nav>`;
+const inCat = (id) => TOOLS.filter((t) => t.cat === id);
+const find = (t) => esc((t.name + ' ' + t.desc + ' ' + (t.find || '')).toLowerCase());
+const tabs = (active) => {
+  const open = TOOLS.find((t) => t.id === active).cat;
+  return `<nav class="tool-tabs" aria-label="Image tools">${CATS.map((c) => `
+    <button type="button" class="tt-cat" data-cat="${c.id}" aria-expanded="${c.id === open}" aria-controls="tt-${c.id}">${ic(c.icon)}<span>${esc(c.name)}</span>${ic('chevron-down', 'chev')}</button>
+    <div class="tt-list" id="tt-${c.id}" data-list="${c.id}"${c.id === open ? '' : ' hidden'}>${inCat(c.id).map((t) =>
+    `<a href="${toolPage[t.id].path}" data-tool="${t.id}"${t.id === active ? ' aria-current="page"' : ''}>${ic(t.icon)}<span>${esc(t.name)}</span></a>`).join('')}</div>`).join('')}</nav>`;
+};
 
 const POPULAR_GROUPS = [
   ['Exam, job & government forms', 'file-text', [
@@ -56,7 +72,7 @@ const POPULAR_GROUPS = [
     ['/compress/image-to-50kb/', 'Photo under 50KB'], ['/compress/image-to-100kb/', 'Image under 100KB'], ['/compress/image-to-200kb/', 'Image under 200KB'],
     ['/resize/signature/', 'Signature 140×60'], ['/resize/passport-photo/', 'Passport size photo'], ['/hi/compress-image-to-20kb/', 'फोटो 20KB करें (हिंदी)'], ['/hi/passport-size-photo/', 'पासपोर्ट फोटो (हिंदी)']]],
   ['Social media & YouTube', 'share-2', [
-    ['/resize/instagram/', 'Instagram post & story sizes'], ['/resize/youtube-thumbnail/', 'YouTube thumbnail HD & 4K'], ['/watermark/', 'Add your logo or handle'],
+    ['/resize/instagram/', 'Instagram post & story sizes'], ['/resize/youtube-thumbnail/', 'YouTube thumbnail HD & 4K'], ['/social-media-image-sizes/', 'Every social size at once'], ['/watermark/', 'Add your logo or handle'],
     ['/combine-images/', 'Before & after collage'], ['/remove-exif/', 'Remove location before posting']]],
   ['Convert & documents', 'repeat', [
     ['/convert/heic-to-jpg/', 'iPhone HEIC to JPG'], ['/convert/png-to-jpg/', 'PNG to JPG'], ['/convert/jpg-to-png/', 'JPG to PNG'],
@@ -64,13 +80,28 @@ const POPULAR_GROUPS = [
 ];
 const popularSection = () => `
 <section class="popular" aria-labelledby="pop-h">
-  <h2 id="pop-h">Popular tasks</h2>
+  <h2 id="pop-h">Related tools for common tasks</h2>
   <p class="muted">One click to the exact size or format you need. Your settings are filled in for you.</p>
   <div class="pop-grid">${POPULAR_GROUPS.map(([h, icn, links]) => `<div class="pop-col"><h3>${ic(icn)} ${esc(h)}</h3><ul>${links.map(([u, l]) => `<li><a href="${u}">${esc(l)} ${ic('arrow-right')}</a></li>`).join('')}</ul></div>`).join('')}</div>
 </section>`;
 
-const toolGrid = () => `<div class="tool-grid">${TOOLS.map((t) =>
-  `<a class="tool-card" href="${toolPage[t.id].path}" data-tool="${t.id}">${ic(t.icon)}<strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a>`).join('')}</div>`;
+const toolCard = (t) => `<a class="tool-card" href="${toolPage[t.id].path}" data-tool="${t.id}" data-find="${find(t)}">${ic(t.icon)}<strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a>`;
+const toolGrid = (list) => `<div class="tool-grid">${(list || TOOLS).map(toolCard).join('')}</div>`;
+const pick = (...ids) => ids.map((id) => TOOLS.find((t) => t.id === id));
+const popularTools = () => `
+<section class="dir-sec" aria-labelledby="popt-h"><h2 id="popt-h">Popular image tools</h2>${toolGrid(pick('compress', 'resize', 'convert', 'dpiconvert', 'imagesize', 'crop', 'pfp', 'pdf'))}</section>`;
+// Searchable list of every tool, one section per category.
+const directory = () => `
+<section class="directory" id="tools" aria-labelledby="dir-h">
+  <div class="dir-head"><h2 id="dir-h">All ${TOOLS.length} image tools</h2>
+  <label class="search">${ic('search')}<input type="search" data-tool-search="#tools" placeholder="Search tools, for example DPI or crop" aria-label="Search all image tools"></label></div>
+  ${CATS.map((c) => `<section class="dir-cat" id="${c.id}" data-find-group aria-labelledby="h-${c.id}"><h3 id="h-${c.id}">${ic(c.icon)} ${esc({ optimize: 'Image optimization', edit: 'Image editing', analyze: 'Image analysis', print: 'DPI and print calculators', privacy: 'Privacy and document tools' }[c.id])}</h3><p class="muted">${esc(c.desc)}</p>${toolGrid(inCat(c.id))}</section>`).join('\n  ')}
+  <p class="muted" data-none hidden>No tool matches that. Try a shorter word, or <a href="/contact/">ask us to add it</a>.</p>
+</section>`;
+const socialSection = () => `
+<section class="dir-sec band" aria-labelledby="soc-h"><h2 id="soc-h">Social media and profile tools</h2><p class="muted">Get the size right the first time, on every platform.</p>
+  ${toolGrid(pick('social', 'pfp', 'split', 'watermark'))}
+  <p class="quick">${[['/resize/instagram/', 'Instagram sizes'], ['/resize/youtube-thumbnail/', 'YouTube thumbnail'], ['/combine-images/', 'Before and after collage'], ['/remove-exif/', 'Remove location before posting']].map(([u, l]) => `<a href="${u}">${esc(l)}</a>`).join('')}</p></section>`;
 
 const popular = [
   ['/compress/image-to-20kb/', 'Compress to 20KB'], ['/compress/image-to-50kb/', 'Compress to 50KB'], ['/compress/image-to-100kb/', 'Compress to 100KB'],
@@ -84,8 +115,14 @@ const header = () => `
     <img src="/assets/img/logo.webp" width="132" height="80" alt="Cartel Planet">
     <span class="brand-tag">Image Tools</span>
   </a>
+  <details class="mega"><summary>${ic('menu')} <span>All tools</span></summary>
+    <div class="mega-panel" id="mega">
+      <label class="search">${ic('search')}<input type="search" data-tool-search="#mega" placeholder="Search tools" aria-label="Search tools"></label>
+      <div class="mega-grid">${CATS.map((c) => `<div data-find-group><p class="mega-h">${ic(c.icon)} ${esc(c.name)}</p>${inCat(c.id).map((t) => `<a href="${toolPage[t.id].path}" data-tool="${t.id}" data-find="${find(t)}">${esc(t.name)}</a>`).join('')}</div>`).join('')}</div>
+      <p class="muted" data-none hidden>No tool matches that.</p>
+    </div>
+  </details>
   <nav class="head-nav" aria-label="Main">
-    <a href="/#app">All tools</a>
     <a href="/business/">For business</a>
     <a href="/contact/">Contact</a>
   </nav>
@@ -106,7 +143,7 @@ const why = `
   <div class="why-grid">
     <div>${ic('lock')}<h3>Private by design</h3><p>Your photos are processed on your own device. They are never uploaded, so there is nothing to leak, sell or delete later.</p></div>
     <div>${ic('gauge')}<h3>Faster than upload sites</h3><p>No waiting for uploads and downloads. Even large batches finish in seconds because your own processor does the work.</p></div>
-    <div>${ic('layers')}<h3>13 tools, one workspace</h3><p>Resize, then watermark, then compress, without uploading again. Your images move with you between tools.</p></div>
+    <div>${ic('layers')}<h3>${TOOLS.length} tools, one workspace</h3><p>Resize, then watermark, then compress, without adding your images again. Undo any step, or go back to the original.</p></div>
     <div>${ic('infinity')}<h3>Free, really</h3><p>No account, no daily cap, no watermark on your images, no "pro" paywall halfway through.</p></div>
     <div>${ic('smartphone')}<h3>Works on any device</h3><p>Phone, tablet or computer. Install it to your home screen and it works offline too.</p></div>
     <div>${ic('sparkles')}<h3>Made for real tasks</h3><p>Exam-form KB limits, passport sizes, Instagram and YouTube sizes, product photos and favicons are built in.</p></div>
@@ -118,7 +155,7 @@ const steps = `
   <h2 id="steps-h">How it works</h2>
   <ol>
     <li><strong>Add your images</strong><span>Drag them in, tap to choose, or paste with Ctrl+V. Phone photos, screenshots and HEIC files all work.</span></li>
-    <li><strong>Pick a tool and settings</strong><span>Live previews show the result before you save. Switch tools any time and your images stay loaded.</span></li>
+    <li><strong>Pick a tool and settings</strong><span>Live previews show the result before you save. Switch tools any time and your images stay loaded, with undo at every step.</span></li>
     <li><strong>Download</strong><span>Save one file or everything as a ZIP. Your originals are never changed.</span></li>
   </ol>
 </section>`;
@@ -141,13 +178,13 @@ const cta = `
 
 const footer = () => `
 <footer class="site-foot">
+  <div class="foot-tools">${CATS.map((c) => `<nav aria-label="${esc(c.name)} tools"><h3>${esc(c.name)}</h3>${inCat(c.id).map((t) => `<a href="${toolPage[t.id].path}">${esc(t.name)}</a>`).join('')}</nav>`).join('')}</div>
   <div class="foot-grid">
     <div>
       <img src="/assets/img/logo.webp" width="120" height="73" alt="Cartel Planet" loading="lazy">
       <p>Free image tools that run in your browser. <strong>Powered by Cartel Planet Technologies</strong>, a website, SEO and performance marketing agency in Haryana, India, since 2016.</p>
       <p class="foot-privacy">${ic('shield-check')} Images are processed on your device and never uploaded. <a href="/security/">How it works</a></p>
     </div>
-    <nav aria-label="Tools"><h3>Tools</h3>${TOOLS.map((t) => `<a href="${toolPage[t.id].path}">${esc(t.name)}</a>`).join('')}</nav>
     <nav aria-label="Popular"><h3>Popular</h3>${popular.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
     <nav aria-label="Company"><h3>Company</h3><a href="/business/">For business &amp; Pro</a><a href="/about/">About us</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/security/">How your privacy is protected</a><a href="${SITE.agencyUrl}" target="_blank" rel="noopener">cartelplanet.in</a>
       <h3 class="mt">Follow</h3><span class="socials">${SITE.social.filter(Boolean).map((u) => `<a href="${u}" target="_blank" rel="noopener">${/linkedin/.test(u) ? 'LinkedIn' : /instagram/.test(u) ? 'Instagram' : /facebook/.test(u) ? 'Facebook' : 'X'}</a>`).join(' · ')}</span></nav>
@@ -204,7 +241,7 @@ ${alternates(p)}
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fb6200">
 <script>(function(){var t=localStorage.getItem('cp-theme');if(t)document.documentElement.dataset.theme=t;
-if('caches' in window&&'serviceWorker' in navigator){caches.keys().then(function(k){var o=k.filter(function(x){return x.indexOf('cp-image-tools')===0&&x!=='cp-image-tools-v4'});if(o.length){Promise.all(o.map(function(x){return caches.delete(x)})).then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){r.forEach(function(x){x.update().catch(function(){})})})}}).catch(function(){})}})();</script>
+if('caches' in window&&'serviceWorker' in navigator){caches.keys().then(function(k){var o=k.filter(function(x){return x.indexOf('cp-image-tools')===0&&x!=='${CACHE}'});if(o.length){Promise.all(o.map(function(x){return caches.delete(x)})).then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){r.forEach(function(x){x.update().catch(function(){})})})}}).catch(function(){})}})();</script>
 <link rel="stylesheet" href="${asset('assets/css/app.css')}">
 ${analytics}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -219,7 +256,7 @@ function jsonLd(p, toolName) {
       browserRequirements: 'Requires JavaScript and a modern browser', description: p.desc, inLanguage: p.lang === 'hi' ? 'hi-IN' : 'en-IN', isAccessibleForFree: true,
       image: ogFor(p), provider: { '@id': 'https://cartelplanet.in/#org' },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-      featureList: TOOLS.map((t) => t.name + ': ' + t.desc), publisher: { '@id': 'https://cartelplanet.in/#org' },
+      featureList: toolName ? (p.points && p.points.length ? p.points : [TOOLS.find((t) => t.id === p.tool).desc]) : TOOLS.map((t) => t.name + ': ' + t.desc), publisher: { '@id': 'https://cartelplanet.in/#org' },
     },
     {
       '@type': 'Organization', '@id': 'https://cartelplanet.in/#org', name: 'Cartel Planet Technologies', url: SITE.agencyUrl,
@@ -242,12 +279,14 @@ function jsonLd(p, toolName) {
   if (tool && tool.how) graph.push({
     '@type': 'HowTo', name: p.h1, description: answerFor(p), totalTime: 'PT1M', tool: [{ '@type': 'HowToTool', name: 'Cartel Planet Image Tools (web browser)' }],
     step: [
-      { '@type': 'HowToStep', position: 1, name: 'Open the tool', text: 'Open ' + SITE.origin + p.path + ' in any browser on your phone or computer.', url: SITE.origin + p.path + '#app' },
-      { '@type': 'HowToStep', position: 2, name: 'Add images and choose settings', text: tool.how, url: SITE.origin + p.path + '#app' },
-      { '@type': 'HowToStep', position: 3, name: 'Download', text: 'Download the result, or all results as a ZIP. Nothing is uploaded.', url: SITE.origin + p.path + '#app' },
+      ...(p.steps ? p.steps.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t, url: SITE.origin + p.path + '#app' })) : [
+        { '@type': 'HowToStep', position: 1, name: 'Open the tool', text: 'Open ' + SITE.origin + p.path + ' in any browser on your phone or computer.', url: SITE.origin + p.path + '#app' },
+        { '@type': 'HowToStep', position: 2, name: 'Add images and choose settings', text: tool.how, url: SITE.origin + p.path + '#app' },
+        { '@type': 'HowToStep', position: 3, name: 'Download', text: 'Download the result, or all results as a ZIP. Nothing is uploaded.', url: SITE.origin + p.path + '#app' },
+      ]),
     ],
   });
-  if (p.faq) graph.push({ '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  // No FAQPage markup: Google stopped showing FAQ results for all sites in May 2026. The questions stay on the page for readers.
   if (p.path !== '/') {
     const crumbs = [{ name: 'Image Tools', item: SITE.origin + '/' }];
     const parent = p.path.split('/').filter(Boolean);
@@ -262,22 +301,34 @@ const updatedHumanShort = () => new Date(SITE.updated + 'T00:00:00Z').toLocaleDa
 const byline = (p) => `<p class="byline">${ic('badge-check')} ${p.lang === 'hi' ? 'Cartel Planet टीम द्वारा लिखा और टेस्ट किया गया' : 'Written and tested by the <a href="/about/">Cartel Planet team</a>'} · ${p.lang === 'hi' ? 'अपडेट' : 'Last reviewed'} <time datetime="${SITE.updated}">${updatedHumanShort()}</time></p>`;
 const sourcesBlock = (p) => SOURCES[p.path] ? `<div class="sources"><h2>${p.lang === 'hi' ? 'स्रोत' : 'Sources'}</h2><ul>${SOURCES[p.path].map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ul><p class="muted">${p.lang === 'hi' ? 'नियम बदल सकते हैं। जमा करने से पहले हमेशा आधिकारिक साइट पर जांच करें।' : 'Rules change. Always check the official requirement before you submit.'}</p></div>` : '';
 const crumbsNav = (p) => {
-  if (p.path === '/') return '';
+  if (p.path === '/') return '<div data-crumbs></div>';
   const parts = p.path.split('/').filter(Boolean);
   const parent = parts.length > 1 ? PAGES.find((x) => x.path === '/' + parts[0] + '/') : null;
-  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Image Tools</a>${parent ? ` / <a href="${parent.path}">${esc(parent.h1)}</a>` : ''} / <span aria-current="page">${esc(p.h1)}</span></nav>`;
+  return `<nav class="crumbs" aria-label="Breadcrumb" data-crumbs><a href="/">Image Tools</a>${parent ? ` / <a href="${parent.path}">${esc(parent.h1)}</a>` : ''} / <span aria-current="page">${esc(p.h1)}</span></nav>`;
 };
 function answerFor(p) {
   const tool = TOOLS.find((t) => t.id === p.tool);
   return p.answer || ANSWERS[p.path] || (tool ? tool.how + ' Your images are processed on your own device and are never uploaded.' : p.desc);
 }
+// Reference tables, built from the same data the tools use so they can never disagree.
+const table = (caption, headRow, rows) => `<div class="tbl-wrap"><table class="tbl"><caption>${esc(caption)}</caption><thead><tr>${headRow.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const pxAt = (w, h, d) => { const q = CPCalc.pixelsFor(w, h, d); return `${q.w} × ${q.h}`; };
+const TABLES = {
+  social: () => `<h2>Social media image sizes in 2026</h2>` + table('Width × height in pixels', ['Platform', 'Image', 'Size', 'Ratio'], CPPresets.SOCIAL.flatMap(([g, l]) => l.map(([, n, w, h]) => { const r = CPCalc.ratio(w, h); return [g, n, `${w} × ${h}`, r.nearest ? r.nearest.name : r.decimal.toFixed(2) + ':1']; }))),
+  print: () => `<h2>Pixels needed for common print sizes</h2>` + table('Rounded up to whole pixels', ['Print size', '150 DPI', '300 DPI', '600 DPI'], CPCalc.PAPER.map(([, n, w, h]) => [n, pxAt(w, h, 150), pxAt(w, h, 300), pxAt(w, h, 600)])),
+  ratios: () => `<h2>Common aspect ratios</h2>` + table('Where each shape is used', ['Ratio', 'Decimal', 'Used for'], CPCalc.COMMON_RATIOS.map(([n, v, u]) => [n, v.toFixed(3), u])),
+  dpi: () => `<h2>Which DPI should I choose?</h2>` + table('Typical uses', ['DPI', 'Typical use'], [['72', 'Older screen and design files. Browsers ignore this value.'], ['96', 'Windows and web standard, where one inch is 96 pixels'], ['150', 'Posters and prints seen from a little distance'], ['300', 'Photo prints, brochures, books, and most journals and forms'], ['600', 'Line art, small text and scanned documents'], ['1200', 'Fine line art, when a publisher asks for it']]),
+};
 function contentSec(p, related) {
   const hi = p.lang === 'hi';
   return `  <section class="content">
     ${byline(p)}
     <div class="answer" id="quick-answer"><strong>${hi ? 'छोटा जवाब' : 'Quick answer'}</strong><p>${esc(answerFor(p))}</p></div>
     ${p.alt ? `<p class="lang-switch">${ic('languages')} <a href="${p.alt}" hreflang="${hi ? 'en' : 'hi'}">${hi ? 'Read this page in English' : 'यह पेज हिंदी में पढ़ें'}</a></p>` : ''}
+    ${p.steps ? `<h2>How to use the ${esc(p.h1.replace(/^Add a grid to a photo$/, 'photo grid tool').replace(/^([A-Z])(?=[a-z])/, (c) => c.toLowerCase()))}</h2><ol class="how">${p.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
     ${p.intro.map(([h, t]) => `<article><h2>${esc(h)}</h2><p>${esc(t)}</p></article>`).join('\n    ')}
+    ${p.points && p.points.length ? `<h2>What you get</h2><ul class="points">${p.points.map((t) => `<li>${ic('check')} <span>${esc(t)}</span></li>`).join('')}</ul>` : ''}
+    ${p.table ? TABLES[p.table]() : ''}
     ${sourcesBlock(p)}
     ${related.length ? `<p class="related">Related: ${related.map((r) => `<a href="${r.path}">${esc(r.h1)}</a>`).join(' · ')}</p>` : ''}
   </section>
@@ -286,7 +337,13 @@ function contentSec(p, related) {
 function page(p) {
   const tool = TOOLS.find((t) => t.id === p.tool);
   const hi = p.lang === 'hi';
+  const cat = tool.cat;
   const related = PAGES.filter((x) => x.tool === p.tool && x.path !== p.path && (x.lang || 'en') === (p.lang || 'en')).slice(0, 6);
+  const siblings = [...inCat(cat).filter((t) => t.id !== p.tool), ...pick('compress', 'resize', 'crop', 'imagesize').filter((t) => t.cat !== cat)].slice(0, 9);
+  const faqSec = `<section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">${hi ? 'अक्सर पूछे जाने वाले सवाल' : 'Frequently asked questions'}</h2>
+    ${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n    ')}
+  </section>`;
   return `${head(p, jsonLd(p, p.hub ? null : tool.name))}
 <body>
 ${sprite}
@@ -306,18 +363,16 @@ ${header()}
     </div>
   </section>
   <p class="powered">${ic('badge-check')} ${hi ? 'Cartel Planet द्वारा' : 'Powered by'} <a href="${SITE.agencyUrl}?utm_source=imagetools&utm_medium=referral&utm_campaign=powered_by" target="_blank" rel="noopener">Cartel Planet Technologies</a> · ${hi ? 'वेबसाइट, SEO और मार्केटिंग' : 'websites, SEO and growth marketing'} · <a href="/business/">${hi ? 'बिज़नेस के लिए' : 'For business'} ${ic('arrow-right')}</a></p>
-  ${p.hub ? popularSection() + steps + why + contentSec(p, []) : contentSec(p, related) + `<section class="all-tools" aria-labelledby="all-h"><h2 id="all-h">More free image tools</h2>${toolGrid()}</section>` + steps}
+  <div data-page-body>
+  ${p.hub ? popularTools() + directory() + socialSection() + steps + why + contentSec(p, []) + faqSec + popularSection()
+    : contentSec(p, related) + `<section class="all-tools" aria-labelledby="all-h"><h2 id="all-h">Related image tools</h2>${toolGrid(siblings)}<p class="see-all"><a class="btn ghost" href="/#tools">See all ${TOOLS.length} tools ${ic('arrow-right')}</a></p></section>` + (p.steps ? '' : steps) + faqSec}
+  </div>
   ${cta}
-  <section class="faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">${hi ? 'अक्सर पूछे जाने वाले सवाल' : 'Frequently asked questions'}</h2>
-    ${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n    ')}
-  </section>
 </main>
 ${footer()}
 <script type="application/json" id="cp-tools">${JSON.stringify(META)}</script>
-<script type="application/json" id="cp-site">${JSON.stringify({ whatsapp: SITE.whatsapp })}</script>
-<script src="${asset('assets/js/lib.js')}" defer></script>
-<script src="${asset('assets/js/app.js')}" defer></script>
+<script type="application/json" id="cp-site">${JSON.stringify({ whatsapp: SITE.whatsapp, worker: asset('assets/js/pixels.js'), presets: PAGES.filter((x) => x.preset || (x.tool && x.path !== toolPage[x.tool].path)).map((x) => x.path) })}</script>
+${scriptTags}
 </body>
 </html>
 `;
@@ -335,7 +390,7 @@ ${header()}
   <h2>Nothing is uploaded</h2>
   <p>When you add a photo, your browser reads it from your device into memory. Compressing, resizing, converting and every other tool use your own device's processor. The image data is never sent over the internet. You can check this yourself: load the page, switch off Wi-Fi or mobile data, and the tools keep working.</p>
   <h2>Nothing is stored</h2>
-  <p>Your images exist only in the browser tab while you work. Close or refresh the tab and they are gone. We have no server that could keep a copy.</p>
+  <p>Your images exist only in the browser tab while you work. Close or refresh the tab and they are gone. We have no server that could keep a copy. The one tool that contacts other sites is the link checker in the <a href="/website-image-audit/">Website image audit</a>, which loads the pictures you list directly from their own website, only when you press the button.</p>
   <h2>What we do collect</h2>
   <p>The website may use privacy-friendly analytics to count page visits and which tools are used, so we know what to improve. Analytics never receive your images, file names or image contents.</p>
   <h2>Hidden data in your photos</h2>
@@ -345,8 +400,7 @@ ${header()}
   <p><a class="btn primary" href="/">${ic('arrow-right')} Back to the image tools</a></p>
 </main>
 ${footer()}
-<script src="${asset('assets/js/lib.js')}" defer></script>
-<script src="${asset('assets/js/app.js')}" defer></script>
+${scriptTags}
 </body>
 </html>
 `;
@@ -363,8 +417,7 @@ ${header()}
 ${body}
 </main>
 ${footer()}
-<script src="${asset('assets/js/lib.js')}" defer></script>
-<script src="${asset('assets/js/app.js')}" defer></script>
+${scriptTags}
 </body>
 </html>
 `;
@@ -401,8 +454,8 @@ const aboutBody = () => `
   <p>Every tool runs inside your browser. Your images are processed on your own device and are never uploaded. <a href="/security/">Read the privacy details</a>.</p>
   <h2>How we test</h2>
   <ul>
-    <li>Each release runs an automated test suite of ${'47'} checks across all ${TOOLS.length} tools, using real JPG, PNG, WEBP, HEIC and TIFF files, including exact-KB targets such as 20KB and 50KB.</li>
-    <li>Every page is checked on 12 screen sizes, from 320 pixel phones to 1920 pixel desktops.</li>
+    <li>Each release runs an automated test suite of ${SITE.checks} checks across all ${TOOLS.length} tools, using real JPG, PNG, WEBP, HEIC and TIFF files, including exact-KB targets such as 20KB and 50KB.</li>
+    <li>Every page is checked at 12 screen widths, from 320 pixel phones to 1920 pixel desktops.</li>
     <li>We re-test the tools on the live site in Chrome after each update.</li>
   </ul>
   <h2>Where our guidance comes from</h2>
@@ -436,6 +489,7 @@ const privacyBody = `
   <p>This policy explains how Cartel Planet Technologies ("we", "us") handles information when you use the image tools at ${SITE.origin} (the "Service"). We wrote it in plain language. If anything is unclear, email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
   <h2>1. Your images are never uploaded</h2>
   <p>All image processing (compressing, resizing, converting, editing, removing metadata, creating PDFs and every other tool) happens inside your web browser on your own device. Your images, their file names and their contents are not sent to our servers or to any third party, and we cannot see them. When you close or refresh the page, they are gone from memory.</p>
+  <p>One feature connects to other websites, and only when you ask it to: if you paste links or HTML into "Check images from a web page or links" in the Website image audit, your browser loads those images directly from the websites that host them, as it does when you visit a page. We do not receive the links or the images.</p>
   <h2>2. Information we collect</h2>
   <p><strong>Usage analytics.</strong> We may use Google Analytics to understand how the Service is used, for example which pages are visited, which tools are opened, how many images were processed and how long it took, and general device, browser and approximate location (city level) information. Analytics never receive your images or file names. Google may use cookies for this; see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>.</p>
   <p><strong>Server logs.</strong> Like every website, our hosting provider automatically records technical request data such as IP address, browser type, pages requested and time, to keep the site secure and working. These logs do not contain your images.</p>
@@ -534,8 +588,7 @@ ${header()}
   </section>
 </main>
 ${footer()}
-<script src="${asset('assets/js/lib.js')}" defer></script>
-<script src="${asset('assets/js/app.js')}" defer></script>
+${scriptTags}
 </body>
 </html>
 `;
@@ -556,7 +609,7 @@ write(TERMS.path, prosePage(TERMS, termsBody));
 write(BUSINESS.path, businessPage());
 write(ABOUT.path, prosePage(ABOUT, aboutBody()));
 writeFileSync(join(OUT, '404.html'), prosePage({ path: '/404', title: 'Page not found — Cartel Planet Image Tools', desc: 'This page does not exist.', h1: 'Page not found' },
-  `<p class="lead">This page doesn't exist or has moved. All the image tools are on the home page.</p>${toolGrid()}<p><a class="btn primary" href="/">${ic('arrow-right')} Go to all image tools</a></p>`).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">'));
+  `<p class="lead">This page doesn't exist or has moved. All the image tools are on the home page.</p>${toolGrid()}<p><a class="btn primary" href="/">${ic('arrow-right')} Go to all image tools</a></p>`).replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', '<meta name="robots" content="noindex">'));
 // Old links without a trailing slash (/contact, /privacy-policy) are redirected by the host to the folder.
 
 /* ---------- sitemap, robots, llms.txt ---------- */

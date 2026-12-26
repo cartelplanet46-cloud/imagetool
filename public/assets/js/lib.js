@@ -162,11 +162,23 @@
     return -1;
   }
 
+  const MAX_BYTES = 300 * 1048576, MAX_PIXELS = 268e6; // beyond this browsers run out of memory or return a blank canvas
   async function decode(file) {
     const e = ext(file.name);
+    if (!file.size) throw new Error('This file is empty.');
+    if (file.size > MAX_BYTES) throw new Error('This file is over 300 MB, which is too large for a browser.');
+    return decodeAny(file, e);
+  }
+  async function checkPixels(file) {
+    const h = window.CPMeta.inspect(await file.slice(0, 1048576).arrayBuffer());
+    if (h.width * h.height > MAX_PIXELS && !h.vector) throw new Error('This image is ' + Math.round(h.width * h.height / 1e6) + ' megapixels, which is more than browsers can open.');
+  }
+  async function decodeAny(file, e) {
     if (HEIC_EXT.includes(e) || /heic|heif/.test(file.type)) return decodeHeic(file);
     if (TIFF_EXT.includes(e) || file.type === 'image/tiff') return decodeTiff(file);
     if (RAW_EXT.includes(e)) return decodeRaw(file);
+    await checkPixels(file);
+    if (e === 'svg' && file.type !== 'image/svg+xml') file = new Blob([file], { type: 'image/svg+xml' });
     return blobToCanvas(file);
   }
 
@@ -189,13 +201,16 @@
     return out;
   }
 
+  // Start of a crop of length `part` centred on `f` (0..1), kept inside the image.
+  const place = (f, total, part) => Math.max(0, Math.min(total - part, (f == null ? 0.5 : f) * total - part / 2));
+
   // fit: 'cover' crops to fill, 'contain' pads with bg, 'stretch' distorts.
-  function fitInto(src, w, h, fit, bg) {
+  function fitInto(src, w, h, fit, bg, focus) {
     if (fit === 'stretch') return resize(src, w, h);
     const sr = src.width / src.height, tr = w / h;
     if (fit === 'cover') {
       let cw = src.width, ch = src.height, cx = 0, cy = 0;
-      if (sr > tr) { cw = src.height * tr; cx = (src.width - cw) / 2; } else { ch = src.width / tr; cy = (src.height - ch) / 2; }
+      if (sr > tr) { cw = src.height * tr; cx = place(focus && focus.x, src.width, cw); } else { ch = src.width / tr; cy = place(focus && focus.y, src.height, ch); }
       return resize(crop(src, cx, cy, cw, ch), w, h);
     }
     const s = Math.min(w / src.width, h / src.height);
@@ -254,54 +269,42 @@
     invert: { invert: 100 },
   };
 
-  function adjust(src, o) {
-    const out = makeCanvas(src.width, src.height);
-    const ctx = out.getContext('2d');
-    ctx.drawImage(src, 0, 0);
-    const br = (o.brightness || 0) / 100, ct = (o.contrast || 0) / 100, sat = (o.saturation || 0) / 100;
-    const sep = (o.sepia || 0) / 100, inv = (o.invert || 0) / 100, temp = (o.temperature || 0) / 100;
-    const hue = ((o.hue || 0) * Math.PI) / 180;
-    const vig = (o.vignette || 0) / 100;
-    const needPixels = br || ct || sat || sep || inv || temp || hue || vig;
-    if (needPixels) {
-      const id = ctx.getImageData(0, 0, out.width, out.height);
-      const d = id.data;
-      const cf = ct >= 0 ? 1 + ct * 2 : 1 + ct; // contrast factor
-      const cosH = Math.cos(hue), sinH = Math.sin(hue);
-      const W = out.width, H = out.height, cxv = W / 2, cyv = H / 2, maxR = Math.sqrt(cxv * cxv + cyv * cyv);
-      for (let i = 0, px = 0; i < d.length; i += 4, px++) {
-        let r = d[i], g = d[i + 1], b = d[i + 2];
-        if (br) { r += 255 * br; g += 255 * br; b += 255 * br; }
-        if (ct) { r = (r - 128) * cf + 128; g = (g - 128) * cf + 128; b = (b - 128) * cf + 128; }
-        if (temp) { r += 40 * temp; b -= 40 * temp; }
-        if (hue) {
-          const y = 0.299 * r + 0.587 * g + 0.114 * b;
-          const iq = 0.596 * r - 0.274 * g - 0.322 * b, q = 0.211 * r - 0.523 * g + 0.312 * b;
-          const i2 = iq * cosH - q * sinH, q2 = iq * sinH + q * cosH;
-          r = y + 0.956 * i2 + 0.621 * q2; g = y - 0.272 * i2 - 0.647 * q2; b = y - 1.106 * i2 + 1.703 * q2;
-        }
-        if (sat) {
-          const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-          r = l + (r - l) * (1 + sat); g = l + (g - l) * (1 + sat); b = l + (b - l) * (1 + sat);
-        }
-        if (sep) {
-          const sr = 0.393 * r + 0.769 * g + 0.189 * b, sg = 0.349 * r + 0.686 * g + 0.168 * b, sb = 0.272 * r + 0.534 * g + 0.131 * b;
-          r += (sr - r) * sep; g += (sg - g) * sep; b += (sb - b) * sep;
-        }
-        if (inv) { r += (255 - 2 * r) * inv; g += (255 - 2 * g) * inv; b += (255 - 2 * b) * inv; }
-        if (vig) {
-          const x = px % W, y = (px / W) | 0;
-          const dist = Math.sqrt((x - cxv) * (x - cxv) + (y - cyv) * (y - cyv)) / maxR;
-          const f = 1 - vig * Math.pow(dist, 2.2);
-          r *= f; g *= f; b *= f;
-        }
-        d[i] = r; d[i + 1] = g; d[i + 2] = b; // Uint8ClampedArray clamps for us
-      }
-      ctx.putImageData(id, 0, 0);
+  // Pixel work runs in a background worker for larger images, and on the page if workers are blocked.
+  let worker = null, jobId = 0;
+  const jobs = new Map();
+  function getWorker() {
+    if (worker === null) {
+      try {
+        worker = new Worker(window.CP_WORKER || '/assets/js/pixels.js');
+        worker.onmessage = (e) => { const j = jobs.get(e.data.id); if (!j) return; jobs.delete(e.data.id); if (e.data.error) j.reject(new Error(e.data.error)); else j.resolve(e.data.value); };
+        worker.onerror = () => { worker = false; jobs.forEach((j) => j.reject(new Error('worker'))); jobs.clear(); };
+      } catch (e) { worker = false; }
     }
-    let res = out;
+    return worker;
+  }
+  function pixelJob(op, data, w, h, o) {
+    return new Promise((resolve, reject) => { const id = ++jobId; jobs.set(id, { resolve, reject }); getWorker().postMessage({ id, op, data, w, h, o }); });
+  }
+  async function pixels(canvas, op, o) {
+    const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+    const id = ctx.getImageData(0, 0, w, h);
+    let out;
+    try { if (w * h < 400000 || !getWorker()) throw new Error('inline'); out = await pixelJob(op, id.data, w, h, o); }
+    catch (e) {
+      const P = window.CPPixels;
+      if (op === 'metrics') return P.metrics(id.data, w, h);
+      if (op === 'adjust') { P.adjust(id.data, w, h, o); out = id.data; } else out = P.sharpen(id.data, w, h, o);
+    }
+    if (op === 'metrics') return out;
+    ctx.putImageData(new ImageData(out, w, h), 0, 0);
+    return canvas;
+  }
+
+  async function adjust(src, o) {
+    let res = crop(src, 0, 0, src.width, src.height);
+    if (['brightness', 'contrast', 'saturation', 'temperature', 'hue', 'vignette', 'sepia', 'invert'].some((k) => o[k])) await pixels(res, 'adjust', o);
     if (o.blur) res = blur(res, o.blur);
-    if (o.sharpen) res = sharpen(res, o.sharpen / 100);
+    if (o.sharpen) await pixels(res, 'sharpen', o.sharpen / 100);
     return res;
   }
 
@@ -316,28 +319,6 @@
       return out;
     }
     ctx.drawImage(src, 0, 0);
-    return out;
-  }
-
-  function sharpen(src, amount) {
-    const w = src.width, h = src.height;
-    const ctx = src.getContext('2d');
-    const s = ctx.getImageData(0, 0, w, h), sd = s.data;
-    const out = makeCanvas(w, h), octx = out.getContext('2d');
-    const o = octx.createImageData(w, h), od = o.data;
-    const a = amount, c = 1 + 4 * a;
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const i = (y * w + x) * 4;
-        const up = y > 0 ? i - w * 4 : i, dn = y < h - 1 ? i + w * 4 : i;
-        const lf = x > 0 ? i - 4 : i, rt = x < w - 1 ? i + 4 : i;
-        for (let k = 0; k < 3; k++) {
-          od[i + k] = c * sd[i + k] - a * (sd[up + k] + sd[dn + k] + sd[lf + k] + sd[rt + k]);
-        }
-        od[i + 3] = sd[i + 3];
-      }
-    }
-    octx.putImageData(o, 0, 0);
     return out;
   }
 
@@ -382,7 +363,6 @@
     v.setUint16(0, 0x424D); v.setUint32(2, size, true); v.setUint32(10, 54, true);
     v.setUint32(14, 40, true); v.setInt32(18, w, true); v.setInt32(22, h, true);
     v.setUint16(26, 1, true); v.setUint16(28, 24, true); v.setUint32(34, rowSize * h, true);
-    v.setInt32(38, 11811, true); v.setInt32(42, 11811, true); // 300 DPI
     for (let y = 0; y < h; y++) {
       let o = 54 + (h - 1 - y) * rowSize;
       for (let x = 0; x < w; x++) {
@@ -634,79 +614,12 @@
   }
 
   /* ---------- metadata: read EXIF, strip losslessly ---------- */
-  const EXIF_TAGS = {
-    0x010F: 'Camera make', 0x0110: 'Camera model', 0x0112: 'Orientation', 0x0131: 'Software',
-    0x0132: 'Modified', 0x013B: 'Artist', 0x8298: 'Copyright', 0x9003: 'Date taken',
-    0x829A: 'Exposure time', 0x829D: 'F-number', 0x8827: 'ISO', 0x920A: 'Focal length (mm)',
-    0xA434: 'Lens', 0xA002: 'Pixel width', 0xA003: 'Pixel height', 0xA431: 'Camera serial no.',
-  };
+  // Short summary used by the Remove EXIF tool. The full reader lives in meta.js.
   function readExif(buf) {
-    const b = new Uint8Array(buf), v = new DataView(buf);
-    const out = { fields: {}, gps: null, orientation: 1, hasMeta: false };
-    if (b[0] === 0x89 && b[1] === 0x50) { // PNG
-      let p = 8;
-      while (p < b.length - 8) {
-        const l = v.getUint32(p), t = String.fromCharCode(b[p + 4], b[p + 5], b[p + 6], b[p + 7]);
-        if (['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME'].includes(t)) out.hasMeta = true;
-        if (t === 'tEXt') {
-          const s = new TextDecoder('latin1').decode(b.subarray(p + 8, p + 8 + l)).split('\0');
-          if (s[0] && s[1]) out.fields[s[0]] = s[1].slice(0, 120);
-        }
-        p += 12 + l;
-      }
-      return out;
-    }
-    if (!(b[0] === 0xFF && b[1] === 0xD8)) return out;
-    let p = 2;
-    while (p < b.length - 4 && b[p] === 0xFF) {
-      const m = b[p + 1], l = v.getUint16(p + 2);
-      if (m === 0xDA) break;
-      if (m === 0xE1 || m === 0xED || m === 0xFE || (m >= 0xE3 && m <= 0xEF)) out.hasMeta = true;
-      if (m === 0xE1 && v.getUint32(p + 4) === 0x45786966) parseTiff(v, p + 10, out);
-      p += 2 + l;
-    }
-    return out;
-  }
-  function parseTiff(v, t, out) {
-    const le = v.getUint16(t) === 0x4949;
-    const u16 = (o) => v.getUint16(t + o, le), u32 = (o) => v.getUint32(t + o, le);
-    const sizes = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8];
-    const val = (e) => {
-      const type = u16(e + 2), cnt = u32(e + 4), sz = sizes[type] * cnt;
-      const off = sz > 4 ? u32(e + 8) : e + 8;
-      if (type === 2) { let s = ''; for (let i = 0; i < cnt - 1; i++) s += String.fromCharCode(v.getUint8(t + off + i)); return s.trim(); }
-      if (type === 3) return u16(off);
-      if (type === 4) return u32(off);
-      if (type === 5 || type === 10) {
-        const r = []; for (let i = 0; i < cnt; i++) { const n = u32(off + i * 8), d = u32(off + i * 8 + 4); r.push(d ? n / d : 0); }
-        return cnt === 1 ? r[0] : r;
-      }
-      return null;
-    };
-    const ifd = (o, cb) => { const n = u16(o); for (let i = 0; i < n; i++) cb(o + 2 + i * 12, u16(o + 2 + i * 12)); };
-    try {
-      let exifPtr = 0, gpsPtr = 0;
-      ifd(u32(4), (e, tag) => {
-        if (tag === 0x8769) exifPtr = u32(e + 8);
-        else if (tag === 0x8825) gpsPtr = u32(e + 8);
-        else if (EXIF_TAGS[tag]) out.fields[EXIF_TAGS[tag]] = val(e);
-        if (tag === 0x0112) out.orientation = val(e);
-      });
-      if (exifPtr) ifd(exifPtr, (e, tag) => { if (EXIF_TAGS[tag]) out.fields[EXIF_TAGS[tag]] = val(e); });
-      if (gpsPtr) {
-        const g = {};
-        ifd(gpsPtr, (e, tag) => { g[tag] = val(e); });
-        if (Array.isArray(g[2]) && Array.isArray(g[4])) {
-          const dms = (a) => a[0] + a[1] / 60 + a[2] / 3600;
-          let lat = dms(g[2]), lon = dms(g[4]);
-          if (g[1] === 'S') lat = -lat; if (g[3] === 'W') lon = -lon;
-          if (lat || lon) out.gps = { lat: +lat.toFixed(6), lon: +lon.toFixed(6) };
-        }
-      }
-      ['F-number', 'Focal length (mm)'].forEach((k) => { if (typeof out.fields[k] === 'number') out.fields[k] = +out.fields[k].toFixed(1); });
-      const et = out.fields['Exposure time'];
-      if (typeof et === 'number' && et > 0 && et < 1) out.fields['Exposure time'] = '1/' + Math.round(1 / et) + ' s';
-    } catch (e) { /* malformed EXIF: show what we have */ }
+    const m = window.CPMeta.inspect(buf);
+    const fields = Object.assign({}, m.text, m.fields, m.iptc, m.xmp);
+    ['X resolution', 'Y resolution', 'Resolution unit'].forEach((k) => delete fields[k]);
+    return { fields, gps: m.gps, orientation: m.orientation, hasMeta: m.hasMeta };
   }
 
   // Returns a Blob without metadata, or null if lossless stripping is not possible.
@@ -720,7 +633,8 @@
         if (m === 0xDA) { keep.push(b.subarray(p)); break; }
         const l = v.getUint16(p + 2);
         const isIcc = m === 0xE2 && String.fromCharCode(...b.subarray(p + 4, p + 15)) === 'ICC_PROFILE';
-        const drop = m === 0xE1 || m === 0xED || m === 0xFE || (m >= 0xE2 && m <= 0xEF && !isIcc);
+        const isAdobe = m === 0xEE; // tells decoders how colours are stored, so removing it can change them
+        const drop = m === 0xE1 || m === 0xED || m === 0xFE || (m >= 0xE2 && m <= 0xEF && !isIcc && !isAdobe);
         if (!drop) keep.push(b.subarray(p, p + 2 + l));
         p += 2 + l;
       }
@@ -736,12 +650,13 @@
       }
       return new Blob(keep, { type: 'image/png' });
     }
-    return null;
+    const webp = window.CPMeta.stripWebp(b);
+    return webp ? new Blob([webp], { type: 'image/webp' }) : null;
   }
 
   window.IMG = {
     loadScript, ext, baseName, formatBytes, makeCanvas, canvasToBlob, canEncode, isSupportedFile,
-    decode, resize, fitInto, crop, rotate, rotateFree, adjust, FILTER_PRESETS, encode, encodeToTarget,
+    decode, RAW_EXT, pixels, resize, fitInto, crop, rotate, rotateFree, adjust, FILTER_PRESETS, encode, encodeToTarget,
     FORMATS, watermark, palette, toHex, toHsl, zip, crc32, pdf, readExif, stripLossless, flatten,
   };
 })();

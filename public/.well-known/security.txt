@@ -1,6 +1,6 @@
 Contact: mailto:contact@cartelplanet.in
 Contact: tel:+919053791515
-Expires: 2027-12-23T00:00:00Z
+Expires: 2027-12-26T00:00:00Z
 Preferred-Languages: en, hi
 Canonical: https://image.cartelplanet.in/.well-known/security.txt
 Policy: https://image.cartelplanet.in/security/

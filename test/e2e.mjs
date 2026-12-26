@@ -20,7 +20,7 @@ const results = [];
 const errors = [];
 function check(name, ok, detail) { results.push({ name, ok: !!ok, detail }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ' — ' + detail : '')); }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
 const page = await ctx.newPage();
 page.on('pageerror', (e) => errors.push(e.message));
@@ -43,6 +43,11 @@ async function setOpt(name, value) {
     f[0].dispatchEvent(new Event('input', { bubbles: true }));
     f[0].dispatchEvent(new Event('change', { bubbles: true }));
   }, [name, value]);
+}
+async function tab(id) { // open the tool's category first when it is folded
+  const cat = await page.evaluate((id) => { const l = document.querySelector('.tool-tabs a[data-tool="' + id + '"]').closest('[data-list]'); return l.hidden ? l.dataset.list : ''; }, id);
+  if (cat) await page.click('.tool-tabs [data-cat="' + cat + '"]');
+  await page.click('.tool-tabs a[data-tool="' + id + '"]');
 }
 async function runTool() {
   await page.click('[data-run]');
@@ -135,7 +140,7 @@ try {
   /* ---- Tool switching keeps files ---- */
   await page.click('[data-clear]');
   await add(['photo-gps.jpg', 'small.webp']);
-  await page.click('.tool-tabs a[data-tool=resize]');
+  await tab('resize');
   const kept = await page.evaluate(() => ({ n: CPApp.state.items.length, path: location.pathname, h1: document.querySelector('h1').textContent }));
   check('switch tool keeps files + updates URL', kept.n === 2 && kept.path === '/resize/', JSON.stringify(kept));
 
@@ -158,7 +163,7 @@ try {
   check('chain results into next tool', chained.every((s) => s === '413x531'), chained.join(','));
 
   /* ---- Crop ---- */
-  await page.click('.tool-tabs a[data-tool=crop]');
+  await tab('crop');
   await page.click('[data-clear]');
   await add(['photo-gps.jpg']);
   await page.waitForSelector('.crop-box');
@@ -175,7 +180,7 @@ try {
   check('crop after drag still square & smaller', o[0] && Math.abs(o[0].w - o[0].h) <= 2 && o[0].w < 1300, o[0] && o[0].w + 'x' + o[0].h);
 
   /* ---- Rotate ---- */
-  await page.click('.tool-tabs a[data-tool=rotate]');
+  await tab('rotate');
   await page.click('[data-rot="90"]');
   await runTool(); o = await outputs();
   check('rotate 90', o[0].w === 1600 && o[0].h === 2400, o[0].w + 'x' + o[0].h);
@@ -185,7 +190,7 @@ try {
   await shot('05-rotate');
 
   /* ---- Filters ---- */
-  await page.click('.tool-tabs a[data-tool=edit]');
+  await tab('edit');
   await page.click('[data-filter] button[data-v=vintage]');
   await page.waitForTimeout(400);
   await shot('06-filters');
@@ -193,7 +198,7 @@ try {
   check('filters output', o[0] && o[0].type === 'image/jpeg' && o[0].w === 2400);
 
   /* ---- Watermark (text + logo) ---- */
-  await page.click('.tool-tabs a[data-tool=watermark]');
+  await tab('watermark');
   await setOpt('text', '© Cartel Planet');
   await page.waitForTimeout(300);
   await shot('07-watermark');
@@ -207,10 +212,12 @@ try {
   check('watermark logo tiled', o[0] && o[0].w === 2400);
 
   /* ---- EXIF ---- */
-  await page.click('.tool-tabs a[data-tool=exif]');
+  await tab('exif');
   await page.click('[data-clear]');
   await add(['photo-gps.jpg', 'logo-transparent.png', 'photo-rot6.jpg']);
   await page.waitForSelector('[data-meta] .warn');
+  check('location is covered until asked for', !/28\.61/.test(await page.textContent('[data-meta]')));
+  await page.click('[data-gps]');
   const metaText = await page.textContent('[data-meta]');
   check('exif shows GPS + camera', /28\.6138/.test(metaText) && /TestCam/.test(metaText), metaText.slice(0, 160));
   await shot('08-exif');
@@ -230,7 +237,7 @@ try {
   check('exif rotated photo keeps visual orientation', cleaned[2].w === 800 && cleaned[2].h === 1200, cleaned[2].w + 'x' + cleaned[2].h);
 
   /* ---- PDF ---- */
-  await page.click('.tool-tabs a[data-tool=pdf]');
+  await tab('pdf');
   await page.click('.item[data-idx="1"] [data-up]');
   const order = await page.evaluate(() => CPApp.state.items.map((i) => i.name));
   check('pdf reorder', order[0] === 'logo-transparent.png', order.join(','));
@@ -244,7 +251,7 @@ try {
   check('pdf has 3 pages', pdfInfo.head.startsWith('%PDF-1.4') && pdfInfo.pages === 3 && pdfInfo.eof, JSON.stringify(pdfInfo) + ' ' + pdfPath);
 
   /* ---- Combine ---- */
-  await page.click('.tool-tabs a[data-tool=combine]');
+  await tab('combine');
   await page.waitForSelector('[data-stage] canvas');
   await shot('09-combine');
   await runTool(); o = await outputs();
@@ -254,7 +261,7 @@ try {
   check('combine grid', o[0] && o[0].w > 0, o[0] && o[0].w + 'x' + o[0].h);
 
   /* ---- Favicon ---- */
-  await page.click('.tool-tabs a[data-tool=favicon]');
+  await tab('favicon');
   await page.waitForSelector('.fav-row canvas');
   await shot('10-favicon');
   await runTool();
@@ -262,7 +269,7 @@ try {
   check('favicon zip', favZip.endsWith('favicon-package.zip'), favZip);
 
   /* ---- Palette ---- */
-  await page.click('.tool-tabs a[data-tool=palette]');
+  await tab('palette');
   await page.waitForSelector('.swatches .sw');
   const sw = await page.$$eval('.swatches .hex', (n) => n.map((x) => x.textContent));
   check('palette swatches (deduped)', sw.length >= 1 && new Set(sw).size === sw.length && sw.every((h) => /^#[0-9A-F]{6}$/.test(h)), sw.join(' '));
@@ -271,7 +278,7 @@ try {
   await shot('11-palette');
 
   /* ---- Base64 ---- */
-  await page.click('.tool-tabs a[data-tool=base64]');
+  await tab('base64');
   await page.waitForSelector('textarea.b64');
   const b64 = await page.inputValue('textarea.b64');
   check('base64 data uri', b64.startsWith('data:image/'), b64.slice(0, 30));

@@ -1,30 +1,36 @@
 # Cartel Planet Image Tools — full reference
 
-> Cartel Planet Image Tools is a free website with 13 image tools that run in your browser: compress to any KB size, resize, convert HEIC to JPG, crop, rotate, filters, watermark, remove EXIF, image to PDF, combine, favicon, colour palette and Base64. Images are never uploaded, there is no sign-up and no limit.
+> Cartel Planet Image Tools is a free website with 31 image tools that run in your browser. You can compress to an exact KB size, resize, convert HEIC to JPG, crop, split and watermark images, check their size, DPI, aspect ratio and metadata, work out print sizes, and create PDFs. Images are never uploaded, and there is no sign-up or daily limit.
 
 Website: https://image.cartelplanet.in/
 Publisher: Cartel Planet Technologies, #41-A, Gobind Nagar, Ambala Cantt-133001, Haryana, India. Email contact@cartelplanet.in. Phone and WhatsApp +91 90537 91515. Agency website https://cartelplanet.in/
-Last updated: 2026-12-23
+Last updated: 2026-12-26
 
-## Every image tool you need, in one place
+## Free Online Image Tools: Optimize, Edit, Analyze & Convert Images
 URL: https://image.cartelplanet.in/
 
-Cartel Planet Image Tools is a free website with 13 image tools that run in your browser: compress to any KB size, resize, convert HEIC to JPG, crop, rotate, filters, watermark, remove EXIF, image to PDF, combine, favicon, colour palette and Base64. Images are never uploaded, there is no sign-up and no limit.
+Cartel Planet Image Tools is a free website with 31 image tools that run in your browser. You can compress to an exact KB size, resize, convert HEIC to JPG, crop, split and watermark images, check their size, DPI, aspect ratio and metadata, work out print sizes, and create PDFs. Images are never uploaded, and there is no sign-up or daily limit.
 
-### 13 image tools. One page. Zero uploads.
-Most "free" image websites upload your photos to their servers, show you ads while you wait, and then limit how many files you can process. This toolkit works differently. Every tool runs right inside your browser, so your images stay on your own phone or computer. That makes it faster, private by design and free without limits.
+### Add your images once, use every tool
+Most image sites do one job per page, so you upload the same photo again and again. Here your images sit in one workspace. Resize them, check the DPI, add a watermark and compress them, without choosing the files a second time. Every step is kept, so you can undo it or go back to the original.
 
-### Built for the jobs people actually do
-Shrink a photo to 20KB for a government or exam form. Turn iPhone HEIC photos into JPG. Resize a batch of product photos to 2000×2000 for your store. Crop a perfect Instagram post, add your logo as a watermark, or remove the hidden GPS location before you share a picture. Each tool is one click away, and your images carry over when you switch tools.
+### Your images stay on your device
+Every tool runs inside your browser. Your photos are never sent to a server, which keeps them private and saves you the upload wait. Once the page has loaded, the tools keep working without internet.
 
 Q: Which image formats can I open?
-A: JPG, JPEG, PNG, WEBP, AVIF, GIF, SVG, BMP, ICO, TIFF and HEIC/HEIF from iPhones. For camera RAW files (CR2, NEF, ARW, DNG and others) the tool uses the full-size preview built into the file.
+A: JPG, JPEG, PNG, WEBP, GIF, SVG, BMP, ICO, TIFF and HEIC/HEIF from iPhones, plus AVIF in browsers that support it. For camera RAW files (CR2, NEF, ARW, DNG and others) the tools use the preview photo stored inside the file.
 
 Q: Which formats can I save to?
-A: JPG, PNG, WEBP, BMP and ICO in every browser, plus AVIF where your browser supports it. You can also export to PDF, a favicon package, a Base64 data URI or a CSS colour palette.
+A: JPG, PNG, BMP and ICO in every browser, and WEBP and AVIF where your browser can create them. You can also save a PDF, an optimised SVG, a favicon package, a Base64 data URI or a CSS colour palette.
 
 Q: Can I use several tools on the same images?
-A: Yes. After a tool finishes, click "Keep editing these results" and then pick another tool, for example resize, then watermark, then compress.
+A: Yes. After a tool finishes, choose "Keep editing these results" and pick the next tool. Undo steps back one tool, and Originals brings back the files you started with.
+
+Q: Does it change my original files?
+A: No. The files on your device are never modified. Every tool makes a new copy for you to download.
+
+Q: Is there a limit on file size or number of images?
+A: There is no daily limit. Very large files are limited by your own device: files over 300 MB or about 268 megapixels are refused, because browsers cannot open them reliably.
 
 Q: Are my images uploaded to a server?
 A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
@@ -651,6 +657,423 @@ A: हाँ। 35×45 mm पर प्रिंट करें। एक श�
 
 Q: क्या मेरी फोटो सर्वर पर जाती है?
 A: नहीं। सब कुछ आपके डिवाइस पर ही होता है।
+
+## SVG compressor
+URL: https://image.cartelplanet.in/svg-compressor/
+
+To compress an SVG, add the file and press Compress SVG. The tool removes comments, editor data and unnecessary code, shortens long numbers, and checks that the drawing still looks the same before you download it.
+
+### Why SVG files are bigger than they need to be
+Design programs such as Illustrator, Inkscape and Figma save extra information inside an SVG: editor settings, comments, layer names, hidden metadata and numbers with ten decimal places. Browsers ignore almost all of it, but every visitor still downloads it.
+
+### How this tool protects your drawing
+After cleaning, the tool draws the original and the optimised file and compares them pixel by pixel. If shortening the numbers changes anything visible, it steps back to a gentler setting by itself. You see both pictures and the percentage of pixels that differ before you download.
+
+Q: Will my SVG lose quality?
+A: It is still a vector file, so it stays sharp at any size. Number rounding is checked against the original at 512 pixels. If you will print a very detailed drawing at a huge size, choose Highest precision.
+
+Q: Why did my file shrink only a little?
+A: It was probably exported cleanly already, or most of its size is an embedded photo. Photos inside an SVG are not recompressed. Replace them with a compressed JPG or WEBP instead.
+
+Q: Why were outside links removed?
+A: An SVG can load fonts, images or scripts from other websites. Those links can track visitors or stop working later, so they are removed and the tool tells you how many it found. Normal clickable links are kept.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Social media image sizes and resizer
+URL: https://image.cartelplanet.in/social-media-image-sizes/
+
+The most used sizes in 2026 are 1080×1350 for Instagram posts, 1080×1920 for stories, 1200×630 for Facebook link images, 1200×627 for LinkedIn, 1280×720 or larger for YouTube thumbnails and 1000×1500 for Pinterest pins. Add one photo, tick the sizes and download them all.
+
+### One photo, many shapes
+A square post, a tall story and a wide cover need three different crops. Click the most important part of the picture once and every size is cropped around that point, so faces and products are not cut off.
+
+### When a size says "Enlarged"
+It means your photo has fewer pixels than the platform asks for. The result will be the right shape but softer. Start from the original camera file instead of a downloaded or forwarded copy, because messaging apps shrink pictures.
+
+Q: Which Instagram size should I use?
+A: For feed posts, 1080×1350 fills the most screen space. Use 1080×1920 for stories and reel covers. Keep text away from the top and bottom of a story, because the app places its own buttons there.
+
+Q: What size is a YouTube thumbnail?
+A: YouTube Help recommends 3840×2160 pixels with a 16:9 shape and a minimum width of 640 pixels. 1280×720 is still accepted and makes a much smaller file.
+
+Q: Do these sizes change?
+A: Yes, platforms change them without much notice, and guides do not always agree. The date at the top of this page shows when we last checked the list.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Image splitter
+URL: https://image.cartelplanet.in/image-splitter/
+
+To split an image into a grid, add it, choose the rows and columns (for example 3×3) and press Split image. You get numbered pieces in the right order, one by one or as a ZIP.
+
+### Two ways to cut
+Choose rows and columns when you want equal parts, for example a 3×3 set for an Instagram profile. Choose piece size when each part must be an exact number of pixels, for example 256×256 tiles for a map or game.
+
+### Pieces that fit back together
+Cuts always land on whole pixels, and no pixel is lost or repeated. If a width does not divide evenly, some pieces are one pixel wider, so the parts still join perfectly.
+
+Q: In what order do I post a 3×3 grid on Instagram?
+A: Instagram shows the newest post first, so post the pieces in reverse: start with number 9 and finish with number 1. Profile thumbnails are now shown in a 3:4 shape, so check how your pieces are cropped before you post.
+
+Q: Can I print a large poster on A4 pages?
+A: Yes. Split the picture into a grid, then place each piece on its own page with the Image to PDF tool.
+
+Q: How many pieces can I make?
+A: Up to 400 from each image.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Add a grid to a photo
+URL: https://image.cartelplanet.in/add-grid-to-photo/
+
+To add a grid to a photo, add it, set the number of rows and columns or square cells, choose the line colour, opacity and thickness, and press Add grid. Then download the picture with the grid on it.
+
+### Copy a picture accurately by hand
+The grid method breaks a picture into small squares, so you copy one simple shape at a time. Draw the same number of squares on your paper or canvas, then copy square by square. Use Square cells mode so the boxes are not stretched.
+
+### Match the grid to your paper
+Your paper needs the same shape as the photo. If it does not match, crop the photo first with the Crop tool, for example to 4:3, and then add the grid.
+
+Q: How many squares should I use?
+A: Start with 8 cells across for a simple subject. Use 12 to 20 for portraits and detailed scenes. More squares are more accurate but slower.
+
+Q: Which colour works best?
+A: Pick one that is rare in the picture: red or cyan for most photos, white for dark ones, black for light ones.
+
+Q: Can I remove the grid later?
+A: Not from the saved picture, because the lines become part of it. Your original photo is untouched, so you can always start again.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Profile picture cropper
+URL: https://image.cartelplanet.in/profile-picture-cropper/
+
+To crop a picture into a circle, add it, drag and zoom until your face is centred, keep Circle and PNG selected, and press Crop profile picture. The corners of the saved file are transparent.
+
+### See it the way others will
+Profile pictures are shown very small in chats and comments. The preview shows your crop at 96, 48 and 32 pixels while you move it, so you can check that your face is still clear.
+
+### Circle or square?
+Instagram, WhatsApp, LinkedIn and YouTube cut the circle themselves, so upload a square picture there. Save a circle with transparent corners when the background shows through: email signatures, websites, slides and ID cards.
+
+Q: Why does my round picture have white corners?
+A: JPG cannot store transparency, so the corners are filled with a colour. Save as PNG or WEBP to keep them clear.
+
+Q: What size should a profile picture be?
+A: Between 400 and 800 pixels square suits most apps. YouTube accepts larger pictures, and 800×800 is a common choice there.
+
+Q: My picture looks blurred after cropping. Why?
+A: Zooming in leaves fewer real pixels. The tool warns you when it has to enlarge the result. Zoom out a little or use a larger photo.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Image size checker
+URL: https://image.cartelplanet.in/image-size-checker/
+
+To check an image size, add the image. You see its width and height in pixels, its exact file size in bytes, KB and MB, its format, megapixels and aspect ratio. Add many images to export a table.
+
+### Two kinds of size
+Pixel size is the width and height of the picture, such as 1920×1080. File size is the space it takes up, such as 350 KB. Forms and websites often limit both, and changing one does not always change the other. This report shows them side by side.
+
+### Read from the file itself
+The details come from the file’s own header, not from its name. If a file is called photo.jpg but is really a PNG or WEBP, which is a common reason for upload errors, the report tells you.
+
+Q: Why does my computer show a different KB value?
+A: Some systems count 1 KB as 1,000 bytes and others as 1,024. This tool uses 1,024, as Windows does, and also shows the exact number of bytes.
+
+Q: What does "not stated in the file" mean?
+A: The image does not say, for example, which colour space it uses. That is common and harmless. Programs then assume sRGB. We show it as missing instead of guessing.
+
+Q: My photo is too large for a form. What next?
+A: Open the Compress tool from the menu. Your image is already loaded there, so you only need to type the KB limit.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Image resolution checker
+URL: https://image.cartelplanet.in/image-resolution-checker/
+
+To check image resolution, add the image. The tool shows width × height, total pixels and megapixels, and tells you whether the image can fill HD, Full HD, 4K and other common sizes without enlarging.
+
+### What the comparison means
+Each row shows a common resolution and whether your image can fill it. "Fills it" means there are enough pixels already. "Needs 1.5× enlarging" means the picture would be stretched, and it will look softer the higher that number is.
+
+### Resolution is not the same as sharpness
+A 12 megapixel photo can still be blurred, and a small photo can be perfectly sharp. This page counts pixels. To check focus and compression as well, open the Image quality analyzer.
+
+Q: How many megapixels is 4K?
+A: A 4K UHD image is 3840×2160 pixels, which is about 8.3 megapixels. Full HD is 1920×1080, about 2.1 megapixels.
+
+Q: Can I increase the resolution?
+A: You can add pixels with the Resize tool, but the new pixels are calculated from the old ones, so no real detail is added. The best fix is a larger original.
+
+Q: What resolution do I need for a website?
+A: 1920 pixels wide is enough for most full-width banners. Pictures inside an article rarely need more than 1200 pixels.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Aspect ratio finder
+URL: https://image.cartelplanet.in/aspect-ratio-finder/
+
+To find an aspect ratio, add your image. The tool divides the width and height by their largest common factor, so 1920×1080 becomes 16:9, and names the nearest standard ratio if the match is not exact.
+
+### Exact and nearest
+Many photos are a pixel or two away from a standard shape. A 1366×768 picture is exactly 683:384, which is not very helpful. The tool also names the nearest standard ratio, 16:9, and says how far off it is.
+
+### Why the shape matters
+If the shape of the picture does not match the space it goes into, something has to give: the edges are cropped, borders appear, or the picture is stretched. Checking first avoids surprises in videos, prints and posts.
+
+Q: How is the ratio calculated?
+A: Width and height are divided by the largest number that fits into both. For 1920×1080 that number is 120, which gives 16:9.
+
+Q: What does a decimal ratio of 1.5 mean?
+A: The picture is one and a half times as wide as it is tall, the same as 3:2. A value below 1 means it is taller than it is wide.
+
+Q: Can I change the ratio without stretching?
+A: Yes. Crop to the new ratio, or use Resize with "Fit inside" to add borders. Both keep the subject in proportion.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Image aspect ratio calculator
+URL: https://image.cartelplanet.in/aspect-ratio-calculator/
+
+To calculate an aspect ratio, divide the width and height by their largest common factor: 1920×1080 is 16:9. To find a missing height, multiply the new width by the ratio height and divide by the ratio width.
+
+### Resize without stretching
+You have a 1920×1080 image and need it 1280 wide. Choose "Find a missing side", keep 16:9 and type 1280. The height is 720. Use those two numbers together and the picture keeps its shape.
+
+### The formula
+New height = new width × original height ÷ original width. New width = new height × original width ÷ original height. The answer is often not a whole number, so the calculator also shows the nearest whole pixels.
+
+Q: What is 1920×1080 as a ratio?
+A: 16:9. So are 1280×720, 2560×1440 and 3840×2160.
+
+Q: What height goes with 1080 wide for an Instagram portrait post?
+A: For 4:5 it is 1350, and for 3:4 it is 1440.
+
+Q: Is 16:10 the same as 8:5?
+A: Yes, they are the same shape. Screens are usually described as 16:10 because it is easier to compare with 16:9.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## DPI checker
+URL: https://image.cartelplanet.in/dpi-checker/
+
+To check the DPI of an image, add it to this page. You see the horizontal and vertical DPI stored in the file, or a clear note if none is stored, plus the print sizes its pixels allow.
+
+### What DPI in a file tells you
+DPI is a small note inside the file that suggests how large to print it. It does not change the picture. A 3000×2000 image marked 72 DPI and the same image marked 300 DPI have identical pixels and can give identical prints.
+
+### Pixels decide print quality
+What matters is how many pixels land on each inch of paper. The table in the report works this out for 4×6, 5×7, 8×10, A5, A4 and A3, so you can see which prints your image has enough pixels for.
+
+Q: Why does my image have no DPI?
+A: Screenshots, WEBP files and pictures from messaging apps usually have none. Programs then assume 72 or 96. You can add a value with the DPI converter.
+
+Q: Is DPI the same as PPI?
+A: Strictly, PPI describes pixels in an image or on a screen, and DPI describes dots of ink from a printer. Most programs and forms use DPI for both, so we do as well.
+
+Q: Is 72 DPI bad for printing?
+A: Not by itself. If the image has enough pixels, only the note needs changing. If it has too few pixels, changing the note does not help.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Image metadata viewer
+URL: https://image.cartelplanet.in/image-metadata-viewer/
+
+To view image metadata, add a photo. The viewer lists its camera, lens, date, exposure settings, software and copyright details. If the photo contains a GPS location, you are warned before the coordinates are shown.
+
+### Location is covered until you ask
+Many phones save the exact place a photo was taken. That can be your home. If a photo contains a location, the viewer tells you, but the coordinates stay hidden until you press the button. They are also left out of copied and exported reports unless you have shown them.
+
+### Missing is not the same as empty
+Some files have a field with nothing in it, and others do not have the field at all. The viewer shows these differently: "Present, but empty" and "Not in this file". That helps when you check whether an app has removed or blanked the details.
+
+Q: Why is there no metadata in my photo?
+A: WhatsApp, Instagram, Facebook and most websites remove it when a picture is sent or uploaded. Screenshots never had it. Try the original file.
+
+Q: Can metadata prove when a photo was taken?
+A: No. The camera clock may be wrong and the fields can be edited. Treat it as a clue, not as proof.
+
+Q: Can you see my location when I use this?
+A: No. The photo is read inside your browser and is never uploaded, so neither the picture nor its location reaches us.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Image quality analyzer
+URL: https://image.cartelplanet.in/image-quality-analyzer/
+
+To check image quality, add a photo. The analyzer looks at its pixels, sharpness, compression and brightness, and tells you separately whether it suits a website, social media or printing, and why.
+
+### Three answers instead of one score
+A picture can be perfect for a website and useless for a poster. So there is no single mark out of ten. You get a separate answer for websites, social media and printing, each with the reasons behind it.
+
+### What is measured
+The tool counts pixels, measures fine detail to estimate sharpness, estimates the JPEG quality from the file’s compression tables, and checks brightness and contrast. Sharpness is judged on the most detailed parts, so a portrait with a soft background is not marked down.
+
+Q: How accurate is it?
+A: Pixel counts are exact. Sharpness and JPEG quality are estimates. Flat logos, fog, night scenes and artistic blur can be reported as soft even when nothing is wrong. Trust your eyes for the final call.
+
+Q: Can it fix a blurred photo?
+A: No tool can bring back detail that was never captured. The Filters tool can sharpen a slightly soft picture. For a badly blurred one, take it again if you can.
+
+Q: Why is my sharp photo "usable after a fix" for web?
+A: Usually because the file is heavy or in a format browsers do not all support, such as HEIC. Compress it or convert it to WEBP and the warning goes away.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Website image audit
+URL: https://image.cartelplanet.in/website-image-audit/
+
+To audit website images, add the image files or paste a page’s HTML. The tool flags images that are too wide, too heavy, in the wrong format or missing alt text, makes optimised copies, and shows how much smaller they are.
+
+### Real savings, not guesses
+Press Optimise and measure and the tool makes an optimised copy of every image at the width and quality you chose. The saving you see is the difference between two real files, and you can download the smaller ones straight away as a ZIP.
+
+### Check a live page
+Open "Check images from a web page or links" and paste image addresses or the HTML of a page. Your browser loads each picture from that website and lists its dimensions, missing alt text, missing width and height, and pictures much larger than the space they are shown in.
+
+### What it cannot see
+Many websites block other pages from reading their file sizes. Those images are marked "Hidden by that site". Download them and add the files for a full result. Background images set in CSS are not in the HTML, so add those by hand too.
+
+Q: How large should website images be?
+A: There is no fixed rule. Under 200 KB suits most pictures inside a page, with a little more for a full-width banner. Serve them no wider than they are displayed, or up to twice that for sharp phone screens.
+
+Q: WEBP or JPG?
+A: WEBP is usually smaller at the same visible quality and works in all current major browsers. Use JPG if the pictures also go into emails or older software.
+
+Q: Will smaller images improve my Google ranking?
+A: Page speed is one of many signals, and content matters more. Lighter images mainly help visitors, especially on mobile data, and they often improve the Largest Contentful Paint score.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## DPI converter
+URL: https://image.cartelplanet.in/dpi-converter/
+
+To change an image to 300 DPI, add it, keep 300 selected and press Change DPI. The pixels stay exactly the same, so quality does not change. To get the right number of pixels for a print width, use Resize for print.
+
+### Change DPI only
+This mode edits a few bytes in the file. No pixel is touched and nothing is compressed again, so the picture is exactly as good as before. Use it when a form, print shop or journal asks for "300 DPI" and your image already has enough pixels.
+
+### Resize for print
+This mode creates a new image with the right number of pixels for a print width. A 6 inch wide print at 300 DPI needs 1800 pixels. Making an image smaller is safe. Making it larger gives the right number of pixels but cannot add real detail.
+
+Q: Does changing DPI improve quality?
+A: No. Changing 72 to 300 DPI alone does not add detail. It only tells programs to print the same pixels closer together, so the suggested print is smaller.
+
+Q: How do I make a 300 DPI image for A4?
+A: You need 2481×3508 pixels. Check your image size first. If it has at least that many, change the DPI to 300 and you are done.
+
+Q: Why does the file show 299.99 DPI in another program?
+A: PNG stores pixels per metre as a whole number, so 300 DPI becomes 11811 per metre, which is 299.9994 DPI. It is treated as 300 everywhere.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## DPI calculator
+URL: https://image.cartelplanet.in/dpi-calculator/
+
+DPI equals pixels divided by inches. An image 2400 pixels wide printed 8 inches wide has 300 DPI. Enter your pixels and print size to get the DPI, or switch modes to get the pixels needed or the largest print.
+
+### Which mode to use
+Find DPI tells you how dense a print will be when you know the image and the paper. Pixels needed tells you what to ask a designer or photographer for. Largest print tells you how far you can enlarge an image at a chosen DPI.
+
+### When width and height disagree
+If the image and the paper have different shapes, width and height give different DPI values. The calculator uses the lower one, because that is the real density once the image fills the paper and the extra is cropped.
+
+Q: What is the formula for DPI?
+A: DPI = pixels ÷ inches. An image 2400 pixels wide printed 8 inches wide is 2400 ÷ 8 = 300 DPI. For centimetres, divide by 2.54 first to get inches.
+
+Q: Do I always need 300 DPI?
+A: No. 300 suits things held in the hand, such as photos and brochures. Posters are seen from further away, so 150 is usually fine, and large banners need even less.
+
+Q: How many pixels do I need for A4 at 300 DPI?
+A: 2481×3508 pixels, rounded up to whole pixels. A4 is 210×297 mm, or 8.27×11.69 inches.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## PPI calculator
+URL: https://image.cartelplanet.in/ppi-calculator/
+
+PPI equals the square root of width squared plus height squared, in pixels, divided by the screen diagonal in inches. A 24 inch 1920×1080 monitor has about 92 PPI.
+
+### What PPI tells you
+PPI is the number of pixels in one inch of screen. More pixels per inch means smaller, less visible pixels and smoother text. It also explains why the same 1080p resolution looks crisp on a phone and coarse on a large TV held close.
+
+### Distance matters as much as PPI
+A phone is held at about 30 cm and a television is watched from several metres. A 55 inch 4K TV has only about 80 PPI and still looks sharp from the sofa. Compare PPI between screens you use at a similar distance.
+
+Q: What is the PPI formula?
+A: PPI = √(width² + height²) ÷ diagonal in inches, with width and height in pixels. For a 24 inch 1920×1080 monitor it is 2202.9 ÷ 24, which is about 91.8.
+
+Q: Are horizontal and vertical PPI different?
+A: Not on normal screens, because their pixels are square. The calculator shows both values to make that clear.
+
+Q: Why is the result slightly different from the specification?
+A: Makers round the diagonal. A screen sold as 27 inches may measure 26.9, which changes the PPI a little.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Pixels to inches calculator
+URL: https://image.cartelplanet.in/pixels-to-inches/
+
+To convert pixels to inches, divide the pixels by the DPI. 1200 pixels is 4 inches at 300 DPI and 12.5 inches at 96 DPI. Type your numbers to convert width and height together.
+
+### Why pixels need a DPI
+A pixel has no fixed size. 300 pixels is one inch at 300 DPI, two inches at 150 DPI and a little over three inches at 96 DPI. That is why every honest pixels to inches answer starts with the DPI.
+
+### Which DPI to choose
+Use 300 for photos and documents you will print. Use 96 for web pages and Windows programs, because in CSS one inch is always 96 pixels. Use 72 for older design files and PDF points.
+
+Q: How many pixels are in an inch?
+A: As many as the DPI: 96 at 96 DPI, 300 at 300 DPI. On web pages an inch is defined as 96 pixels.
+
+Q: How large is 1920×1080 in inches?
+A: At 96 DPI it is 20×11.25 inches. At 300 DPI it is 6.4×3.6 inches.
+
+Q: How do I convert pixels to centimetres?
+A: Divide the pixels by the DPI and multiply by 2.54. 1200 pixels at 300 DPI is 4 inches, or 10.16 cm.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
+
+## Image print size calculator
+URL: https://image.cartelplanet.in/print-size-calculator/
+
+To find the print size of an image, divide its pixels by the DPI. A 3000×2000 image prints at 10×6.67 inches at 300 DPI. A 4×6 inch photo needs 1200×1800 pixels, and A4 needs 2481×3508.
+
+### From picture to paper
+Enter the pixels and choose the paper. You see how many pixels land on each inch, a plain-language guide, and how much of the picture is cropped if its shape does not match. A 3:2 photo on 8×10 paper loses about a sixth of its longer side.
+
+### From paper to picture
+Switch to "Print size to pixels" when you are ordering a design or choosing a camera setting. It lists the pixels needed at 72, 150, 300 and 600 DPI for any paper size.
+
+Q: What size is a 4×6 photo in pixels?
+A: 1200×1800 pixels at 300 DPI, or 600×900 at 150 DPI.
+
+Q: Can I print a WhatsApp photo at A4?
+A: Usually not well. Pictures sent the normal way are often about 1600 pixels on the long side, which is around 137 pixels per inch on A4. Ask the sender to send the photo as a document to keep the full size.
+
+Q: Does the guide promise a good print?
+A: No. It only checks pixels. Focus, lighting, the printer, the paper and the viewing distance matter as well. For an important order, ask for a small test print.
+
+Q: Are my images uploaded to a server?
+A: No. Every tool on this site runs inside your browser using your own device. Your photos are never sent to Cartel Planet or anyone else, and nothing is kept after you close the tab. You can even switch off your internet once the page has loaded and the tools still work.
 
 ## For business
 Register free for Image Tools Pro early access, or get Cartel Planet to speed up your website, build your online store and run SEO and ads. Talk to us on WhatsApp.
